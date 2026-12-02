@@ -77,7 +77,7 @@ html[data-v4="steel"] .hero.section-shell {
   isolation: isolate;
 }
 
-/* Фоновое фото: нейтральный приглушённый грейд */
+/* Фоновое фото: естественный грейд, чтобы город читался на фоне */
 .v4-backdrop {
   position: absolute;
   inset: 0;
@@ -87,11 +87,11 @@ html[data-v4="steel"] .hero.section-shell {
   background-size: cover;
   background-position: center 46%;
   background-repeat: no-repeat;
-  filter: saturate(0.55) contrast(1.04) brightness(0.84);
+  filter: saturate(0.8) contrast(1.04) brightness(0.92);
   transform: scale(1.015);
 }
 
-/* Направленный градиент-вуаль: чистый графит (без синего) */
+/* Лёгкий фоновый градиент-вуаль — не забивает фото на фоне */
 .v4-scrim {
   position: absolute;
   inset: 0;
@@ -99,17 +99,17 @@ html[data-v4="steel"] .hero.section-shell {
   background:
     linear-gradient(
       96deg,
-      rgba(16, 16, 20, 0.92) 0%,
-      rgba(18, 18, 22, 0.8) 36%,
-      rgba(20, 20, 24, 0.44) 62%,
-      rgba(20, 20, 24, 0.24) 100%
+      rgba(16, 16, 20, 0.36) 0%,
+      rgba(18, 18, 22, 0.2) 44%,
+      rgba(20, 20, 24, 0.08) 74%,
+      rgba(20, 20, 24, 0.04) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(16, 16, 20, 0.56) 0%,
+      rgba(16, 16, 20, 0.28) 0%,
       rgba(16, 16, 20, 0) 22%,
-      rgba(16, 16, 20, 0) 74%,
-      rgba(16, 16, 20, 0.72) 100%
+      rgba(16, 16, 20, 0) 78%,
+      rgba(16, 16, 20, 0.38) 100%
     );
   transition: opacity 0.25s ease, background 0.25s ease;
 }
@@ -118,17 +118,17 @@ html[data-scrim="dense"] .v4-scrim {
   background:
     linear-gradient(
       96deg,
-      rgba(16, 16, 20, 0.96) 0%,
-      rgba(18, 18, 22, 0.9) 42%,
-      rgba(20, 20, 24, 0.68) 70%,
-      rgba(20, 20, 24, 0.52) 100%
+      rgba(16, 16, 20, 0.56) 0%,
+      rgba(18, 18, 22, 0.36) 48%,
+      rgba(20, 20, 24, 0.18) 78%,
+      rgba(20, 20, 24, 0.12) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(16, 16, 20, 0.65) 0%,
-      rgba(16, 16, 20, 0.08) 25%,
-      rgba(16, 16, 20, 0.08) 72%,
-      rgba(16, 16, 20, 0.82) 100%
+      rgba(16, 16, 20, 0.36) 0%,
+      rgba(16, 16, 20, 0) 24%,
+      rgba(16, 16, 20, 0) 74%,
+      rgba(16, 16, 20, 0.5) 100%
     );
 }
 
@@ -165,13 +165,32 @@ html[data-v4="steel"] .hero .hero-grid {
   box-shadow: none;
 }
 
-/* ── 3 · Левая колонка: чистая типографика на глубоком синем ── */
+/* ── 3 · Левая колонка: светлая типографика на тёмной матовой подложке ── */
 html[data-v4="steel"] .hero .hero-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
-  max-width: 620px;
+  max-width: 640px;
+  padding: clamp(22px, 2.2vw, 34px) clamp(22px, 2.4vw, 36px);
+  box-sizing: border-box;
+  background: rgba(18, 18, 22, 0.68);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.34),
+    0 4px 16px rgba(0, 0, 0, 0.18);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+html[data-v4="steel"][data-scrim="dense"] .hero .hero-copy {
+  background: rgba(18, 18, 22, 0.84);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+html[data-v4="steel"]:not([data-corners="sharp"]) .hero .hero-copy {
+  border-radius: 12px;
 }
 
 html[data-v4="steel"] .hero .eyebrow {
@@ -628,6 +647,9 @@ html[data-v4="steel"] .v4-metrics-bar .metric-strip span {
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
+  }
+  html[data-v4="steel"] .hero .hero-copy {
+    padding: 18px 16px;
   }
   html[data-v4="steel"] .hero .dz-title {
     font-size: clamp(30px, 8.8vw, 46px) !important;

@@ -78,12 +78,11 @@ html[data-v4="light"] .hero .hero-banner {
   background-size: cover;
   background-position: center 46%;
   background-repeat: no-repeat;
-  filter: saturate(0.72) contrast(1.02) brightness(1.02);
+  filter: saturate(0.92) contrast(1.03) brightness(1);
   transform: scale(1.015);
 }
 
-/* Направленный светлый градиент-вуаль: чистый белый слева под текстом,
-   открытое светлое дневное фото города справа */
+/* Лёгкий фоновый градиент-вуаль — не перекрывает дневное фото города */
 .v4-scrim {
   position: absolute;
   inset: 0;
@@ -91,17 +90,17 @@ html[data-v4="light"] .hero .hero-banner {
   background:
     linear-gradient(
       96deg,
-      rgba(255, 255, 255, 0.94) 0%,
-      rgba(255, 255, 255, 0.84) 36%,
-      rgba(255, 255, 255, 0.42) 60%,
-      rgba(255, 255, 255, 0.14) 100%
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.1) 42%,
+      rgba(255, 255, 255, 0.02) 72%,
+      rgba(255, 255, 255, 0) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.14) 0%,
       rgba(255, 255, 255, 0) 20%,
-      rgba(255, 255, 255, 0) 76%,
-      rgba(255, 255, 255, 0.56) 100%
+      rgba(255, 255, 255, 0) 80%,
+      rgba(255, 255, 255, 0.24) 100%
     );
   transition: background 0.25s ease;
 }
@@ -110,17 +109,17 @@ html[data-scrim="dense"] .v4-scrim {
   background:
     linear-gradient(
       96deg,
-      rgba(255, 255, 255, 0.97) 0%,
-      rgba(255, 255, 255, 0.92) 44%,
-      rgba(255, 255, 255, 0.66) 72%,
-      rgba(255, 255, 255, 0.42) 100%
+      rgba(255, 255, 255, 0.44) 0%,
+      rgba(255, 255, 255, 0.24) 48%,
+      rgba(255, 255, 255, 0.08) 78%,
+      rgba(255, 255, 255, 0.04) 100%
     ),
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.45) 0%,
-      rgba(255, 255, 255, 0.08) 24%,
-      rgba(255, 255, 255, 0.08) 72%,
-      rgba(255, 255, 255, 0.72) 100%
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0) 22%,
+      rgba(255, 255, 255, 0) 76%,
+      rgba(255, 255, 255, 0.36) 100%
     );
 }
 
@@ -148,13 +147,32 @@ html[data-v4="light"] .hero .hero-grid {
   box-shadow: none;
 }
 
-/* ── 3 · Левая колонка: тёмная типографика на светлой вуали ── */
+/* ── 3 · Левая колонка: тёмная типографика на матовой подложке ── */
 html[data-v4="light"] .hero .hero-copy {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0;
-  max-width: 620px;
+  max-width: 640px;
+  padding: clamp(22px, 2.2vw, 34px) clamp(22px, 2.4vw, 36px);
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.76);
+  box-shadow:
+    0 24px 56px rgba(20, 20, 26, 0.12),
+    0 4px 16px rgba(20, 20, 26, 0.06);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+html[data-v4="light"][data-scrim="dense"] .hero .hero-copy {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(255, 255, 255, 0.92);
+}
+
+html[data-v4="light"]:not([data-corners="sharp"]) .hero .hero-copy {
+  border-radius: 12px;
 }
 
 html[data-v4="light"] .hero .eyebrow {
@@ -607,6 +625,9 @@ html[data-v4="light"] .v4-metrics-bar .metric-strip span {
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
+  }
+  html[data-v4="light"] .hero .hero-copy {
+    padding: 18px 16px;
   }
   html[data-v4="light"] .hero .dz-title {
     font-size: clamp(30px, 8.8vw, 46px) !important;
