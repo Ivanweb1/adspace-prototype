@@ -1,0 +1,670 @@
+/* =========================================================
+   ADSPACE Group — Новая композиция: Editorial Top + Wide Stage
+   В стилистике текущей главной (нейтральный монохром + #EB2246,
+   без синих оттенков в UI). Сверху — компактная текстовая шапка
+   в строку под бегущей строкой; снизу — широкое единое окно.
+   ========================================================= */
+
+:root {
+  --hw-bg: #ffffff;
+  --hw-soft: #f2f2f4;
+  --hw-ink: #141416;
+  --hw-muted: #66666d;
+  --hw-line: #e2e2e6;
+  --hw-red: #eb2246;
+}
+
+html[data-hw="wide"],
+html[data-hw="wide"] body {
+  background: var(--hw-bg);
+  color: var(--hw-ink);
+  margin: 0;
+  overflow-x: clip;
+}
+
+/* ── 1 · Шапка и бегущая строка (как на главной) ─────────── */
+html[data-hw="wide"] .site-header {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hw-line);
+}
+
+html[data-hw="wide"] .hero.section-shell {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 68px;
+  background: var(--hw-bg);
+}
+
+html[data-hw="wide"] .hero .hero-banner {
+  margin: 0;
+  width: 100%;
+  border-radius: 0;
+}
+
+/* ── 2 · Контейнер контента ──────────────────────────────── */
+.hw-container {
+  width: min(1420px, 100%);
+  margin: 0 auto;
+  padding: clamp(14px, 1.5vw, 22px) clamp(20px, 3vw, 44px) 0;
+  box-sizing: border-box;
+}
+
+/* ── 3 · Верхняя текстовая зона в строку ─────────────────── */
+.hw-top {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.1vw, 15px);
+  padding-bottom: clamp(14px, 1.4vw, 20px);
+}
+
+.hw-top-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px clamp(20px, 2.5vw, 36px);
+}
+
+.hw-headline-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+html[data-hw="wide"] .hero .eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--hw-muted);
+}
+
+html[data-hw="wide"] .hero .dz-title {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.22em;
+  margin: 0;
+  font-size: clamp(32px, 3.25vw, 50px) !important;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--hw-ink);
+  white-space: nowrap;
+}
+
+html[data-hw="wide"] .hero .dz-title-line {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 0.98;
+}
+
+html[data-hw="wide"] .hero .dz-title mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2em;
+  background: var(--hw-red);
+  color: #ffffff;
+  padding: 0.05em 0.16em 0.07em;
+  line-height: 0.96;
+}
+
+html[data-hw="wide"] .hero .dz-tm {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hw-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding-top: 18px;
+}
+
+html[data-hw="wide"] .hero .btn-arrow-ne {
+  display: inline-block;
+  transform: rotate(-135deg);
+}
+
+html[data-hw="wide"] .hero .button--primary {
+  background: var(--hw-red);
+  border-color: var(--hw-red);
+  color: #ffffff;
+}
+
+html[data-hw="wide"] .hero .button--primary:hover {
+  background: #d81b3d;
+  border-color: #d81b3d;
+  color: #ffffff;
+}
+
+/* Вторая горизонтальная строка: лид в 2 строки + 3 тезиса */
+.hw-top-sub {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 14px clamp(24px, 3vw, 48px);
+  padding-top: clamp(10px, 1vw, 14px);
+  border-top: 1px solid var(--hw-line);
+}
+
+html[data-hw="wide"] .hero .hero-lead {
+  margin: 0;
+  max-width: 72ch;
+  font-size: clamp(13.5px, 0.96vw, 14.5px);
+  line-height: 1.44;
+  color: var(--hw-muted);
+}
+
+html[data-hw="wide"] .hero .hero-proof {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 18px;
+  border: 0;
+}
+
+html[data-hw="wide"] .hero .hero-proof li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 0 0 14px;
+  border: 0;
+  border-left: 1px solid var(--hw-line);
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.32;
+  color: var(--hw-ink);
+  font-weight: 500;
+}
+
+html[data-hw="wide"] .hero .hero-proof li b {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--hw-red);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 4 · Широкое единое окно-витрина (нейтральный монохром) ── */
+.hw-showcase {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.78fr) minmax(0, 1.32fr);
+  gap: clamp(16px, 2vw, 28px);
+  align-items: stretch;
+  padding: clamp(16px, 1.6vw, 22px);
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--hw-line);
+  background: var(--hw-soft);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.05);
+}
+
+html[data-hw="wide"]:not([data-corners="sharp"]) .hw-showcase {
+  border-radius: 16px;
+}
+
+.hw-showcase-bg,
+.hw-showcase-scrim {
+  display: none;
+}
+
+/* Тёмный нейтральный режим окна (как тёмные блоки главной) */
+html[data-tone="deep"] .hw-showcase {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: #1c1c20;
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.22);
+}
+
+/* ── 4A · Левая часть внутри окна ────────────────────────── */
+.hw-showcase-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+}
+
+.hw-stage-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hw-stage-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hw-stage-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--hw-muted);
+}
+
+.hw-stage-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--hw-red);
+}
+
+.hw-stage-counter {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hw-muted);
+}
+
+.hw-stage-counter b {
+  color: var(--hw-red);
+}
+
+.hw-stage-cta {
+  margin: 0;
+  font-size: clamp(20px, 1.7vw, 26px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--hw-ink);
+}
+
+html[data-tone="deep"] .hw-stage-kicker,
+html[data-tone="deep"] .hw-stage-counter {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+html[data-tone="deep"] .hw-stage-cta {
+  color: #ffffff;
+}
+
+/* Карточки-переключатели 2 × 3 */
+.hw-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hw-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 12px 9px;
+  border: 1px solid #e4e4e8;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--hw-muted);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease, color 0.2s ease;
+}
+
+html[data-hw="wide"]:not([data-corners="sharp"]) .hw-tab {
+  border-radius: 10px;
+}
+
+.hw-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: var(--hw-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+
+.hw-tab[aria-selected="true"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.hw-tab[aria-selected="true"].is-running::after {
+  animation: hw-progress 4.2s linear forwards;
+}
+
+.hw-showcase:hover .hw-tab[aria-selected="true"].is-running::after,
+.hw-showcase:focus-within .hw-tab[aria-selected="true"].is-running::after {
+  animation-play-state: paused;
+}
+
+@keyframes hw-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hw-tab-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.hw-tab b {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: #8c8c94;
+}
+
+.hw-tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.16);
+  transition: background-color 0.2s ease;
+}
+
+.hw-tab strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--hw-ink);
+}
+
+.hw-tab small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--hw-muted);
+  margin-top: 2px;
+}
+
+.hw-tab:hover {
+  background: #ffffff;
+  border-color: #d2d2d8;
+  transform: translateY(-1px);
+}
+
+.hw-tab[aria-selected="true"] {
+  background: #ffffff;
+  border-color: var(--hw-ink);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.hw-tab[aria-selected="true"] b {
+  color: var(--hw-red);
+}
+
+.hw-tab[aria-selected="true"] .hw-tab-dot {
+  background: var(--hw-red);
+}
+
+/* Тёмный нейтральный режим карточек */
+html[data-tone="deep"] .hw-tab {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+html[data-tone="deep"] .hw-tab b {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+html[data-tone="deep"] .hw-tab-dot {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+html[data-tone="deep"] .hw-tab strong {
+  color: #ffffff;
+}
+
+html[data-tone="deep"] .hw-tab small {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+html[data-tone="deep"] .hw-tab:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+html[data-tone="deep"] .hw-tab[aria-selected="true"] {
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+}
+
+html[data-tone="deep"] .hw-tab[aria-selected="true"] b {
+  color: var(--hw-red);
+}
+
+html[data-tone="deep"] .hw-tab[aria-selected="true"] strong {
+  color: var(--hw-ink);
+}
+
+html[data-tone="deep"] .hw-tab[aria-selected="true"] small {
+  color: var(--hw-muted);
+}
+
+.hw-showcase-foot {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--hw-muted);
+  max-width: 34ch;
+}
+
+html[data-tone="deep"] .hw-showcase-foot {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+/* ── 4B · Правая часть внутри окна: крупный экран слайда ── */
+.hw-showcase-screen-wrap {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--hw-line);
+  padding: 12px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.07);
+  min-width: 0;
+}
+
+html[data-tone="deep"] .hw-showcase-screen-wrap {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.44);
+}
+
+html[data-hw="wide"]:not([data-corners="sharp"]) .hw-showcase-screen-wrap {
+  border-radius: 12px;
+}
+
+html[data-hw="wide"] .hw-showcase-screen-wrap .stage-screen {
+  flex: 1 1 auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 290px;
+  max-height: 390px;
+  border: 1px solid var(--hw-line);
+  background: #1c1c20;
+}
+
+html[data-hw="wide"] .hw-showcase-screen-wrap .scene--outdoor .dz-scene-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hw-screen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 4px 2px;
+  font-size: 12px;
+  color: var(--hw-muted);
+}
+
+.hw-screen-bar strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hw-ink);
+}
+
+.hw-screen-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hw-screen-nav button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #d8d8dd;
+  background: var(--hw-soft);
+  color: var(--hw-ink);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.hw-screen-nav button:hover {
+  background: var(--hw-ink);
+  border-color: var(--hw-ink);
+  color: #ffffff;
+}
+
+html[data-hw="wide"]:not([data-corners="sharp"]) .hw-screen-nav button {
+  border-radius: 6px;
+}
+
+/* ── 5 · Полоса цифр снизу ───────────────────────────────── */
+html[data-hw="wide"] .hero .metric-strip {
+  margin-top: clamp(18px, 2vw, 26px) !important;
+  background: #ffffff;
+  border: 1px solid var(--hw-line);
+}
+
+html[data-hw="wide"]:not([data-corners="sharp"]) .hero .metric-strip {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ── 6 · Плавающая панель переключения для показа ────────── */
+.dz-fontpick .dz-fontpick-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  margin-left: 4px;
+}
+
+.dz-fontpick .dz-fontpick-link:hover {
+  color: #ffffff;
+}
+
+/* ── 7 · Адаптив ─────────────────────────────────────────── */
+@media (max-width: 1120px) {
+  .hw-top-main {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  html[data-hw="wide"] .hero .dz-title {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .hw-actions {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+  .hw-top-sub {
+    grid-template-columns: 1fr;
+  }
+  .hw-showcase {
+    grid-template-columns: 1fr;
+  }
+  .hw-showcase-side {
+    order: 2;
+  }
+  .hw-showcase-screen-wrap {
+    order: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .hw-container {
+    padding: 18px 16px 0;
+  }
+  html[data-hw="wide"] .hero .dz-title {
+    font-size: clamp(32px, 9.2vw, 48px) !important;
+  }
+  .hw-actions,
+  .hw-actions .button {
+    width: 100%;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+  html[data-hw="wide"] .hero .hero-proof {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  html[data-hw="wide"] .hero .hero-proof li {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+    padding-left: 10px;
+  }
+  .hw-showcase {
+    padding: 14px;
+  }
+  html[data-hw="wide"] .hw-showcase-screen-wrap .stage-screen {
+    min-height: 220px;
+  }
+  .hw-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .hw-tab {
+    padding: 9px 10px;
+    gap: 6px;
+  }
+  .hw-tab small {
+    display: none;
+  }
+  .dz-fontpick {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    transform: none;
+    max-width: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 4px;
+  }
+  .dz-fontpick .dz-fontpick-link {
+    border-left: 0;
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,652 @@
+/* =========================================================
+   ADSPACE Group — Вариант «Полное окно на весь экран»
+   В стилистике текущей главной (нейтральный монохром + #EB2246,
+   без синих оттенков). Все 6 внутренних сцен адаптированы под
+   широкий горизонтальный формат.
+   ========================================================= */
+
+:root {
+  --hf-bg: #ffffff;
+  --hf-soft: #f5f5f6;
+  --hf-ink: #141416;
+  --hf-muted: #66666d;
+  --hf-line: #e2e2e6;
+  --hf-red: #eb2246;
+}
+
+html[data-hf="full"],
+html[data-hf="full"] body {
+  background: var(--hf-bg);
+  color: var(--hf-ink);
+  margin: 0;
+  overflow-x: clip;
+}
+
+/* ── 1 · Шапка и бегущая строка (как на главной) ─────────── */
+html[data-hf="full"] .site-header {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--hf-line);
+}
+
+html[data-hf="full"] .hero.section-shell {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 0 68px;
+  background: var(--hf-bg);
+}
+
+html[data-hf="full"] .hero .hero-banner {
+  margin: 0;
+  width: 100%;
+  border-radius: 0;
+}
+
+/* ── 2 · Контейнер ───────────────────────────────────────── */
+.hf-container {
+  width: min(1420px, 100%);
+  margin: 0 auto;
+  padding: clamp(14px, 1.5vw, 22px) clamp(20px, 3vw, 44px) 0;
+  box-sizing: border-box;
+}
+
+/* ── 3 · Компактная верхняя текстовая зона ───────────────── */
+.hf-top {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1vw, 14px);
+  padding-bottom: clamp(14px, 1.4vw, 18px);
+}
+
+.hf-top-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px clamp(20px, 2.5vw, 36px);
+}
+
+.hf-headline-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+
+html[data-hf="full"] .hero .eyebrow {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--hf-muted);
+}
+
+html[data-hf="full"] .hero .dz-title {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.22em;
+  margin: 0;
+  font-size: clamp(32px, 3.25vw, 50px) !important;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  color: var(--hf-ink);
+  white-space: nowrap;
+}
+
+html[data-hf="full"] .hero .dz-title-line {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 0.98;
+}
+
+html[data-hf="full"] .hero .dz-title mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.2em;
+  background: var(--hf-red);
+  color: #ffffff;
+  padding: 0.05em 0.16em 0.07em;
+  line-height: 0.96;
+}
+
+html[data-hf="full"] .hero .dz-tm {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.hf-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  padding-top: 16px;
+}
+
+html[data-hf="full"] .hero .btn-arrow-ne {
+  display: inline-block;
+  transform: rotate(-135deg);
+}
+
+html[data-hf="full"] .hero .button--primary {
+  background: var(--hf-red);
+  border-color: var(--hf-red);
+  color: #ffffff;
+}
+
+html[data-hf="full"] .hero .button--primary:hover {
+  background: #d81b3d;
+  border-color: #d81b3d;
+  color: #ffffff;
+}
+
+/* Вторая строка: лид в 2 строки + 3 тезиса */
+.hf-top-sub {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: 14px clamp(24px, 3vw, 48px);
+  padding-top: clamp(10px, 1vw, 13px);
+  border-top: 1px solid var(--hf-line);
+}
+
+html[data-hf="full"] .hero .hero-lead {
+  margin: 0;
+  max-width: 72ch;
+  font-size: clamp(13.5px, 0.96vw, 14.5px);
+  line-height: 1.44;
+  color: var(--hf-muted);
+}
+
+html[data-hf="full"] .hero .hero-proof {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 18px;
+  border: 0;
+}
+
+html[data-hf="full"] .hero .hero-proof li {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 0 0 0 14px;
+  border: 0;
+  border-left: 1px solid var(--hf-line);
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.32;
+  color: var(--hf-ink);
+  font-weight: 500;
+}
+
+html[data-hf="full"] .hero .hero-proof li b {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--hf-red);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 4 · ПОЛНОШИРИННОЕ ОКНО-СЛАЙДЕР НА ВЕСЬ ЭКРАН ────────── */
+.hf-window {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--hf-line);
+  box-shadow:
+    0 20px 48px rgba(0, 0, 0, 0.06),
+    0 2px 10px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+}
+
+html[data-hf="full"]:not([data-corners="sharp"]) .hf-window {
+  border-radius: 14px;
+}
+
+/* Шапка окна: нейтральная, без синего */
+.hf-window-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 20px;
+  background: #fafafa;
+  border-bottom: 1px solid var(--hf-line);
+}
+
+.hf-window-title-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.hf-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 9px;
+  background: #efefef;
+  color: #55555c;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+html[data-hf="full"]:not([data-corners="sharp"]) .hf-kicker {
+  border-radius: 5px;
+}
+
+.hf-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hf-red);
+}
+
+.hf-stage-cta {
+  margin: 0;
+  font-size: clamp(15px, 1.25vw, 19px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--hf-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hf-window-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.hf-counter {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hf-muted);
+}
+
+.hf-counter b {
+  color: var(--hf-red);
+}
+
+.hf-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hf-arrows button {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid #d8d8dd;
+  background: #ffffff;
+  color: var(--hf-ink);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+html[data-hf="full"]:not([data-corners="sharp"]) .hf-arrows button {
+  border-radius: 6px;
+}
+
+.hf-arrows button:hover {
+  background: var(--hf-ink);
+  border-color: var(--hf-ink);
+  color: #ffffff;
+}
+
+/* Панель из 6 вкладок-переключателей */
+.hf-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-bottom: 1px solid var(--hf-line);
+  background: var(--hf-soft);
+}
+
+.hf-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 14px;
+  border: 0;
+  border-right: 1px solid var(--hf-line);
+  background: transparent;
+  color: var(--hf-muted);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.hf-tab:last-child {
+  border-right: 0;
+}
+
+.hf-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: var(--hf-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+
+.hf-tab[aria-selected="true"]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.hf-tab[aria-selected="true"].is-running::after {
+  animation: hf-progress 4.2s linear forwards;
+}
+
+.hf-window:hover .hf-tab[aria-selected="true"].is-running::after,
+.hf-window:focus-within .hf-tab[aria-selected="true"].is-running::after {
+  animation-play-state: paused;
+}
+
+@keyframes hf-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hf-tab b {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: #8c8c94;
+}
+
+.hf-tab span {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hf-tab:hover {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--hf-ink);
+}
+
+.hf-tab[aria-selected="true"] {
+  background: #ffffff;
+  color: var(--hf-ink);
+}
+
+.hf-tab[aria-selected="true"] b {
+  color: var(--hf-red);
+}
+
+html[data-tabs="bottom"] .hf-tabs {
+  order: 3;
+  border-bottom: 0;
+  border-top: 1px solid var(--hf-line);
+}
+
+html[data-tabs="bottom"] .hf-tab::after {
+  bottom: auto;
+  top: 0;
+}
+
+/* ── 5 · Горизонтальная адаптация всех 6 сцен внутри окна ── */
+.hf-screen-stage {
+  order: 2;
+  padding: clamp(12px, 1.3vw, 18px);
+  background: #ffffff;
+}
+
+html[data-hf="full"] .hf-screen-stage .stage-screen {
+  width: 100%;
+  height: clamp(380px, 50vh, 500px);
+  aspect-ratio: auto;
+  border: 1px solid var(--hf-line);
+  background: #1c1c20;
+  overflow: hidden;
+}
+
+html[data-hf="full"]:not([data-corners="sharp"]) .hf-screen-stage .stage-screen {
+  border-radius: 10px;
+}
+
+/* Сцена 1 (Наружка): видео и кадр красиво заполняют горизонталь */
+html[data-hf="full"] .hf-screen-stage .scene--outdoor .dz-scene-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Все UI-сцены занимают полную ширину без обрезания снизу */
+html[data-hf="full"] .hf-screen-stage .dz-mix,
+html[data-hf="full"] .hf-screen-stage .dz-calc,
+html[data-hf="full"] .hf-screen-stage .dz-gantt,
+html[data-hf="full"] .hf-screen-stage .dz-book {
+  position: absolute;
+  inset: clamp(20px, 2.2vw, 32px) clamp(24px, 3vw, 44px);
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+
+/* Сцена 2 (Лифты) и Сцена 3 (Радио и ТВ): горизонтальная 2-колоночная раскладка
+   (слева параметры, справа крупная визуализация — без вытягивания по высоте) */
+@media (min-width: 901px) {
+  html[data-hf="full"] .hf-screen-stage .scene--ui .dz-mix {
+    grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.38fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 16px clamp(28px, 3.2vw, 48px);
+    align-items: center;
+  }
+
+  html[data-hf="full"] .hf-screen-stage .scene--ui .dz-mix-params {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-content: center;
+    padding-right: clamp(16px, 2vw, 28px);
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+    height: 100%;
+  }
+
+  html[data-hf="full"] .hf-screen-stage .scene--ui .dz-mix-body {
+    height: 100%;
+    align-content: center;
+  }
+
+  html[data-hf="full"] .hf-screen-stage .scene--ui .dz-gantt-foot {
+    grid-column: 1 / -1;
+  }
+
+  html[data-hf="full"] .hf-screen-stage .scene--lifts .dz-donut {
+    width: clamp(150px, 14vw, 200px);
+  }
+
+  html[data-hf="full"] .hf-screen-stage .scene--radio .dz-mix-body--air {
+    grid-template-columns: 1fr;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  html[data-hf="full"] .hf-screen-stage .scene--radio .dz-air {
+    height: 190px;
+  }
+
+  /* Сцена 4 (Калькулятор): широкие контролы слева + крупный красный итог справа */
+  html[data-hf="full"] .hf-screen-stage .dz-calc {
+    grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.85fr);
+    gap: clamp(28px, 3.4vw, 52px);
+  }
+
+  html[data-hf="full"] .hf-screen-stage .dz-calc-total {
+    padding: clamp(24px, 2.6vw, 36px);
+  }
+
+  html[data-hf="full"] .hf-screen-stage .dz-calc-total b {
+    font-size: clamp(40px, 4vw, 60px);
+  }
+
+  /* Сцена 5 (Медиаплан): широкая диаграмма Ганта во всю ширину */
+  html[data-hf="full"] .hf-screen-stage .dz-gantt {
+    top: clamp(58px, 4.6vw, 72px);
+    --label: 112px;
+  }
+
+  /* Сцена 6 (Онлайн-бронирование): широкая карта слева + аккуратный список и корзина справа */
+  html[data-hf="full"] .hf-screen-stage .dz-book {
+    grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.95fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 14px clamp(24px, 3vw, 40px);
+  }
+
+  html[data-hf="full"] .hf-screen-stage .dz-book-list li {
+    padding: 13px 0;
+    font-size: 14px;
+  }
+}
+
+/* ── 6 · Полоса цифр снизу ───────────────────────────────── */
+html[data-hf="full"] .hero .metric-strip {
+  margin-top: clamp(18px, 2vw, 24px) !important;
+  background: #ffffff;
+  border: 1px solid var(--hf-line);
+}
+
+html[data-hf="full"]:not([data-corners="sharp"]) .hero .metric-strip {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* ── 7 · Панель настроек показа ──────────────────────────── */
+.dz-fontpick .dz-fontpick-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  margin-left: 4px;
+}
+
+.dz-fontpick .dz-fontpick-link:hover {
+  color: #ffffff;
+}
+
+/* ── 8 · Адаптив ─────────────────────────────────────────── */
+@media (max-width: 1120px) {
+  .hf-top-main {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  html[data-hf="full"] .hero .dz-title {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .hf-actions {
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+  .hf-top-sub {
+    grid-template-columns: 1fr;
+  }
+  .hf-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hf-tab {
+    border-bottom: 1px solid var(--hf-line);
+  }
+}
+
+@media (max-width: 720px) {
+  .hf-container {
+    padding: 16px 16px 0;
+  }
+  html[data-hf="full"] .hero .dz-title {
+    font-size: clamp(30px, 8.8vw, 44px) !important;
+  }
+  .hf-actions,
+  .hf-actions .button {
+    width: 100%;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+  html[data-hf="full"] .hero .hero-proof {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  html[data-hf="full"] .hero .hero-proof li {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+    padding-left: 10px;
+  }
+  .hf-window-head {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+  .hf-window-title-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .hf-stage-cta {
+    white-space: normal;
+  }
+  .hf-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hf-screen-stage {
+    padding: 10px;
+  }
+  html[data-hf="full"] .hf-screen-stage .stage-screen {
+    height: 300px;
+  }
+  .dz-fontpick {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    transform: none;
+    max-width: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 4px;
+  }
+  .dz-fontpick .dz-fontpick-link {
+    border-left: 0;
+    margin-left: 0;
+  }
+}
