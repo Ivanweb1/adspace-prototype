@@ -1,0 +1,676 @@
+/* =========================================================
+   ADSPACE Group — Вариант 4 (Светлая версия): Фото на весь фон
+   Один в один с hero-photo.html, но со светлым дневным фото города
+   на фоне, светлой вуалью слева и тёмной типографикой в стилистике
+   текущей главной (нейтральный монохром + #EB2246, без синевы в UI).
+   ========================================================= */
+
+:root {
+  --v4l-bg-image: url("assets/photos-light/hero-city-day.jpg");
+  --v4l-bg: #f5f5f6;
+  --v4l-ink: #141416;
+  --v4l-muted: #5a5a62;
+  --v4l-line: rgba(20, 20, 22, 0.12);
+  --v4l-red: #eb2246;
+}
+
+html[data-v4="light"],
+html[data-v4="light"] body {
+  background: var(--v4l-bg);
+  color: var(--v4l-ink);
+  margin: 0;
+  overflow-x: clip;
+}
+
+/* ── 1 · Светлая шапка над бегущей строкой ───────────────── */
+html[data-v4="light"] .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #e2e2e6;
+  color: var(--v4l-ink);
+}
+
+html[data-v4="light"] .site-header .desktop-nav a,
+html[data-v4="light"] .site-header .header-phone {
+  color: var(--v4l-ink);
+}
+
+html[data-v4="light"] .site-header .menu-button span {
+  background: var(--v4l-ink);
+}
+
+/* ── 2 · Полноэкранный контейнер первого экрана ──────────── */
+html[data-v4="light"] .hero.section-shell {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  min-height: calc(100svh - 68px);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: var(--v4l-bg);
+  isolation: isolate;
+}
+
+/* Бегущая строка поверх верхнего края секции */
+html[data-v4="light"] .hero .hero-banner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* Фоновое светлое дневное фото */
+.v4-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: #eaebee;
+  background-image: var(--v4l-bg-image);
+  background-size: cover;
+  background-position: center 46%;
+  background-repeat: no-repeat;
+  filter: saturate(0.72) contrast(1.02) brightness(1.02);
+  transform: scale(1.015);
+}
+
+/* Направленный светлый градиент-вуаль: чистый белый слева под текстом,
+   открытое светлое дневное фото города справа */
+.v4-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      96deg,
+      rgba(255, 255, 255, 0.94) 0%,
+      rgba(255, 255, 255, 0.84) 36%,
+      rgba(255, 255, 255, 0.42) 60%,
+      rgba(255, 255, 255, 0.14) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 0) 76%,
+      rgba(255, 255, 255, 0.56) 100%
+    );
+  transition: background 0.25s ease;
+}
+
+html[data-scrim="dense"] .v4-scrim {
+  background:
+    linear-gradient(
+      96deg,
+      rgba(255, 255, 255, 0.97) 0%,
+      rgba(255, 255, 255, 0.92) 44%,
+      rgba(255, 255, 255, 0.66) 72%,
+      rgba(255, 255, 255, 0.42) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.08) 24%,
+      rgba(255, 255, 255, 0.08) 72%,
+      rgba(255, 255, 255, 0.72) 100%
+    );
+}
+
+/* Внутренняя оболочка контента */
+.v4-inner {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: clamp(22px, 2.8vh, 40px) clamp(20px, 3vw, 48px) clamp(20px, 2.4vh, 32px);
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+html[data-v4="light"] .hero .hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 3.6vw, 60px);
+  align-items: center;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* ── 3 · Левая колонка: тёмная типографика на светлой вуали ── */
+html[data-v4="light"] .hero .hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  max-width: 620px;
+}
+
+html[data-v4="light"] .hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  margin: 0 0 clamp(16px, 1.8vw, 24px);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--v4l-line);
+  backdrop-filter: blur(8px);
+  color: var(--v4l-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+html[data-v4="light"] .hero .eyebrow .status-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--v4l-red);
+}
+
+html[data-v4="light"] .hero .dz-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.09em;
+  width: 100%;
+  max-width: 100%;
+  color: var(--v4l-ink);
+  line-height: 0.96;
+  margin: 0;
+}
+
+html[data-v4="light"] .hero .dz-title-line {
+  display: block;
+  max-width: 100%;
+  line-height: 0.98;
+}
+
+html[data-v4="light"] .hero .dz-title mark {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 0.22em;
+  background: var(--v4l-red);
+  color: #ffffff;
+  padding: 0.05em 0.16em 0.07em;
+  line-height: 0.98;
+}
+
+html[data-v4="light"] .hero .dz-tm {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+html[data-v4="light"] .hero .hero-lead {
+  margin: clamp(16px, 1.8vw, 24px) 0 0;
+  max-width: 48ch;
+  color: #36363c;
+  font-size: clamp(15px, 1.15vw, 17.5px);
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+/* Кнопки CTA */
+html[data-v4="light"] .hero .button-row {
+  margin-top: clamp(22px, 2.2vw, 30px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+html[data-v4="light"] .hero .btn-arrow-ne {
+  display: inline-block;
+  transform: rotate(-135deg);
+}
+
+html[data-v4="light"] .hero .button--primary {
+  background: var(--v4l-red);
+  border-color: var(--v4l-red);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(235, 34, 70, 0.24);
+}
+
+html[data-v4="light"] .hero .button--primary:hover {
+  background: #d81b3d;
+  border-color: #d81b3d;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+html[data-v4="light"] .hero .button--dark {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #141416;
+  backdrop-filter: blur(8px);
+  color: var(--v4l-ink);
+}
+
+html[data-v4="light"] .hero .button--dark:hover {
+  background: var(--v4l-ink);
+  border-color: var(--v4l-ink);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* 3 тезиса под кнопками */
+html[data-v4="light"] .hero .hero-proof {
+  margin: clamp(24px, 2.6vw, 36px) 0 0;
+  padding: clamp(16px, 1.6vw, 22px) 0 0;
+  border-top: 1px solid var(--v4l-line);
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 18px;
+  list-style: none;
+  color: var(--v4l-ink);
+}
+
+html[data-v4="light"] .hero .hero-proof li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #242429;
+  font-weight: 500;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+html[data-v4="light"] .hero .hero-proof li b {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--v4l-red);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 4 · Парящая белая карточка-окно справа ──────────────── */
+html[data-v4="light"] .hero .hero-stage {
+  position: relative;
+  background: #ffffff;
+  color: var(--v4l-ink);
+  border: 1px solid rgba(20, 20, 22, 0.1);
+  padding: clamp(14px, 1.4vw, 20px);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.14),
+    0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+html[data-v4="light"]:not([data-corners="sharp"]) .hero .hero-stage {
+  border-radius: 12px;
+}
+
+html[data-v4="light"]:not([data-corners="sharp"]) .hero .eyebrow {
+  border-radius: 999px;
+}
+
+html[data-v4="light"] .hero .stage-top {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: left;
+  gap: 4px;
+  padding: 0 0 12px;
+  margin: 0 0 12px;
+  border-bottom: 1px solid #e4e4e8;
+  background: transparent;
+  color: var(--v4l-ink);
+}
+
+.v4-stage-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+}
+
+html[data-v4="light"] .hero .stage-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--v4l-muted);
+}
+
+html[data-v4="light"] .hero .stage-kicker::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--v4l-red);
+  display: inline-block;
+}
+
+.v4-stage-counter {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--v4l-muted);
+}
+
+.v4-stage-counter b {
+  color: var(--v4l-red);
+}
+
+html[data-v4="light"] .hero .dz-stage-cta {
+  margin: 2px 0 0;
+  font-size: clamp(16px, 1.35vw, 20px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--v4l-ink);
+}
+
+/* Внутренний экран слайда */
+html[data-v4="light"] .hero .stage-screen {
+  border: 1px solid #e4e4e8;
+  background: #1c1c20;
+  aspect-ratio: 16 / 10;
+  min-height: 300px;
+}
+
+/* Нижняя панель переключения внутри карточки */
+html[data-v4="light"] .hero .stage-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 0 0;
+  margin: 0;
+  background: transparent;
+}
+
+html[data-v4="light"] .hero .stage-dots {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+html[data-v4="light"] .hero .stage-dots button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 9px 8px 7px;
+  border: 1px solid #e4e4e8;
+  background: #f5f5f7;
+  color: var(--v4l-muted);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+html[data-v4="light"] .hero .stage-dots button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--v4l-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+
+html[data-v4="light"] .hero .stage-dots button[aria-selected="true"]::before {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+html[data-v4="light"] .hero .stage-dots button[aria-selected="true"].is-running::before {
+  animation: v4-progress 4.2s linear forwards;
+}
+
+html[data-v4="light"] .hero .hero-stage:hover .stage-dots button[aria-selected="true"].is-running::before,
+html[data-v4="light"] .hero .hero-stage:focus-within .stage-dots button[aria-selected="true"].is-running::before {
+  animation-play-state: paused;
+}
+
+@keyframes v4-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+html[data-v4="light"] .hero .stage-dots button b {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: #8c8c94;
+}
+
+html[data-v4="light"] .hero .stage-dots button .dz-tab-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  color: inherit;
+}
+
+html[data-v4="light"] .hero .stage-dots button:hover {
+  background: #ececef;
+  border-color: #d0d0d6;
+  color: var(--v4l-ink);
+}
+
+html[data-v4="light"] .hero .stage-dots button[aria-selected="true"] {
+  background: #ffffff;
+  border-color: var(--v4l-ink);
+  color: var(--v4l-ink);
+}
+
+html[data-v4="light"] .hero .stage-dots button[aria-selected="true"] b {
+  color: var(--v4l-red);
+}
+
+html[data-v4="light"]:not([data-corners="sharp"]) .hero .stage-dots button {
+  border-radius: 6px;
+}
+
+/* ── 5 · Нижняя полоса цифр — светлое матовое стекло ─────── */
+.v4-metrics-bar {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid #e2e2e6;
+  padding-bottom: 54px;
+}
+
+html[data-v4="light"] .v4-metrics-bar .metric-strip {
+  width: min(1440px, 100%);
+  margin: 0 auto !important;
+  padding: 0 clamp(20px, 3vw, 48px);
+  background: transparent;
+  border: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  box-sizing: border-box;
+}
+
+html[data-v4="light"] .v4-metrics-bar .metric-strip > div {
+  padding: clamp(14px, 1.4vw, 20px) clamp(12px, 1.4vw, 22px);
+  border: 0;
+  border-right: 1px solid #e2e2e6;
+  background: transparent;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+html[data-v4="light"] .v4-metrics-bar .metric-strip > div:first-child {
+  padding-left: 0;
+}
+
+html[data-v4="light"] .v4-metrics-bar .metric-strip > div:last-child {
+  border-right: 0;
+}
+
+html[data-v4="light"] .v4-metrics-bar .metric-strip strong {
+  color: var(--v4l-ink);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+html[data-v4="light"] .v4-metrics-bar .metric-strip strong i {
+  font-style: normal;
+  color: var(--v4l-red);
+}
+
+html[data-v4="light"] .v4-metrics-bar .metric-strip span {
+  color: var(--v4l-muted);
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+
+/* ── 6 · Плавающая панель настроек для показа ────────────── */
+.dz-fontpick .dz-fontpick-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  margin-left: 4px;
+}
+
+.dz-fontpick .dz-fontpick-link:hover {
+  color: #ffffff;
+}
+
+/* ── 7 · Адаптив ─────────────────────────────────────────── */
+@media (max-width: 1120px) {
+  html[data-v4="light"] .hero .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  html[data-v4="light"] .hero .hero-copy {
+    max-width: none;
+  }
+  html[data-v4="light"] .v4-metrics-bar .metric-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-v4="light"] .v4-metrics-bar .metric-strip > div {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e2e6;
+  }
+  html[data-v4="light"] .v4-metrics-bar .metric-strip > div:nth-child(2n) {
+    border-right: 0;
+  }
+  html[data-v4="light"] .v4-metrics-bar .metric-strip > div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  html[data-v4="light"] .site-header {
+    padding-left: 16px;
+    padding-right: 16px;
+    max-width: 100vw;
+    box-sizing: border-box;
+  }
+  .v4-inner {
+    padding: 20px 16px 24px;
+  }
+  html[data-v4="light"] .hero .hero-grid > * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  html[data-v4="light"] .hero .dz-title {
+    font-size: clamp(30px, 8.8vw, 46px) !important;
+  }
+  html[data-v4="light"] .hero .dz-title-line {
+    white-space: normal;
+  }
+  html[data-v4="light"] .hero .dz-title mark {
+    padding: 0.04em 0.12em 0.06em;
+  }
+  html[data-v4="light"] .hero .hero-lead {
+    font-size: 14.5px;
+    max-width: 100%;
+  }
+  html[data-v4="light"] .hero .hero-proof {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  html[data-v4="light"] .hero .hero-proof li {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+  }
+  html[data-v4="light"] .hero .hero-stage {
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+  html[data-v4="light"] .hero .stage-screen {
+    min-height: 210px;
+  }
+  html[data-v4="light"] .hero .stage-dots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  html[data-v4="light"] .hero .button-row .button {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    justify-content: space-between;
+  }
+  .v4-metrics-bar {
+    padding-bottom: 84px;
+  }
+  html[data-v4="light"] .v4-metrics-bar .metric-strip {
+    padding: 0 16px;
+  }
+  html[data-v4="light"] .v4-metrics-bar .metric-strip > div {
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 10px;
+  }
+  .dz-fontpick {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    transform: none;
+    max-width: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 4px;
+  }
+  .dz-fontpick .dz-fontpick-link {
+    border-left: 0;
+    margin-left: 0;
+  }
+}
