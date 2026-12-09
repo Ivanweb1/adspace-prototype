@@ -17,8 +17,8 @@
 
 html[data-v4="steel"],
 html[data-v4="steel"] body {
-  background: var(--v4-ink-deep);
-  color: #ffffff;
+  background: var(--dz-paper, #ffffff);
+  color: var(--ink, #121214);
   margin: 0;
   overflow-x: clip;
 }
@@ -27,7 +27,7 @@ html[data-v4="steel"] body {
 html[data-v4="steel"] .site-header {
   position: sticky;
   top: 0;
-  z-index: 40;
+  z-index: 60;
   background: rgba(20, 20, 24, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -66,7 +66,7 @@ html[data-v4="steel"] .hero.section-shell {
   position: relative;
   width: 100%;
   max-width: none;
-  min-height: 100svh;
+  min-height: calc(100svh - 88px);
   margin: 0;
   padding: 0;
   display: flex;
@@ -74,6 +74,7 @@ html[data-v4="steel"] .hero.section-shell {
   justify-content: space-between;
   overflow: hidden;
   background: var(--v4-ink-deep);
+  color: #ffffff;
   isolation: isolate;
 }
 
@@ -541,7 +542,6 @@ html[data-v4="steel"]:not([data-corners="sharp"]) .hero .stage-dots button {
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--v4-steel-line);
-  padding-bottom: 54px;
 }
 
 html[data-v4="steel"] .v4-metrics-bar .metric-strip {
@@ -690,9 +690,6 @@ html[data-v4="steel"] .v4-metrics-bar .metric-strip span {
     max-width: 100%;
     box-sizing: border-box;
     justify-content: space-between;
-  }
-  .v4-metrics-bar {
-    padding-bottom: 84px;
   }
   html[data-v4="steel"] .v4-metrics-bar .metric-strip {
     padding: 0 16px;
