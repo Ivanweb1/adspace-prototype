@@ -6,9 +6,11 @@
   data-dark="deep"
   data-outline="off"
   data-mid="deep"
+  data-theme="dark"
   data-hero="dark"
   data-v4="steel"
   data-scrim="balanced"
+  data-stats-mode="both"
 >
   <head>
     <meta charset="UTF-8" />
@@ -32,14 +34,25 @@
     <link rel="stylesheet" href="design.css?v=70" />
     <link rel="stylesheet" href="review.css?v=10" />
     <link rel="stylesheet" href="review2.css?v=24" />
-    <link rel="stylesheet" href="promo-fx.css?v=7" />
+    <link rel="stylesheet" href="promo-fx.css?v=9" />
     <link rel="stylesheet" href="hero-photo.css?v=4" />
+    <link rel="stylesheet" href="iter4.css?v=1" />
     <!-- Прелоадер: показываем один раз за сессию, до первой отрисовки.
          ?intro=on — показать снова, ?intro=off — без заставки. -->
     <script>
       (function () {
         var q = new URLSearchParams(location.search), seen = false;
-        try { seen = sessionStorage.getItem("adsp-intro") === "1"; } catch (e) {}
+        var st = null, ss = null;
+        try {
+          seen = sessionStorage.getItem("adsp-intro") === "1";
+          st = localStorage.getItem("dz-theme-v4");
+          ss = localStorage.getItem("dz-stats-v4");
+        } catch (e) {}
+        var th = q.get("theme") === "light" || q.get("theme") === "dark" ? q.get("theme") : (st === "light" || st === "dark" ? st : "dark");
+        document.documentElement.setAttribute("data-theme", th);
+        document.documentElement.setAttribute("data-hero", th);
+        var sm = q.get("stats") || ss;
+        if (sm === "both" || sm === "channels" || sm === "numbers") document.documentElement.setAttribute("data-stats-mode", sm);
         var force = q.get("intro") === "on";
         if (q.get("panel") === "off" || q.get("intro") === "off" || (seen && !force)) return;
         document.documentElement.classList.add("is-intro");
@@ -68,6 +81,35 @@
         />
       </a>
 
+      <button
+        class="theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-pressed="true"
+        aria-label="Переключить на светлую тему"
+      >
+        <span class="theme-toggle-track">
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="theme-toggle-thumb"></span>
+        </span>
+      </button>
+
       <nav class="desktop-nav" aria-label="Основная навигация">
         <a href="#promos">Акции</a>
         <a href="#builder">Конструктор</a>
@@ -85,6 +127,35 @@
     </header>
 
     <nav class="mobile-menu" id="mobile-menu" aria-label="Мобильная навигация" hidden>
+      <button
+        class="theme-toggle theme-toggle--mobile"
+        type="button"
+        data-theme-toggle
+        aria-pressed="true"
+        aria-label="Переключить на светлую тему"
+      >
+        <span>Тёмная тема</span>
+        <span class="theme-toggle-track">
+          <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+            <path
+              d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+          <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="theme-toggle-thumb"></span>
+        </span>
+      </button>
       <a href="#promos">Акции</a>
       <a href="#builder">Конструктор</a>
       <a href="#solutions">Решения</a>
@@ -173,22 +244,32 @@
               </div>
 
               <div class="stage-screen" data-stage-screen>
-                <!-- сцена 1 — наружная реклама -->
-                <div class="scene scene--outdoor is-active" data-scene="outdoor">
+                <!-- сцена 1 — наружная реклама (правка 34: DOOH-медиафасад → переход на ролик → финал с кнопкой «Заказать») -->
+                <div class="scene scene--outdoor is-active is-phase-photo" data-scene="outdoor" data-outdoor-phase="photo">
                   <div class="dz-frame" aria-hidden="true">
-                    <img class="scene-photo" src="assets/photos-light/outdoor.jpg" alt="" />
+                    <img class="scene-photo" src="assets/photos-light/dooh.jpg" alt="Цифровой медиафасад DOOH" />
                     <span class="dz-board dz-board--outdoor"><b>Ваш бренд</b></span>
                   </div>
+                  <span class="dooh-badge" aria-hidden="true">DOOH · Цифровой медиафасад</span>
                   <video
                     class="dz-scene-video"
                     data-scene-video
-                    src="assets/video/outdoor-platform.mp4"
-                    poster="assets/video/outdoor-platform.jpg"
+                    src="assets/video/outdoor-platform-order.mp4"
+                    poster="assets/photos-light/dooh.jpg"
                     muted
                     playsinline
                     preload="auto"
                     aria-hidden="true"
                   ></video>
+                  <div class="dooh-order-fx" aria-hidden="true">
+                    <span class="dooh-order-pulse"></span>
+                    <div class="dooh-order-toast"><i>✓</i><span>Нажата кнопка «Заказать» · в корзине</span></div>
+                  </div>
+                  <div class="dooh-steps" aria-label="Этапы сюжета">
+                    <button type="button" data-outdoor-step="photo"><b>01</b> DOOH-фасад</button>
+                    <button type="button" data-outdoor-step="video"><b>02</b> Выбор на карте</button>
+                    <button type="button" data-outdoor-step="order"><b>03</b> Заказать</button>
+                  </div>
                   <div class="scene-grid" aria-hidden="true"></div>
                   <div class="billboard">
                     <div class="billboard-screen">ВАШ<br />БРЕНД</div>
@@ -393,8 +474,33 @@
           </div>
         </div>
 
-        <!-- Полоса цифр снизу на полупрозрачном тёмно-синем стекле -->
+        <!-- Полоса направлений (правка 38) + цифры снизу на стекле -->
         <div class="v4-metrics-bar">
+          <nav class="channel-strip" aria-label="Рекламные направления">
+            <div class="channel-strip-inner">
+              <a class="channel-pill" href="#solutions" data-channel-target="outdoor">
+                <small>01</small><strong>OOH / DOOH</strong><span>Щиты и медиафасады</span>
+              </a>
+              <a class="channel-pill" href="#solutions" data-channel-target="indoor">
+                <small>02</small><strong>Indoor</strong><span>ТЦ, БЦ и лифты</span>
+              </a>
+              <a class="channel-pill" href="#solutions" data-channel-target="transit">
+                <small>03</small><strong>Transit</strong><span>Транспорт и метро</span>
+              </a>
+              <a class="channel-pill" href="#solutions" data-channel-target="special">
+                <small>04</small><strong>Sport</strong><span>Стадионы и события</span>
+              </a>
+              <a class="channel-pill" href="#solutions" data-channel-target="broadcast">
+                <small>05</small><strong>Radio</strong><span>Эфир и дикторы</span>
+              </a>
+              <a class="channel-pill" href="#solutions" data-channel-target="special">
+                <small>06</small><strong>Aero</strong><span>Аэропорты и лаунжи</span>
+              </a>
+              <a class="channel-pill channel-pill--vip" href="#solutions" data-channel-target="special">
+                <small>07</small><strong>VIP Ads</strong><span>Премиум и отели 5★</span>
+              </a>
+            </div>
+          </nav>
           <div class="metric-strip reveal is-visible" aria-label="Масштаб компании">
             <div><strong>11<i>+</i></strong><span>лет на рынке</span></div>
             <div><strong>70<i>+</i></strong><span>городов присутствия</span></div>
@@ -1759,30 +1865,37 @@
       </div>
     </section>
 
-    <script src="script.js?v=22"></script>
-    <script src="promo-fx.js?v=5"></script>
+    <script src="script.js?v=24"></script>
+    <script src="promo-fx.js?v=7"></script>
     <!-- Яндекс.Карты. Для рабочего сайта нужен бесплатный API-ключ на домен
          заказчика: добавить &apikey=… в адрес ниже. -->
     <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
+    <script src="iter4.js?v=1"></script>
 
     <!-- Компактная панель переключения для показа заказчику -->
     <div class="dz-fontpick" role="group" aria-label="Настройки показа" data-fontpick>
+      <span>Тема</span>
+      <button type="button" data-theme-set="dark">Тёмная</button>
+      <button type="button" data-theme-set="light">Светлая</button>
       <span>Подложка</span>
       <button type="button" data-scrim-set="balanced" aria-pressed="true">Воздушная</button>
       <button type="button" data-scrim-set="dense" aria-pressed="false">Плотнее</button>
-      <span>Углы</span>
-      <button type="button" data-corners-set="sharp" aria-pressed="true">Острые</button>
-      <button type="button" data-corners-set="round" aria-pressed="false">Скруглённые</button>
+      <span>Полоса</span>
+      <button type="button" data-stats-set="both">Цифры + Каналы</button>
+      <button type="button" data-stats-set="channels">Каналы</button>
+      <button type="button" data-stats-set="numbers">Цифры</button>
       <span>Акции</span>
-      <button type="button" data-promofx-set="base">Как сейчас</button>
       <button type="button" data-promofx-set="drum">А · Барабан</button>
       <button type="button" data-promofx-set="cutout">Б · Вырезка</button>
       <button type="button" data-promofx-set="fly">В · Вылет</button>
+      <button type="button" data-promofx-set="base">Базовая</button>
       <span>Заголовок</span>
       <button type="button" data-ptitle-set="long">Афиша акций…</button>
       <button type="button" data-ptitle-set="short">Афиша</button>
-      <a class="dz-fontpick-link" href="hero-photo-light.html">Светлое фото</a>
-      <a class="dz-fontpick-link" href="index.html">← Основной</a>
+      <span>Углы</span>
+      <button type="button" data-corners-set="sharp" aria-pressed="true">Острые</button>
+      <button type="button" data-corners-set="round" aria-pressed="false">Скруглённые</button>
+      <a class="dz-fontpick-link" href="index.html">← Без фото</a>
       <button type="button" class="dz-fontpick-close" aria-label="Скрыть панель" data-fontpick-close>
         ✕
       </button>
@@ -2243,35 +2356,7 @@
           }).observe(bookScene, { attributes: true, attributeFilter: ["class"] });
         }
 
-        var geoEl = document.querySelector("[data-dz-geo-map]");
-        var geoMap = null, geoView = "south";
-        function drawGeo(animate) {
-          if (!geoEl) return;
-          ymapsReady.then(function () {
-            if (!geoMap) geoMap = createYMap(geoEl, ".geo-map");
-            setPins(geoMap, geoView === "south" ? GEO_SOUTH : GEO_RUSSIA, 9, animate);
-          });
-        }
-        document.querySelectorAll("[data-geo-view]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            geoView = b.dataset.geoView;
-            document.querySelectorAll("[data-geo-view]").forEach(function (x) {
-              x.setAttribute("aria-pressed", String(x === b));
-            });
-            var cap = document.querySelector("[data-geo-caption]");
-            if (cap) cap.textContent = b.textContent;
-            document.querySelectorAll("[data-geo-south]").forEach(function (n) {
-              n.textContent = geoView === "south" ? n.dataset.geoSouth : n.dataset.geoRussia;
-            });
-            drawGeo(true);
-          });
-        });
-        if (geoEl && "IntersectionObserver" in window) {
-          var geoIo = new IntersectionObserver(function (entries) {
-            if (entries[0].isIntersecting) { drawGeo(false); geoIo.disconnect(); }
-          });
-          geoIo.observe(geoEl);
-        }
+        // Интерактивная карта «География присутствия» (правка 31) инициализируется в iter4.js
 
         // Подсказка «География» не лежит поверх первого экрана
         var heroEl = document.querySelector(".hero");

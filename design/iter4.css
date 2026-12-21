@@ -1,0 +1,1430 @@
+/* =========================================================
+   ADSPACE Group — IV итерация правок + пункт 31 (III итерация)
+   Подключается ПОСЛЕ всех остальных стилей (на обеих страницах:
+   design/index.html и design/hero-photo.html).
+
+   Охватывает:
+     31. Интерактивная карта «География присутствия» (ховер/клик
+         по городу — карточка с данными инвентаря + быстрый выбор)
+     34. Hero-блок, слайд 01 «Наружка»: DOOH-медиафасад → переход
+         на ролик платформы → финал с нажатием кнопки «Заказать»
+     36. Полное переключение тёмной (основной) и светлой темы для
+         всех секций страницы (светлые блоки с тёплой подложкой,
+         как светлый первый экран — не чисто белые!)
+     37. Блок «Акции / Афиша»: белый заголовок и компактная высота
+         красного фона сверху и снизу
+     38. Полоса под первым экраном: направления
+         (OOH/DOOH, Indoor, Transit, Sport, Radio, Aero, VIP Ads)
+         в связке с цифрами на тёмной подложке или отдельно
+   ========================================================= */
+
+:root {
+  /* Светлая тема: тёплая архитектурная подложка (как светлый первый экран),
+     НЕ чисто белая — чтобы секции держали ритм и контраст */
+  --lt-surface: #eeece6;
+  --lt-surface-2: #e4e1d8;
+  --lt-surface-bar: #e7e4dc;
+  --lt-card: #ffffff;
+  --lt-ink: #1a1c24;
+  --lt-muted: #585b66;
+  --lt-line: rgba(26, 28, 36, 0.14);
+  --lt-line-strong: rgba(26, 28, 36, 0.24);
+}
+html,
+body {
+  overflow-x: clip;
+}
+
+/* =========================================================
+   37 · АКЦИИ / АФИША — белый заголовок + компактный красный фон
+   ========================================================= */
+.promos {
+  padding-block: clamp(26px, 3vw, 44px);
+}
+.promos .section-heading {
+  margin-bottom: clamp(18px, 2vw, 28px);
+}
+.promos .eyebrow {
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 10px;
+}
+.promos .section-heading h2 {
+  color: #ffffff;
+}
+html[data-outline="on"] .promos .section-heading h2 {
+  -webkit-text-stroke: 0;
+}
+.promos .pr-flip {
+  color: rgba(255, 255, 255, 0.92);
+}
+.promos .pr-flip button {
+  background: rgba(20, 22, 30, 0.85);
+  color: #ffffff;
+}
+.promos .pr-flip button:hover {
+  background: #ffffff;
+  color: var(--dz-red);
+}
+.promos .pr-note {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* =========================================================
+   34 · HERO СЛАЙД 01 «НАРУЖКА»:
+   DOOH-медиафасад → переход на ролик → финал «Заказать»
+   ========================================================= */
+.scene--outdoor .dz-frame {
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.65s cubic-bezier(0.22, 0.75, 0.2, 1), transform 0.85s cubic-bezier(0.22, 0.75, 0.2, 1);
+  pointer-events: none;
+}
+.scene--outdoor .dz-frame .scene-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+  transform: scale(1.01);
+  transition: transform 2.6s ease-out;
+}
+.scene--outdoor.is-active.is-phase-photo .dz-frame .scene-photo {
+  transform: scale(1.07);
+}
+/* лёгкое свечение цифрового экрана DOOH */
+.scene--outdoor .dz-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 12, 18, 0.14) 0%, rgba(10, 12, 18, 0) 42%, rgba(10, 12, 18, 0.52) 100%);
+}
+.scene--outdoor.is-phase-video .dz-frame,
+.scene--outdoor.is-phase-order .dz-frame {
+  opacity: 0;
+  transform: scale(1.08);
+}
+.scene--outdoor .dz-scene-video {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #2b2f36;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+.scene--outdoor.is-phase-video .dz-scene-video,
+.scene--outdoor.is-phase-order .dz-scene-video {
+  opacity: 1;
+}
+
+/* бейдж DOOH на фото-фазе */
+.dooh-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  background: rgba(18, 20, 28, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font: 700 10.5px/1 var(--dz-body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  pointer-events: none;
+}
+.dooh-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: var(--dz-red);
+  box-shadow: 0 0 8px rgba(235, 34, 70, 0.85);
+}
+.scene--outdoor.is-phase-video .dooh-badge,
+.scene--outdoor.is-phase-order .dooh-badge {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* финал ролика: импульс нажатия кнопки «Заказать» + подтверждение */
+.dooh-order-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.scene--outdoor.is-phase-order .dooh-order-fx {
+  opacity: 1;
+}
+.dooh-order-pulse {
+  position: absolute;
+  /* точная позиция кнопки «ЗАКАЗАТЬ» в кадре ролика (45% X, 59% Y) */
+  left: 45%;
+  top: 59%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  border: 3px solid var(--dz-red);
+  box-shadow: 0 0 0 0 rgba(235, 34, 70, 0.65);
+  opacity: 0;
+}
+.scene--outdoor.is-phase-order .dooh-order-pulse {
+  animation: doohClickRipple 0.9s cubic-bezier(0.16, 0.8, 0.2, 1) forwards;
+}
+@keyframes doohClickRipple {
+  0% {
+    opacity: 1;
+    transform: scale(0.4);
+    box-shadow: 0 0 0 0 rgba(235, 34, 70, 0.65);
+  }
+  70% {
+    opacity: 0.9;
+    transform: scale(2.8);
+    box-shadow: 0 0 0 14px rgba(235, 34, 70, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(3.4);
+  }
+}
+.dooh-order-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  transform: translate(-50%, 10px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  background: #14161e;
+  border: 1px solid rgba(235, 34, 70, 0.75);
+  color: #ffffff;
+  font: 700 11.5px/1.2 var(--dz-body);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  transition: transform 0.38s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.35s ease;
+  opacity: 0;
+}
+.dooh-order-toast i {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  background: var(--dz-red);
+  color: #ffffff;
+  font-style: normal;
+  font-size: 11px;
+}
+.scene--outdoor.is-phase-order .dooh-order-toast {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* полоска этапов внизу кадра (DOOH → Выбор на карте → Заказать) */
+.dooh-steps {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 8;
+  display: flex;
+  gap: 6px;
+}
+.dooh-steps button {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(16, 18, 24, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.74);
+  font: 600 10.5px/1 var(--dz-body);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.dooh-steps button b {
+  color: var(--dz-red);
+  font-weight: 700;
+}
+.dooh-steps button:hover {
+  background: rgba(16, 18, 24, 0.92);
+  color: #ffffff;
+}
+.scene--outdoor.is-phase-photo .dooh-steps button[data-outdoor-step="photo"],
+.scene--outdoor.is-phase-video .dooh-steps button[data-outdoor-step="video"],
+.scene--outdoor.is-phase-order .dooh-steps button[data-outdoor-step="order"] {
+  background: var(--dz-red);
+  border-color: var(--dz-red);
+  color: #ffffff;
+}
+.scene--outdoor.is-phase-photo .dooh-steps button[data-outdoor-step="photo"] b,
+.scene--outdoor.is-phase-video .dooh-steps button[data-outdoor-step="video"] b,
+.scene--outdoor.is-phase-order .dooh-steps button[data-outdoor-step="order"] b {
+  color: #ffffff !important;
+}
+html:not([data-corners="sharp"]) :is(.dooh-badge, .dooh-order-toast, .dooh-steps button) {
+  border-radius: 6px;
+}
+
+/* =========================================================
+   38 · ПОЛОСА НАПРАВЛЕНИЙ ПОД ПЕРВЫМ ЭКРАНОМ
+   OOH/DOOH · Indoor · Transit · Sport · Radio · Aero · VIP Ads
+   Режимы data-stats-mode на <html>:
+     both     — направления (на тёмной подложке) + цифры
+     channels — только направления (без банальных цифр)
+     numbers  — прежняя полоса цифр
+   ========================================================= */
+.channel-strip {
+  width: 100%;
+  margin-top: clamp(20px, 2.2vw, 32px);
+  background: #1d1f27;
+  color: #ffffff;
+  border-top: 2px solid var(--dz-red);
+}
+.channel-strip-inner {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.channel-pill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: clamp(14px, 1.5vw, 20px) clamp(10px, 1.2vw, 18px);
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.22s ease, color 0.22s ease;
+}
+.channel-pill:last-child {
+  border-right: 0;
+}
+.channel-pill small {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 700 10px/1 var(--dz-body);
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+.channel-pill small::after {
+  content: "↗";
+  color: var(--dz-red);
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.channel-pill strong {
+  font-family: var(--dz-display);
+  font-weight: var(--dz-weight);
+  font-size: clamp(17px, 1.45vw, 24px);
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+}
+.channel-pill span {
+  font: 500 11px/1.2 var(--dz-body);
+  color: rgba(255, 255, 255, 0.56);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.channel-pill:hover {
+  background: rgba(235, 34, 70, 0.14);
+}
+.channel-pill:hover small {
+  color: rgba(255, 255, 255, 0.85);
+}
+.channel-pill:hover small::after {
+  opacity: 1;
+  transform: none;
+}
+.channel-pill:hover strong {
+  color: #ffffff;
+}
+.channel-pill--vip {
+  background: linear-gradient(135deg, rgba(235, 34, 70, 0.22), rgba(235, 34, 70, 0.06));
+}
+.channel-pill--vip strong {
+  color: #ffccd6;
+}
+html:not([data-corners="sharp"]):not([data-v4]) .channel-strip {
+  border-radius: var(--rv-r-sm, 10px);
+  overflow: hidden;
+}
+
+/* внутри hero-photo.html полоса направлений встроена в нижний стеклянный бар */
+html[data-v4] .v4-metrics-bar .channel-strip {
+  margin-top: 0;
+  background: transparent;
+  border-top: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+html[data-v4] .v4-metrics-bar .channel-strip-inner {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3vw, 48px);
+}
+html[data-v4] .v4-metrics-bar .channel-pill:first-child {
+  padding-left: 0;
+}
+
+/* режимы показа полосы */
+html[data-stats-mode="channels"] .hero .metric-strip {
+  display: none !important;
+}
+html[data-stats-mode="numbers"] .channel-strip {
+  display: none !important;
+}
+html[data-stats-mode="both"]:not([data-v4]) .hero .metric-strip {
+  margin-top: 16px !important;
+}
+html[data-stats-mode="channels"][data-v4] .v4-metrics-bar .channel-strip {
+  border-bottom: 0;
+}
+
+@media (max-width: 1080px) {
+  .channel-strip-inner {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .channel-pill {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+@media (max-width: 640px) {
+  .channel-strip-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .channel-pill:last-child {
+    grid-column: 1 / -1;
+  }
+  html[data-v4] .v4-metrics-bar .channel-strip-inner {
+    padding: 0 16px;
+  }
+}
+
+/* =========================================================
+   31 · ГЕОГРАФИЯ ПРИСУТСТВИЯ — интерактивные карточки городов
+   ========================================================= */
+.geo-frame {
+  position: relative;
+}
+.geo-cities-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.geo-city-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.84);
+  font: 600 12px/1 var(--dz-body);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.geo-city-chip b {
+  font-weight: 700;
+  color: var(--dz-red);
+  font-variant-numeric: tabular-nums;
+}
+.geo-city-chip:hover,
+.geo-city-chip.is-active {
+  background: var(--dz-red);
+  border-color: var(--dz-red);
+  color: #ffffff;
+}
+.geo-city-chip:hover b,
+.geo-city-chip.is-active b {
+  color: #ffffff;
+}
+html:not([data-corners="sharp"]) .geo-city-chip {
+  border-radius: 6px;
+}
+
+/* карточка города с данными по инвентарю поверх карты */
+.geo-city-card {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 25;
+  width: min(330px, calc(100% - 40px));
+  padding: 16px 18px;
+  background: rgba(22, 24, 32, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+.geo-city-card.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+html:not([data-corners="sharp"]) .geo-city-card {
+  border-radius: var(--rv-r-sm, 10px);
+}
+.geo-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.geo-card-region {
+  display: inline-block;
+  font: 700 10px/1 var(--dz-body);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dz-red);
+  margin-bottom: 4px;
+}
+.geo-card-name {
+  margin: 0;
+  font-family: var(--dz-display);
+  font-weight: var(--dz-weight);
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.geo-card-close {
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+.geo-card-close:hover {
+  background: var(--dz-red);
+  border-color: var(--dz-red);
+  color: #ffffff;
+}
+.geo-card-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 8px 0 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  margin-bottom: 10px;
+}
+.geo-card-total strong {
+  font-family: var(--dz-display);
+  font-weight: var(--dz-weight);
+  font-size: 32px;
+  line-height: 1;
+  color: #ffffff;
+}
+.geo-card-total span {
+  font: 600 11.5px/1.2 var(--dz-body);
+  color: rgba(255, 255, 255, 0.68);
+  text-align: right;
+}
+.geo-card-bars {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.geo-card-bars li {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 8px;
+  font: 600 11.5px/1 var(--dz-body);
+  color: rgba(255, 255, 255, 0.85);
+}
+.geo-card-bars li i {
+  display: block;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  position: relative;
+  overflow: hidden;
+}
+.geo-card-bars li i em {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p, 40%);
+  background: var(--dz-red);
+}
+.geo-card-bars li b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
+}
+.geo-card-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  background: var(--dz-red);
+  color: #ffffff;
+  font: 700 11px/1 var(--dz-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.geo-card-cta:hover {
+  background: #ffffff;
+  color: #161820;
+}
+html:not([data-corners="sharp"]) .geo-card-cta {
+  border-radius: 6px;
+}
+
+/* интерактивные пины на Яндекс.Карте */
+.dz-pin--geo {
+  width: 15px;
+  height: 15px;
+  margin: -7.5px 0 0 -7.5px;
+  background: var(--dz-red);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(235, 34, 70, 0.34);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.dz-pin--geo:hover,
+.dz-pin--geo.is-active {
+  transform: scale(1.42);
+  box-shadow: 0 0 0 8px rgba(235, 34, 70, 0.38);
+}
+.geo-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 20px;
+}
+.geo-map-hint {
+  position: static;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.78);
+  font: 600 11px/1.2 var(--dz-body);
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+html:not([data-corners="sharp"]) .geo-map-hint {
+  border-radius: 6px;
+}
+
+/* запасной интерактивный слой точек, пока Яндекс.Карта грузится или офлайн */
+.geo-fallback-pins {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background:
+    radial-gradient(circle at 38% 58%, rgba(235, 34, 70, 0.08), transparent 48%),
+    linear-gradient(rgba(34, 36, 47, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 36, 47, 0.06) 1px, transparent 1px),
+    #e5e3dc;
+  background-size: 100% 100%, 32px 32px, 32px 32px, 100% 100%;
+}
+.geo-map.has-map .geo-fallback-pins {
+  display: none;
+}
+.geo-fb-dot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px 4px 6px;
+  border: 1px solid rgba(20, 22, 30, 0.16);
+  background: rgba(255, 255, 255, 0.92);
+  color: #1a1c24;
+  font: 700 11px/1 var(--dz-body);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(20, 22, 30, 0.12);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.geo-fb-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--dz-red);
+}
+.geo-fb-dot:hover,
+.geo-fb-dot.is-active {
+  z-index: 8;
+  background: var(--dz-red);
+  border-color: var(--dz-red);
+  color: #ffffff;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+.geo-fb-dot:hover::before,
+.geo-fb-dot.is-active::before {
+  background: #ffffff;
+}
+
+/* =========================================================
+   36 · ПОЛНОЕ ПЕРЕКЛЮЧЕНИЕ ТЁМНОЙ (ОСНОВНОЙ) И СВЕТЛОЙ ТЕМЫ
+   data-theme="dark" (по умолчанию) | data-theme="light"
+   ========================================================= */
+
+/* ── Переключатель темы в шапке (работает и на index.html, и на hero-photo.html) ── */
+.site-header .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.site-header .theme-toggle-track {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  width: 60px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.site-header .theme-icon {
+  position: relative;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.25s ease;
+}
+.site-header .theme-toggle-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 26px;
+  height: 24px;
+  background: var(--dz-red);
+  transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.25, 1), background 0.25s ease;
+}
+/* aria-pressed="true" → Тёмная тема (луна справа активна) */
+.site-header .theme-toggle[aria-pressed="true"] .theme-toggle-thumb {
+  transform: translateX(28px);
+}
+.site-header .theme-toggle[aria-pressed="true"] .theme-icon--moon {
+  color: #ffffff;
+}
+/* aria-pressed="false" → Светлая тема (солнце слева активно) */
+.site-header .theme-toggle[aria-pressed="false"] .theme-toggle-thumb {
+  transform: translateX(0);
+}
+.site-header .theme-toggle[aria-pressed="false"] .theme-icon--sun {
+  color: #ffffff;
+}
+
+/* ── ТЁМНАЯ ТЕМА (ОСНОВНАЯ) — шапка на index.html тоже тёмно-графитовая ── */
+html[data-theme="dark"]:not([data-v4]) .site-header {
+  background: rgba(29, 31, 39, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+html[data-theme="dark"]:not([data-v4]) .site-header .desktop-nav a,
+html[data-theme="dark"]:not([data-v4]) .site-header .header-phone {
+  color: rgba(255, 255, 255, 0.88);
+}
+html[data-theme="dark"]:not([data-v4]) .site-header .desktop-nav a:hover,
+html[data-theme="dark"]:not([data-v4]) .site-header .header-phone:hover {
+  color: #ffffff;
+}
+html[data-theme="dark"]:not([data-v4]) .site-header .menu-button span {
+  background: #ffffff;
+}
+html[data-theme="dark"]:not([data-v4]) .mobile-menu {
+  background: #1d1f27;
+  color: #ffffff;
+}
+html[data-theme="dark"]:not([data-v4]) .mobile-menu a {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+/* в тёмной теме index.html — первый экран тёмно-графитовый (основная концепция) */
+html[data-theme="dark"]:not([data-v4]) .hero .hero-grid {
+  background: var(--rv-mid, #1d1f27);
+  box-shadow: 0 0 0 100vmax var(--rv-mid, #1d1f27);
+  color: var(--dz-white);
+}
+html[data-theme="dark"]:not([data-v4]) .hero :is(.eyebrow, .dz-title, .dz-tm, .hero-proof) {
+  color: var(--dz-white);
+}
+html[data-theme="dark"]:not([data-v4]) .hero .hero-lead {
+  color: var(--rv-mid-muted, rgba(255, 255, 255, 0.72));
+}
+html[data-theme="dark"]:not([data-v4]) .hero .hero-proof li {
+  border-bottom-color: var(--rv-mid-line, rgba(255, 255, 255, 0.16));
+}
+html[data-theme="dark"]:not([data-v4]) .hero .button--dark {
+  background: var(--dz-white);
+  color: var(--rv-ink);
+  box-shadow: inset 0 0 0 2px var(--dz-white);
+}
+html[data-theme="dark"]:not([data-v4]) .hero .button--dark:hover {
+  background: transparent;
+  color: var(--dz-white);
+}
+html[data-theme="dark"]:not([data-v4]) .hero .button--primary:hover {
+  background: var(--dz-white);
+  color: var(--rv-ink);
+}
+html[data-theme="dark"]:not([data-v4]) .hero .hero-stage {
+  background: var(--dz-white);
+  color: var(--rv-ink);
+}
+html[data-theme="dark"]:not([data-v4]) .hero .stage-top {
+  color: var(--rv-muted);
+}
+html[data-theme="dark"]:not([data-v4]) .hero .dz-stage-cta {
+  color: var(--rv-ink);
+}
+html[data-theme="dark"]:not([data-v4]) .hero .stage-dots button {
+  border-top-color: var(--rv-line);
+  color: var(--rv-muted);
+}
+html[data-theme="dark"]:not([data-v4]) .hero .stage-dots button:hover,
+html[data-theme="dark"]:not([data-v4]) .hero .stage-dots button[aria-selected="true"] {
+  color: var(--rv-ink);
+}
+
+/* =========================================================
+   СВЕТЛАЯ ТЕМА ДЛЯ ВСЕХ СЕКЦИЙ СТРАНИЦЫ (html[data-theme="light"])
+   Все бывшие тёмные блоки получают тёплую подложку (--lt-surface),
+   как светлый первый экран — НЕ чисто белую!
+   ========================================================= */
+html[data-theme="light"] .site-header {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--lt-line);
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .site-header .desktop-nav a,
+html[data-theme="light"] .site-header .header-phone {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .site-header .desktop-nav a:hover,
+html[data-theme="light"] .site-header .header-phone:hover {
+  color: var(--dz-red);
+}
+html[data-theme="light"] .site-header .menu-button span {
+  background: var(--lt-ink);
+}
+html[data-theme="light"] .site-header .theme-toggle-track {
+  border-color: var(--lt-line-strong);
+  background: var(--lt-surface);
+}
+html[data-theme="light"] .site-header .theme-icon {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .site-header .theme-toggle[aria-pressed="false"] .theme-icon--sun {
+  color: #ffffff;
+}
+html[data-theme="light"] .mobile-menu {
+  background: var(--lt-surface);
+  color: var(--lt-ink);
+  border-bottom-color: var(--lt-line);
+}
+html[data-theme="light"] .mobile-menu a {
+  color: var(--lt-ink);
+  border-color: var(--lt-line);
+}
+
+/* ── Светлая тема · Hero (без фото, index.html) ────────── */
+html[data-theme="light"]:not([data-v4]) .hero .hero-grid {
+  background: var(--lt-surface);
+  box-shadow: 0 0 0 100vmax var(--lt-surface);
+  color: var(--lt-ink);
+}
+html[data-theme="light"]:not([data-v4]) .hero :is(.eyebrow, .dz-title, .dz-tm, .hero-proof) {
+  color: var(--lt-ink);
+}
+html[data-theme="light"]:not([data-v4]) .hero .hero-lead {
+  color: var(--lt-muted);
+}
+html[data-theme="light"]:not([data-v4]) .hero .hero-proof li {
+  border-bottom-color: var(--lt-line);
+}
+html[data-theme="light"]:not([data-v4]) .hero .button--primary:hover {
+  background: var(--lt-ink);
+  color: #ffffff;
+}
+html[data-theme="light"]:not([data-v4]) .hero .button--dark {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--lt-ink);
+  box-shadow: inset 0 0 0 2px var(--lt-ink);
+}
+html[data-theme="light"]:not([data-v4]) .hero .button--dark:hover {
+  background: var(--lt-ink);
+  color: #ffffff;
+}
+html[data-theme="light"]:not([data-v4]) .hero .hero-stage {
+  background: #ffffff;
+  color: var(--lt-ink);
+  border: 1px solid var(--lt-line);
+  box-shadow: 0 22px 48px rgba(26, 28, 36, 0.1);
+}
+html[data-theme="light"]:not([data-v4]) .hero .stage-top {
+  color: var(--lt-muted);
+}
+html[data-theme="light"]:not([data-v4]) .hero .dz-stage-cta {
+  color: var(--lt-ink);
+}
+html[data-theme="light"]:not([data-v4]) .hero .stage-dots button {
+  border-top-color: var(--lt-line);
+  color: var(--lt-muted);
+}
+html[data-theme="light"]:not([data-v4]) .hero .stage-dots button:hover,
+html[data-theme="light"]:not([data-v4]) .hero .stage-dots button[aria-selected="true"] {
+  color: var(--lt-ink);
+}
+
+/* ── Светлая тема · Hero С ФОТО (hero-photo.html) ──────── */
+html[data-theme="light"][data-v4] {
+  --v4-bg-image: url("assets/photos-light/hero-city-day.jpg");
+}
+html[data-theme="light"][data-v4] .hero.section-shell {
+  background: var(--lt-surface);
+  color: var(--lt-ink);
+}
+html[data-theme="light"][data-v4] .v4-backdrop {
+  background-color: #eaebee;
+  filter: saturate(0.92) contrast(1.03) brightness(1);
+}
+html[data-theme="light"][data-v4] .v4-scrim {
+  background:
+    linear-gradient(
+      96deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.12) 44%,
+      rgba(255, 255, 255, 0.02) 74%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 0) 78%,
+      rgba(238, 236, 230, 0.34) 100%
+    );
+}
+html[data-theme="light"][data-v4][data-scrim="dense"] .v4-scrim {
+  background:
+    linear-gradient(
+      96deg,
+      rgba(255, 255, 255, 0.48) 0%,
+      rgba(255, 255, 255, 0.26) 48%,
+      rgba(255, 255, 255, 0.08) 78%,
+      rgba(255, 255, 255, 0.04) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0) 22%,
+      rgba(255, 255, 255, 0) 74%,
+      rgba(238, 236, 230, 0.48) 100%
+    );
+}
+html[data-theme="light"][data-v4] .hero .hero-copy {
+  background: rgba(244, 243, 240, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    0 24px 56px rgba(20, 20, 26, 0.12),
+    0 4px 16px rgba(20, 20, 26, 0.06);
+}
+html[data-theme="light"][data-v4][data-scrim="dense"] .hero .hero-copy {
+  background: rgba(244, 243, 240, 0.94);
+}
+html[data-theme="light"][data-v4] .hero .eyebrow {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: var(--lt-line);
+  color: var(--lt-muted);
+}
+html[data-theme="light"][data-v4] .hero .dz-title {
+  color: var(--lt-ink);
+  text-shadow: none;
+}
+html[data-theme="light"][data-v4] .hero .hero-lead {
+  color: #363842;
+}
+html[data-theme="light"][data-v4] .hero .button--dark {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: var(--lt-ink);
+  color: var(--lt-ink);
+}
+html[data-theme="light"][data-v4] .hero .button--dark:hover {
+  background: var(--lt-ink);
+  border-color: var(--lt-ink);
+  color: #ffffff;
+}
+html[data-theme="light"][data-v4] .hero .hero-proof {
+  border-top-color: var(--lt-line);
+  color: var(--lt-ink);
+}
+html[data-theme="light"][data-v4] .hero .hero-proof li {
+  color: #24262e;
+}
+html[data-theme="light"][data-v4] .hero .hero-stage {
+  border-color: var(--lt-line);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.14),
+    0 6px 20px rgba(0, 0, 0, 0.06);
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar {
+  background: rgba(242, 240, 235, 0.88);
+  border-top-color: var(--lt-line);
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar .metric-strip > div {
+  border-right-color: var(--lt-line);
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar .metric-strip strong {
+  color: var(--lt-ink);
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar .metric-strip span {
+  color: var(--lt-muted);
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-strip {
+  border-bottom-color: var(--lt-line);
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill {
+  border-right-color: var(--lt-line);
+  color: var(--lt-ink);
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill small {
+  color: var(--lt-muted);
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill strong {
+  color: var(--lt-ink);
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill span {
+  color: var(--lt-muted);
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill--vip {
+  background: rgba(235, 34, 70, 0.09);
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill--vip strong {
+  color: var(--dz-red);
+}
+
+/* ── Светлая тема · Полоса направлений (на index.html) ── */
+/* Сохраняем лёгкую тёплую подложку или контрастный акцент в светлой теме */
+html[data-theme="light"]:not([data-v4]) .channel-strip {
+  background: var(--lt-surface);
+  color: var(--lt-ink);
+  border: 1px solid var(--lt-line);
+  border-top: 2px solid var(--dz-red);
+}
+html[data-theme="light"]:not([data-v4]) .channel-pill {
+  border-right-color: var(--lt-line);
+  color: var(--lt-ink);
+}
+html[data-theme="light"]:not([data-v4]) .channel-pill small,
+html[data-theme="light"]:not([data-v4]) .channel-pill span {
+  color: var(--lt-muted);
+}
+html[data-theme="light"]:not([data-v4]) .channel-pill strong {
+  color: var(--lt-ink);
+}
+html[data-theme="light"]:not([data-v4]) .channel-pill:hover {
+  background: rgba(235, 34, 70, 0.08);
+}
+html[data-theme="light"]:not([data-v4]) .channel-pill--vip {
+  background: rgba(235, 34, 70, 0.09);
+}
+html[data-theme="light"]:not([data-v4]) .channel-pill--vip strong {
+  color: var(--dz-red);
+}
+
+/* ── Светлая тема · 03 КОНСТРУКТОР (тёплая подложка --lt-surface, не чисто белый!) ── */
+html[data-theme="light"] .builder {
+  background: var(--lt-surface);
+  background-image:
+    linear-gradient(rgba(26, 28, 36, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 28, 36, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+  color: var(--lt-ink);
+  border-top: 1px solid var(--lt-line);
+  border-bottom: 1px solid var(--lt-line);
+}
+html[data-theme="light"] .builder .eyebrow {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .builder-heading h2 {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .builder-sub {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .builder-form .field-label {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .builder-form select,
+html[data-theme="light"] .builder-form .dz-select-btn,
+html[data-theme="light"] .builder-form .picker-button,
+html[data-theme="light"] .builder-form .budget-track,
+html[data-theme="light"] .builder-form input:not([type="range"]):not([type="checkbox"]) {
+  background-color: var(--lt-card);
+  border-color: var(--lt-line-strong);
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .builder-form .dz-select-btn::after,
+html[data-theme="light"] .builder-form .picker-button::after {
+  border-color: var(--lt-ink);
+}
+html[data-theme="light"] .builder-form .field--budget output {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .builder-form input[type="range"] {
+  background: rgba(26, 28, 36, 0.2);
+}
+html[data-theme="light"] .builder-form .builder-submit {
+  color: #ffffff;
+}
+html[data-theme="light"] .builder-form .builder-submit:hover {
+  background: var(--lt-ink);
+  color: #ffffff;
+}
+html[data-theme="light"] .builder .process-step {
+  border-bottom-color: var(--lt-line);
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .builder .process-step b {
+  color: var(--dz-red);
+}
+html[data-theme="light"] .builder .process-step span {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .builder .process-step--muted b {
+  color: rgba(26, 28, 36, 0.36);
+}
+html[data-theme="light"] .builder .process-step--muted span {
+  color: var(--lt-muted);
+}
+/* в светлой теме акцентные фрагменты заголовков всегда сочного красного цвета */
+html[data-theme="light"] :is(.builder-heading h2 span, .accuracy h2 span, .platform h2 span, .contact h2 strong) {
+  color: var(--dz-red);
+  -webkit-text-fill-color: var(--dz-red);
+}
+html[data-theme="light"] .builder-gate,
+html[data-theme="light"] .builder-result {
+  border: 1px solid var(--lt-line);
+  box-shadow: 0 20px 44px rgba(26, 28, 36, 0.08);
+}
+
+/* ── Светлая тема · 05 ТОЧНЫЙ РАСЧЁТ + ГЕОГРАФИЯ (тёплая подложка --lt-surface) ── */
+html[data-theme="light"] .accuracy {
+  background: var(--lt-surface);
+  color: var(--lt-ink);
+  border-top: 1px solid var(--lt-line);
+  border-bottom: 1px solid var(--lt-line);
+}
+html[data-theme="light"] .accuracy .eyebrow,
+html[data-theme="light"] .accuracy .geo-head .result-label {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .accuracy h2 {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .accuracy .accuracy-copy > p:not(.eyebrow) {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .accuracy .dz-includes li {
+  color: var(--lt-ink);
+  border-bottom-color: var(--lt-line);
+}
+html[data-theme="light"] .accuracy .button--primary {
+  color: #ffffff;
+}
+html[data-theme="light"] .accuracy .button--primary:hover {
+  background: var(--lt-ink);
+  color: #ffffff;
+}
+html[data-theme="light"] .accuracy .cost-card {
+  background: var(--lt-card);
+  border: 1px solid var(--lt-line);
+  box-shadow: 0 18px 40px -24px rgba(26, 28, 36, 0.22);
+}
+html[data-theme="light"] .accuracy .geo-block {
+  border-top-color: var(--lt-line);
+}
+html[data-theme="light"] .accuracy .geo-frame {
+  background: var(--lt-surface-2);
+  border: 1px solid var(--lt-line);
+}
+html[data-theme="light"] .accuracy .geo-stats-cap,
+html[data-theme="light"] .accuracy .geo-stats span {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .accuracy .geo-stats b {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .accuracy .geo-stats div {
+  border-top-color: var(--lt-line);
+}
+html[data-theme="light"] .geo-city-chip {
+  background: var(--lt-card);
+  border-color: var(--lt-line-strong);
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .geo-city-chip:hover,
+html[data-theme="light"] .geo-city-chip.is-active {
+  background: var(--dz-red);
+  border-color: var(--dz-red);
+  color: #ffffff;
+}
+html[data-theme="light"] .geo-city-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: var(--lt-line-strong);
+  color: var(--lt-ink);
+  box-shadow: 0 22px 48px rgba(26, 28, 36, 0.18);
+}
+html[data-theme="light"] .geo-card-name,
+html[data-theme="light"] .geo-card-total strong,
+html[data-theme="light"] .geo-card-bars li b {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .geo-card-total {
+  border-color: var(--lt-line);
+}
+html[data-theme="light"] .geo-card-total span,
+html[data-theme="light"] .geo-card-bars li {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .geo-card-bars li i {
+  background: rgba(26, 28, 36, 0.1);
+}
+html[data-theme="light"] .geo-card-close {
+  border-color: var(--lt-line-strong);
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .geo-card-cta:hover {
+  background: var(--lt-ink);
+  color: #ffffff;
+}
+html[data-theme="light"] .geo-map-hint {
+  background: var(--lt-card);
+  border-color: var(--lt-line-strong);
+  color: var(--lt-muted);
+}
+
+/* ── Светлая тема · 06 КЕЙСЫ (карточка на тёплой подложке) ── */
+html[data-theme="light"] .cases .show-panel,
+html[data-theme="light"] .showcase--cases .show-copy {
+  background: var(--lt-surface);
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .cases .show-panel {
+  border: 1px solid var(--lt-line);
+}
+html[data-theme="light"] .cases :is(.show-copy h3, .show-task, .show-facts dd, .show-result span) {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .cases :is(.show-task b, .show-facts dt, .show-figure small) {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .cases :is(.show-task, .show-result, .show-facts, .show-facts > div, .show-result span) {
+  border-top-color: var(--lt-line);
+}
+html[data-theme="light"] .cases .show-copy .button {
+  background: var(--dz-red);
+  color: #ffffff;
+}
+html[data-theme="light"] .cases .show-copy .button:hover {
+  background: var(--lt-ink);
+  color: #ffffff;
+}
+
+/* ── Светлая тема · 09 ПЛАТФОРМА (тёплая подложка --lt-surface) ── */
+html[data-theme="light"] .platform {
+  background: var(--lt-surface);
+  color: var(--lt-ink);
+  border-top: 1px solid var(--lt-line);
+  border-bottom: 1px solid var(--lt-line);
+}
+html[data-theme="light"] .platform .eyebrow {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .platform h2,
+html[data-theme="light"] .platform .platform-role {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .platform-split {
+  border-top-color: var(--lt-line);
+}
+html[data-theme="light"] .platform-side + .platform-side {
+  border-left-color: var(--lt-line);
+  border-top-color: var(--lt-line);
+}
+html[data-theme="light"] .platform-side li {
+  border-bottom-color: var(--lt-line);
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .platform-side:first-child .button {
+  color: #ffffff;
+}
+html[data-theme="light"] .platform-side:first-child .button:hover,
+html[data-theme="light"] .platform-side + .platform-side .button:hover {
+  background: var(--lt-ink);
+  color: #ffffff;
+}
+html[data-theme="light"] .platform-side + .platform-side .button {
+  color: var(--lt-ink);
+  box-shadow: inset 0 0 0 2px var(--lt-ink);
+}
+html[data-theme="light"] .pf-node small {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .pf-node b {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .pf-node--core small {
+  color: rgba(255, 255, 255, 0.85);
+}
+html[data-theme="light"] .pf-node--core b {
+  color: #ffffff;
+}
+html[data-theme="light"] .pf-arrow {
+  border-color: var(--lt-line-strong);
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .pf-arrow::after {
+  border-color: var(--lt-line-strong);
+}
+html[data-theme="light"] .pf-arrow--fwd {
+  color: var(--lt-ink);
+  border-bottom-color: var(--dz-red);
+}
+html[data-theme="light"] .pf-arrow--fwd::after {
+  border-color: var(--dz-red);
+}
+html[data-theme="light"] .platform .platform-visual {
+  border: 1px solid var(--lt-line);
+  background: var(--lt-card);
+  box-shadow: 0 14px 32px rgba(26, 28, 36, 0.06);
+}
+
+/* ── Светлая тема · 11 КОНТАКТЫ (тёплая подложка --lt-surface) ── */
+html[data-theme="light"] .contact {
+  background: var(--lt-surface);
+  color: var(--lt-ink);
+  border-top: 1px solid var(--lt-line);
+}
+html[data-theme="light"] .contact .eyebrow {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .contact h2 {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .contact-lead {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .contact .contact-info {
+  border-top-color: var(--lt-line);
+}
+html[data-theme="light"] .contact .contact-info li {
+  border-bottom-color: var(--lt-line);
+}
+html[data-theme="light"] .contact .contact-info small {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .contact .contact-info a,
+html[data-theme="light"] .contact .contact-info span {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .contact .contact-info a:hover {
+  color: var(--dz-red);
+}
+html[data-theme="light"] .contact-form .field-label {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .contact .contact-form input:not([type="checkbox"]),
+html[data-theme="light"] .contact .contact-form textarea {
+  background: var(--lt-card);
+  border-color: var(--lt-line-strong);
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .contact .contact-form input::placeholder,
+html[data-theme="light"] .contact .contact-form textarea::placeholder {
+  color: #8c8f99;
+}
+html[data-theme="light"] .contact .contact-form .dz-consent {
+  color: var(--lt-muted);
+}
+html[data-theme="light"] .contact .contact-form .dz-consent a {
+  color: var(--lt-ink);
+}
+html[data-theme="light"] .contact .contact-form .dz-consent-box {
+  border-color: var(--lt-line-strong);
+  background: var(--lt-card);
+}
+html[data-theme="light"] .contact .contact-form .button {
+  color: #ffffff;
+}
+html[data-theme="light"] .contact .contact-form .button:hover {
+  background: var(--lt-ink);
+  color: #ffffff;
+}
+
+/* ── Светлая тема · Подвал ── */
+html[data-theme="light"] .site-footer {
+  background: #f7f6f2;
+  border-top: 1px solid var(--lt-line);
+}
+
+/* ── Панель показа: компактный перенос на узких экранах ── */
+.dz-fontpick {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 4px;
+}

@@ -1,9 +1,10 @@
 /* =========================================================
-   ADSPACE Group — правка 29 (29.10): эффекты блока «Акции».
-   Переключатель — data-promofx на <html> (см. promo-fx.js).
+   ADSPACE Group — эффекты блока «Акции / Афиша»
+   (правки 29, 32, 33, 37, 39)
    ========================================================= */
 
-.pr-drum-hint {
+.pr-drum-hint,
+.pr-drum-rail {
   display: none;
 }
 
@@ -27,7 +28,6 @@ html[data-promofx="fly"] .pr-page.is-enter .pr-media .dz-frame {
   animation: fxPhotoIn 1.3s cubic-bezier(0.16, 0.8, 0.2, 1) both;
   animation-delay: calc(var(--n, 0) * 110ms);
 }
-/* наведение: карточка поднимается, фото крупнее */
 html[data-promofx="fly"] .promos .pr-card {
   transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease;
 }
@@ -40,41 +40,265 @@ html[data-promofx="fly"] .promos .pr-card:hover .pr-media .dz-frame {
   transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-/* ── Б · вырезка из газеты ─────────────────────────────── */
-html[data-promofx="cutout"] .promos .pr-card {
+/* ── Б · вырезка из газеты (правка 39) ───────────────────
+   Все 8 акций на одном экране (сетка 4×2), компактные и читаемые.
+   При наведении карточка «вылетает вперёд» поверх остальных,
+   как газетная вырезка на ТВ; остальные мягко приглушаются. */
+html[data-promofx="cutout"] .promos .pr-flip {
+  display: none;
+}
+html[data-promofx="cutout"] .promos {
   position: relative;
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.35s ease, filter 0.35s ease,
-    box-shadow 0.4s ease, outline-color 0.3s ease;
+  isolation: isolate;
+  box-shadow: none !important;
+  clip-path: none !important;
+  overflow: visible;
+}
+html[data-promofx="cutout"] .promos::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  background: var(--dz-red);
+  z-index: -1;
+}
+html[data-promofx="cutout"] .promos .pr-stage {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding-block: 10px 14px;
+  overflow: visible;
+}
+html[data-promofx="cutout"] .promos .pr-page,
+html[data-promofx="cutout"] .promos .pr-page[hidden] {
+  display: contents;
+}
+html[data-promofx="cutout"] .promos .pr-card,
+html[data-promofx="cutout"] .promos .pr-card--main,
+html[data-promofx="cutout"] .promos .pr-card--wide {
+  position: relative;
+  grid-column: span 1 !important;
+  grid-row: span 1 !important;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  background: var(--dz-white);
+  color: var(--rv-ink, #1d1f27);
+  z-index: 1;
+  transform-origin: 50% 50%;
+  transition:
+    transform 0.38s cubic-bezier(0.18, 0.9, 0.28, 1.08),
+    filter 0.32s ease,
+    box-shadow 0.38s ease,
+    outline-color 0.25s ease;
   outline: 2px dashed transparent;
-  outline-offset: 8px;
+  outline-offset: 6px;
+  box-shadow: 0 8px 22px rgba(40, 0, 8, 0.16);
 }
-/* остальные гаснут, «вырезанная» — поднимается с тенью и наклоном,
-   вокруг — пунктир линии отреза */
-/* гаснут в серый, а не прозрачностью: иначе розовеют на красном */
-html[data-promofx="cutout"] .pr-page:has(.pr-card:hover) .pr-card:not(:hover) {
-  filter: grayscale(0.9) brightness(0.8) contrast(0.9);
-  transform: scale(0.98);
+html[data-promofx="cutout"] .promos .pr-card[data-cutout-edge="left"] {
+  transform-origin: 12% 50%;
 }
-html[data-promofx="cutout"] .promos .pr-card:hover {
-  z-index: 3;
-  transform: translateY(-12px) rotate(-1.4deg) scale(1.03);
-  box-shadow: 0 32px 60px rgba(40, 0, 8, 0.45);
-  outline-color: rgba(255, 255, 255, 0.95);
+html[data-promofx="cutout"] .promos .pr-card[data-cutout-edge="right"] {
+  transform-origin: 88% 50%;
 }
-html[data-promofx="cutout"] .promos .pr-card:hover .pr-media .dz-frame {
-  transform: scale(1.06);
-}
-
-/* ── А · барабан ───────────────────────────────────────── */
-/* барабан — обычный блок своей высоты: страница не едет,
-   колесо над ним крутит карточки (см. promo-fx.js) */
-html[data-promofx="drum"] .promos .pr-stage {
+html[data-promofx="cutout"] .promos .pr-card .pr-media,
+html[data-promofx="cutout"] .promos .pr-card--main .pr-media,
+html[data-promofx="cutout"] .promos .pr-card--wide .pr-media,
+html[data-promofx="cutout"] .promos .pr-card:not(.pr-card--main):not(.pr-card--wide) .pr-media {
   position: relative;
-  height: clamp(460px, 72vh, 660px);
-  perspective: 1800px;
+  inset: auto;
+  width: 100%;
+  height: clamp(118px, 9.8vw, 150px);
+  min-height: 0;
+  flex: 0 0 auto;
   overflow: hidden;
 }
-/* подпись «Цена уже с учётом…» в барабане не нужна */
+html[data-promofx="cutout"] .promos .pr-card .pr-body,
+html[data-promofx="cutout"] .promos .pr-card--main .pr-body,
+html[data-promofx="cutout"] .promos .pr-card--wide .pr-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 12px 14px 14px;
+  gap: 6px;
+}
+html[data-promofx="cutout"] .promos .pr-card .pr-tag {
+  align-self: flex-start;
+  margin-bottom: 0;
+  padding: 3px 7px;
+  font-size: 9px;
+}
+html[data-promofx="cutout"] .promos .pr-card h3 {
+  margin: 0;
+  font-size: clamp(14px, 1.05vw, 17px);
+  line-height: 1.2;
+  color: var(--rv-ink, #1d1f27);
+}
+html[data-promofx="cutout"] .promos .pr-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.38;
+  color: #4b4d57;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+html[data-promofx="cutout"] .promos .pr-card .pr-remark {
+  display: none;
+}
+html[data-promofx="cutout"] .promos .pr-card .pr-figure {
+  font-size: clamp(22px, 1.8vw, 30px);
+  line-height: 1;
+}
+html[data-promofx="cutout"] .promos .pr-card--wide .pr-body .pr-figure {
+  margin: 0;
+  color: var(--dz-red);
+}
+html[data-promofx="cutout"] .promos .pr-card .pr-meta {
+  margin: 2px 0 0;
+  gap: 4px;
+}
+html[data-promofx="cutout"] .promos .pr-card .pr-meta span {
+  padding: 3px 6px;
+  font-size: 10px;
+}
+html[data-promofx="cutout"] .promos .pr-card .pr-more {
+  margin-top: auto;
+  padding: 7px 10px;
+  font-size: 10px;
+  align-self: flex-start;
+}
+html[data-promofx="cutout"] .promos .pr-story-head b {
+  font-size: 11px;
+}
+html[data-promofx="cutout"] .promos .pr-story-head small {
+  font-size: 9.5px;
+}
+html[data-promofx="cutout"] .promos .pr-story-ava {
+  width: 26px;
+  height: 26px;
+}
+/* при наведении остальные мягко уходят в тень, выбранная вылетает вперёд */
+html[data-promofx="cutout"] .pr-stage:has(.pr-card:hover) .pr-card:not(:hover) {
+  filter: grayscale(0.75) brightness(0.72) contrast(0.92);
+  transform: scale(0.95);
+}
+html[data-promofx="cutout"] .promos .pr-card:hover {
+  z-index: 40;
+  transform: translateY(-10px) scale(1.22) rotate(-1.4deg);
+  box-shadow:
+    0 34px 72px rgba(24, 0, 6, 0.58),
+    0 10px 24px rgba(24, 0, 6, 0.34),
+    0 0 0 2px rgba(255, 255, 255, 0.96);
+  outline-color: rgba(255, 255, 255, 0.92);
+}
+html[data-promofx="cutout"] .promos .pr-card:nth-child(even):hover {
+  transform: translateY(-10px) scale(1.22) rotate(1.2deg);
+}
+html[data-promofx="cutout"] .promos .pr-card:hover p {
+  -webkit-line-clamp: 4;
+}
+html[data-promofx="cutout"] .promos .pr-card:hover .pr-media .dz-frame {
+  transform: scale(1.07);
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html[data-promofx="cutout"] .promos .pr-card:hover .pr-more {
+  background: var(--dz-red);
+  border-color: var(--dz-red);
+  color: var(--dz-white);
+}
+
+@media (max-width: 1100px) {
+  html[data-promofx="cutout"] .promos .pr-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  html[data-promofx="cutout"] .promos .pr-card[data-cutout-edge="left"],
+  html[data-promofx="cutout"] .promos .pr-card[data-cutout-edge="right"] {
+    transform-origin: 50% 50%;
+  }
+  html[data-promofx="cutout"] .promos .pr-card:hover,
+  html[data-promofx="cutout"] .promos .pr-card:nth-child(even):hover {
+    transform: translateY(-8px) scale(1.08) rotate(-0.8deg);
+  }
+}
+@media (max-width: 560px) {
+  html[data-promofx="cutout"] .promos .pr-stage {
+    grid-template-columns: 1fr;
+  }
+  html[data-promofx="cutout"] .promos .pr-card:hover,
+  html[data-promofx="cutout"] .promos .pr-card:nth-child(even):hover {
+    transform: translateY(-4px) scale(1.02);
+  }
+}
+
+/* ── А · горизонтальный барабан во весь экран (правка 33) ──
+   Цельная полноэкранная сцена: превью соседних акций органично
+   проглядывают слева и справа, мягкий перелив по курсору и
+   единая нижняя направляющая. */
+html[data-promofx="drum"] .promos {
+  position: relative;
+  isolation: isolate;
+  box-shadow: none !important;
+  clip-path: none !important;
+  overflow: visible;
+  padding-bottom: clamp(20px, 2.4vw, 34px);
+}
+html[data-promofx="drum"] .promos .pr-flip {
+  display: none;
+}
+html[data-promofx="drum"] .promos::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  background: var(--dz-red);
+  z-index: -1;
+}
+html[data-promofx="drum"] .promos .pr-wrap {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  position: relative;
+}
+html[data-promofx="drum"] .promos .pr-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(440px, 60vh, 570px);
+  padding-bottom: 62px;
+  perspective: 1800px;
+  perspective-origin: 50% 46%;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+html[data-promofx="drum"] .promos .pr-stage.is-dragging {
+  cursor: grabbing;
+}
+/* мягкое растворение краёв — боковые превью органично выходят из красного поля */
+html[data-promofx="drum"] .promos .pr-stage::before,
+html[data-promofx="drum"] .promos .pr-stage::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 62px;
+  width: clamp(32px, 6vw, 110px);
+  z-index: 140;
+  pointer-events: none;
+}
+html[data-promofx="drum"] .promos .pr-stage::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--dz-red) 0%, rgba(235, 34, 70, 0) 100%);
+}
+html[data-promofx="drum"] .promos .pr-stage::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--dz-red) 0%, rgba(235, 34, 70, 0) 100%);
+}
 html[data-promofx="drum"] .promos .pr-note {
   display: none;
 }
@@ -87,17 +311,50 @@ html[data-promofx="drum"] .promos .pr-card--main,
 html[data-promofx="drum"] .promos .pr-card--wide {
   position: absolute;
   left: 50%;
-  top: 50%;
-  width: min(980px, 100%);
-  height: clamp(300px, 52vh, 460px);
+  top: calc(50% - 28px);
+  width: min(860px, 66vw);
+  height: clamp(320px, 46vh, 430px);
   min-height: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  background: var(--dz-white);
+  color: var(--rv-ink, #1d1f27);
   backface-visibility: hidden;
-  transition: none;
-  will-change: transform, opacity;
-  box-shadow: 0 30px 60px rgba(40, 0, 8, 0.3);
+  transform-style: preserve-3d;
+  transition: box-shadow 0.35s ease;
+  will-change: transform, opacity, filter;
+  box-shadow:
+    0 24px 60px rgba(38, 0, 8, 0.28),
+    0 4px 16px rgba(38, 0, 8, 0.14);
+  overflow: hidden;
+}
+html[data-promofx="drum"] .promos .pr-card.is-drum-active {
+  box-shadow:
+    0 34px 80px rgba(28, 0, 6, 0.42),
+    0 8px 24px rgba(28, 0, 6, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.65);
+}
+html[data-promofx="drum"] .promos .pr-card.is-drum-side {
+  cursor: pointer;
+}
+/* перелив света при движении курсора по активной карточке */
+html[data-promofx="drum"] .promos .pr-card.is-drum-active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: radial-gradient(
+    480px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.22),
+    rgba(255, 255, 255, 0) 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+html[data-promofx="drum"] .promos .pr-card.is-drum-active:hover::after {
+  opacity: 1;
 }
 html[data-promofx="drum"] .promos .pr-card .pr-media,
 html[data-promofx="drum"] .promos .pr-card--wide .pr-media,
@@ -108,56 +365,160 @@ html[data-promofx="drum"] .promos .pr-card:not(.pr-card--main):not(.pr-card--wid
   height: 100%;
   min-height: 0;
   order: 0;
+  overflow: hidden;
 }
 html[data-promofx="drum"] .promos .pr-card .pr-body {
   order: 1;
+  padding: clamp(20px, 2.2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   overflow: hidden;
+}
+html[data-promofx="drum"] .promos .pr-card--wide h3 {
+  color: var(--rv-ink, #1d1f27);
+}
+html[data-promofx="drum"] .promos .pr-card--wide p {
+  color: #464852;
+}
+html[data-promofx="drum"] .promos .pr-card--wide .pr-more {
+  border-color: var(--rv-ink, #1d1f27);
+  color: var(--rv-ink, #1d1f27);
+}
+html[data-promofx="drum"] .promos .pr-card--wide .pr-more:hover {
+  background: var(--rv-ink, #1d1f27);
+  border-color: var(--rv-ink, #1d1f27);
+  color: var(--dz-white);
 }
 html[data-promofx="drum"] .promos .pr-card:hover {
   transform: none;
 }
-/* подсказка под барабаном */
-html[data-promofx="drum"] .pr-drum-hint {
+
+/* нижняя направляющая горизонтального барабана */
+html[data-promofx="drum"] .pr-drum-rail {
   display: block;
   position: absolute;
-  left: 50%;
-  bottom: 18px;
-  margin: 0;
-  transform: translateX(-50%);
-  font: 600 12px/1 var(--dz-body);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 160;
+  padding: 0 clamp(18px, 3vw, 48px);
+}
+.pr-drum-rail-inner {
+  width: min(var(--shell, 1360px), 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 18px 24px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+.pr-drum-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+  color: #ffffff;
+}
+.pr-drum-count {
+  font: 700 12px/1 var(--dz-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--dz-black);
+  color: rgba(255, 255, 255, 0.78);
   white-space: nowrap;
-  z-index: 200;
 }
-html[data-promofx="drum"] .pr-drum-hint b {
+.pr-drum-count b {
   font-family: var(--dz-display);
   font-weight: var(--dz-weight);
-  font-size: 18px;
-  letter-spacing: 0;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: #ffffff;
 }
-html[data-promofx="drum"] .pr-drum-hint::after {
-  content: " ↓";
+.pr-drum-title {
+  font: 600 14px/1.2 var(--dz-body);
+  color: rgba(255, 255, 255, 0.94);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-html[data-promofx="drum"] .promos .pr-note {
-  margin-top: 0;
+.pr-drum-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.pr-drum-dot {
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.pr-drum-dot i {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.32);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.pr-drum-dot:hover i {
+  background: rgba(255, 255, 255, 0.72);
+}
+.pr-drum-dot.is-active i {
+  background: #ffffff;
+  transform: scaleY(1.65);
+}
+.pr-drum-arrows {
+  display: flex;
+  gap: 8px;
+}
+.pr-drum-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(20, 20, 26, 0.22);
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+.pr-drum-btn:hover:not(:disabled) {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--dz-red);
+}
+.pr-drum-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+html:not([data-corners="sharp"]) .pr-drum-btn {
+  border-radius: var(--rv-r-sm, 8px);
 }
 
-/* телефон: в барабане фото сверху, текст снизу */
-@media (max-width: 720px) {
+/* мобильный горизонтальный барабан */
+@media (max-width: 760px) {
   html[data-promofx="drum"] .promos .pr-stage {
-    height: min(80vh, 640px);
+    height: min(72vh, 560px);
     perspective: 1200px;
   }
   html[data-promofx="drum"] .promos .pr-card,
   html[data-promofx="drum"] .promos .pr-card--main,
   html[data-promofx="drum"] .promos .pr-card--wide {
-    height: min(64vh, 520px);
+    width: 84vw;
+    height: min(56vh, 440px);
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: 42% minmax(0, 1fr);
+    grid-template-rows: 44% minmax(0, 1fr);
   }
   html[data-promofx="drum"] .promos .pr-card .pr-remark {
+    display: none;
+  }
+  .pr-drum-rail-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .pr-drum-dots {
     display: none;
   }
 }
@@ -173,7 +534,6 @@ html[data-promofx="drum"] .promos .pr-note {
   height: 100%;
   object-fit: cover;
 }
-/* затемнение сверху — чтобы читались полоски и подпись */
 .pr-story-ui {
   position: absolute;
   inset: 0 0 auto;
@@ -233,7 +593,6 @@ html[data-promofx="drum"] .promos .pr-note {
   font: 500 11px/1.2 var(--dz-body);
   color: rgba(255, 255, 255, 0.75);
 }
-/* общее правило фото карточки (.pr-media img — на весь блок) аватару не нужно */
 .pr-media .pr-story-ava img {
   position: static;
   inset: auto;

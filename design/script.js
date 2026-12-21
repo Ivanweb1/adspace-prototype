@@ -52,19 +52,7 @@
     if (event.key === "Escape") setMenu(false);
   });
 
-  /* ── переключатель темы: пока только кнопка-демо ─────
-     Показывает, что в шапке предусмотрено место под смену темы.
-     Саму тёмную тему не применяем — переключается только иконка
-     и состояние кнопки, без реального изменения палитры. */
-  const themeToggles = $$("[data-theme-toggle]");
-  if (themeToggles.length) {
-    themeToggles.forEach((btn) =>
-      btn.addEventListener("click", () => {
-        const pressed = btn.getAttribute("aria-pressed") !== "true";
-        themeToggles.forEach((b) => b.setAttribute("aria-pressed", String(pressed)));
-      })
-    );
-  }
+  /* ── переключатель темы: логика вынесена в iter4.js (правка 36) ── */
 
   /* ── первый экран: смена сюжетов ────────────────────── */
   const stage = $("[data-stage]");
@@ -92,6 +80,16 @@
     const cta = $("[data-stage-cta]", stage);
     let index = 0;
     let timer = null;
+    let outdoorIntroTimer = null;
+    let outdoorEndTimer = null;
+    let outdoorHovered = false;
+
+    const clearOutdoorTimers = () => {
+      if (outdoorIntroTimer) window.clearTimeout(outdoorIntroTimer);
+      if (outdoorEndTimer) window.clearTimeout(outdoorEndTimer);
+      outdoorIntroTimer = null;
+      outdoorEndTimer = null;
+    };
 
     const plain = (value) => new Intl.NumberFormat("ru-RU").format(Math.round(value));
     const countUp = (node, format = money) => {
@@ -109,7 +107,47 @@
       requestAnimationFrame(step);
     };
 
+    const setOutdoorPhase = (scene, phase) => {
+      if (!scene) return;
+      scene.dataset.outdoorPhase = phase;
+      scene.classList.toggle("is-phase-photo", phase === "photo");
+      scene.classList.toggle("is-phase-video", phase === "video");
+      scene.classList.toggle("is-phase-order", phase === "order");
+    };
+
+    const startOutdoorSequence = (scene) => {
+      clearOutdoorTimers();
+      const v = $("[data-scene-video]", scene);
+      if (!v) return;
+      v.pause();
+      try { v.currentTime = 0; } catch (e) {}
+      setOutdoorPhase(scene, "photo");
+
+      // Правка 34: сначала 2,4 с показываем DOOH медиафасад, затем плавно переходим на ролик
+      outdoorIntroTimer = window.setTimeout(() => {
+        if (!scene.classList.contains("is-active")) return;
+        setOutdoorPhase(scene, "video");
+        try { v.currentTime = 0; } catch (e) {}
+        v.play().catch(() => {});
+      }, 2400);
+    };
+
+    const finishOutdoorVideo = (scene, v) => {
+      if (!scene.classList.contains("is-active")) return;
+      if (scene.dataset.outdoorPhase === "order") return;
+      v.pause();
+      setOutdoorPhase(scene, "order");
+      clearOutdoorTimers();
+      outdoorEndTimer = window.setTimeout(() => {
+        if (!scene.classList.contains("is-active")) return;
+        if (outdoorHovered) return;
+        showScene(index + 1);
+        play();
+      }, 1500);
+    };
+
     const showScene = (next) => {
+      clearOutdoorTimers();
       index = (next + scenes.length) % scenes.length;
       scenes.forEach((scene, i) => scene.classList.toggle("is-active", i === index));
       dots.forEach((dot, i) => dot.setAttribute("aria-selected", String(i === index)));
@@ -120,13 +158,14 @@
         void cta.offsetWidth;
         cta.classList.add("is-in");
       }
-      // правка 35: ролик в «Наружке» — играет только на своём слайде, с начала
+      // правка 34: сцена «Наружка» — DOOH-визуал → переход на ролик → финал с кнопкой «Заказать»
       $$("[data-scene-video]", stage).forEach((v) => {
-        if (v.closest("[data-scene]") === scenes[index]) {
-          v.currentTime = 0;
-          v.play().catch(() => {});
+        const sc = v.closest("[data-scene]");
+        if (sc === scenes[index]) {
+          startOutdoorSequence(sc);
         } else {
           v.pause();
+          setOutdoorPhase(sc, "photo");
         }
       });
       const counter = $("[data-count-to]", scenes[index]);
@@ -138,19 +177,47 @@
     const play = () => {
       if (reduceMotion.matches) return;
       stop();
-      // слайд с роликом не листаем по таймеру — ждём конца ролика
+      // слайд с роликом не листаем по таймеру — ждём финала DOOH → видео → «Заказать»
       if ($("[data-scene-video]", scenes[index])) return;
       timer = window.setInterval(() => {
         showScene(index + 1);
         if ($("[data-scene-video]", scenes[index])) stop();
       }, 4200);
     };
-    $$("[data-scene-video]", stage).forEach((v) =>
-      v.addEventListener("ended", () => {
-        showScene(index + 1);
-        play();
-      })
-    );
+
+    $$("[data-scene-video]", stage).forEach((v) => {
+      const sc = v.closest("[data-scene]");
+      v.addEventListener("timeupdate", () => {
+        // страховка: останавливаем ровно на клике по кнопке «Заказать» (~20.38s)
+        if (v.currentTime >= 20.35 && sc.dataset.outdoorPhase === "video") {
+          finishOutdoorVideo(sc, v);
+        }
+      });
+      v.addEventListener("ended", () => finishOutdoorVideo(sc, v));
+    });
+
+    // клик по шагам на сцене DOOH позволяет вручную переключить DOOH / ролик
+    stage.addEventListener("click", (e) => {
+      const stepBtn = e.target.closest?.("[data-outdoor-step]");
+      if (!stepBtn) return;
+      const sc = stepBtn.closest("[data-scene]");
+      const v = sc && $("[data-scene-video]", sc);
+      if (!sc || !v) return;
+      const step = stepBtn.dataset.outdoorStep;
+      clearOutdoorTimers();
+      if (step === "photo") {
+        startOutdoorSequence(sc);
+      } else if (step === "video") {
+        setOutdoorPhase(sc, "video");
+        try { v.currentTime = 0; } catch (err) {}
+        v.play().catch(() => {});
+      } else if (step === "order") {
+        setOutdoorPhase(sc, "video");
+        try { v.currentTime = 18.6; } catch (err) {}
+        v.play().catch(() => {});
+      }
+    });
+
     const stop = () => {
       if (timer) window.clearInterval(timer);
       timer = null;
@@ -162,8 +229,24 @@
         play();
       })
     );
-    stage.addEventListener("mouseenter", stop);
-    stage.addEventListener("mouseleave", play);
+    stage.addEventListener("mouseenter", () => {
+      outdoorHovered = true;
+      stop();
+    });
+    stage.addEventListener("mouseleave", () => {
+      outdoorHovered = false;
+      const activeScene = scenes[index];
+      if (activeScene && activeScene.dataset.outdoorPhase === "order") {
+        outdoorEndTimer = window.setTimeout(() => {
+          if (activeScene.classList.contains("is-active") && !outdoorHovered) {
+            showScene(index + 1);
+            play();
+          }
+        }, 900);
+      } else {
+        play();
+      }
+    });
     stage.addEventListener("focusin", stop);
     stage.addEventListener("focusout", play);
 
