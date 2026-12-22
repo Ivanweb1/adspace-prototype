@@ -1503,3 +1503,17 @@ html[data-theme="light"] .site-footer {
   width: 14px;
   height: 14px;
 }
+
+/* ── Первый экран с фото: 3 тезиса под кнопками аккуратно в одну строку ── */
+@media (min-width: 721px) {
+  html[data-v4] .hero .hero-proof {
+    grid-template-columns: repeat(3, max-content);
+    justify-content: space-between;
+    gap: 10px 14px;
+  }
+  html[data-v4] .hero .hero-proof li {
+    white-space: nowrap;
+    font-size: clamp(11.5px, 0.84vw, 12.5px);
+    line-height: 1.25;
+  }
+}
