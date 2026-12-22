@@ -724,13 +724,27 @@ html:not([data-corners="sharp"]) .geo-map-hint {
    ========================================================= */
 
 /* ── Переключатель темы в шапке (работает и на index.html, и на hero-photo.html) ── */
-.site-header .theme-toggle {
+.site-header > .theme-toggle,
+.site-header > .theme-toggle:hover {
   display: inline-flex;
   align-items: center;
-  padding: 0;
+  padding: 0 0 0 20px;
   border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
   background: transparent;
   cursor: pointer;
+}
+@media (max-width: 1180px) {
+  .site-header > .theme-toggle,
+  .site-header > .theme-toggle:hover {
+    padding-left: 16px;
+  }
+}
+@media (max-width: 720px) {
+  .site-header > .theme-toggle,
+  .site-header > .theme-toggle:hover {
+    padding-left: 12px;
+  }
 }
 .site-header .theme-toggle-track {
   position: relative;
@@ -872,6 +886,10 @@ html[data-theme="light"] .site-header .header-phone:hover {
 }
 html[data-theme="light"] .site-header .menu-button span {
   background: var(--lt-ink);
+}
+html[data-theme="light"] .site-header > .theme-toggle,
+html[data-theme="light"] .site-header > .theme-toggle:hover {
+  border-left-color: var(--lt-line);
 }
 html[data-theme="light"] .site-header .theme-toggle-track {
   border-color: var(--lt-line-strong);
