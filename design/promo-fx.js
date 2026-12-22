@@ -402,7 +402,16 @@
       });
     }
 
+    // точная ширина вертикального скроллбара: чтобы full-bleed сцена барабана
+    // была идеально по центру видимой области и не давала белой полоски у правого края
+    function syncScrollbarWidth() {
+      var sbw = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+      root.style.setProperty("--sbw", sbw + "px");
+    }
+    syncScrollbarWidth();
+
     window.addEventListener("resize", function () {
+      syncScrollbarWidth();
       if (fx() === "drum") drawDrum();
     });
 

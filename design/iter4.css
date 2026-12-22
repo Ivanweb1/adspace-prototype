@@ -39,10 +39,14 @@ body {
    37 · АКЦИИ / АФИША — белый заголовок + компактный красный фон
    ========================================================= */
 .promos {
-  padding-block: clamp(24px, 2.8vw, 40px);
+  padding-block: clamp(28px, 3vw, 42px);
 }
 .promos .section-heading {
-  margin-bottom: clamp(16px, 1.8vw, 26px);
+  margin-bottom: clamp(16px, 1.8vw, 24px);
+}
+/* ровный ритм перехода от блока «Акции» к «Конструктору» (без лишней пустоты сверху) */
+.promos + .builder {
+  padding-top: clamp(56px, 5.8vw, 84px);
 }
 .promos .eyebrow {
   color: rgba(255, 255, 255, 0.88);

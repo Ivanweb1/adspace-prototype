@@ -62,8 +62,9 @@ html[data-promofx="cutout"] .promos::before {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(50% - 50vw);
-  width: 100vw;
+  left: -100vw;
+  right: -100vw;
+  width: auto;
   background: var(--dz-red);
   z-index: -1;
 }
@@ -243,20 +244,26 @@ html[data-promofx="cutout"] .promos .pr-card:hover .pr-more {
    направленным цилиндрическим светом, ребрами сгиба и заземлённой тенью.
    ========================================================= */
 html[data-promofx="drum"] .promos {
+  --drum-card-h: clamp(395px, 48vh, 455px);
+  --drum-top-gap: 16px;
+  --drum-bot-gap: 28px;
+  --drum-rail-h: 56px;
   position: relative;
   isolation: isolate;
   box-shadow: none !important;
   clip-path: none !important;
   overflow: visible;
-  padding-bottom: clamp(22px, 2.5vw, 36px);
+  padding-top: clamp(28px, 3vw, 42px);
+  padding-bottom: clamp(28px, 3vw, 42px);
 }
 html[data-promofx="drum"] .promos::before {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(50% - 50vw);
-  width: 100vw;
+  left: -100vw;
+  right: -100vw;
+  width: auto;
   background: var(--dz-red);
   z-index: -1;
 }
@@ -264,17 +271,17 @@ html[data-promofx="drum"] .promos .pr-flip {
   display: none;
 }
 html[data-promofx="drum"] .promos .pr-wrap {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: calc(100vw - var(--sbw, 0px));
+  margin-left: calc(50% - (100vw - var(--sbw, 0px)) / 2);
   position: relative;
 }
 html[data-promofx="drum"] .promos .pr-stage {
   position: relative;
   width: 100%;
-  height: clamp(500px, 64vh, 610px);
-  padding-bottom: 66px;
+  height: calc(var(--drum-card-h) + var(--drum-top-gap) + var(--drum-bot-gap) + var(--drum-rail-h));
+  padding-bottom: 0;
   perspective: 1480px;
-  perspective-origin: 50% 44%;
+  perspective-origin: 50% calc(var(--drum-top-gap) + var(--drum-card-h) / 2);
   overflow: hidden;
   cursor: grab;
   user-select: none;
@@ -283,15 +290,14 @@ html[data-promofx="drum"] .promos .pr-stage {
 html[data-promofx="drum"] .promos .pr-stage.is-dragging {
   cursor: grabbing;
 }
-/* объёмная «полка» и эллиптическая тень под основанием барабана —
-   привязывает 3D-цилиндр к пространству страницы */
+/* объёмная «полка» и эллиптическая тень ровно под основанием барабана */
 html[data-promofx="drum"] .promos .pr-stage::before {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: 70px;
+  top: calc(var(--drum-top-gap) + var(--drum-card-h) - 10px);
   width: min(1240px, 90vw);
-  height: 44px;
+  height: 36px;
   transform: translateX(-50%);
   background: radial-gradient(
     ellipse at center,
@@ -319,9 +325,9 @@ html[data-promofx="drum"] .promos .pr-card--main,
 html[data-promofx="drum"] .promos .pr-card--wide {
   position: absolute;
   left: 50%;
-  top: calc(50% - 34px);
+  top: calc(var(--drum-top-gap) + var(--drum-card-h) / 2);
   width: clamp(660px, 59vw, 1040px);
-  height: clamp(395px, 50vh, 465px);
+  height: var(--drum-card-h);
   min-height: 0;
   margin: 0;
   border-radius: 0 !important;
@@ -634,14 +640,17 @@ html:not([data-corners="sharp"]) .pr-drum-btn {
 
 /* мобильный 3D-барабан */
 @media (max-width: 820px) {
-  html[data-promofx="drum"] .promos .pr-stage {
-    height: min(74vh, 580px);
+  html[data-promofx="drum"] .promos {
+    --drum-card-h: min(56vh, 440px);
+    --drum-top-gap: 10px;
+    --drum-bot-gap: 20px;
+    --drum-rail-h: 54px;
   }
   html[data-promofx="drum"] .promos .pr-card,
   html[data-promofx="drum"] .promos .pr-card--main,
   html[data-promofx="drum"] .promos .pr-card--wide {
     width: 78vw;
-    height: min(56vh, 450px);
+    height: var(--drum-card-h);
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: 42% minmax(0, 1fr);
   }
