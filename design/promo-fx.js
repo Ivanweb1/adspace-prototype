@@ -3,9 +3,11 @@
    (правки 29, 32, 33, 37, 39):
    Атрибут data-promofx на <html>:
      base   — базовая журнальная сетка (разворот по 4 акции)
-     drum   — А · горизонтальный барабан во весь экран с превью
-              слева и справа, колесом, свайпом, перетаскиванием
-              и нижней направляющей (правка 33)
+     drum   — А · настоящий 3D горизонтальный барабан (8-гранный
+              цилиндр во весь экран: соседние грани состыкованы
+              край-в-край без зазоров, реалистичное затенение граней,
+              прокрутка колесом, перетаскиванием, кликом по боковой
+              грани, стрелками и нижней направляющей) (правка 33)
      cutout — Б · вырезка из газеты: 8 компактных карточек на одном
               экране, при наведении вылетают вперёд поверх остальных
               как газетные вырезки на ТВ (правка 39)
@@ -28,23 +30,63 @@
     var buttons = panel ? panel.querySelectorAll("[data-promofx-set]") : [];
     var pad = function (n) { return String(n).padStart(2, "0"); };
 
-    // порядковый номер внутри разворота и общий индекс (для 8-карточной вырезки и барабана)
     pages.forEach(function (page) {
       page.querySelectorAll(".pr-card").forEach(function (card, i) {
         card.style.setProperty("--n", i);
       });
     });
+
+    // краткие условия и спеццена для граней 3D-барабана (совпадают с попапом «Подробнее» в script.js)
+    var DRUM_OFFERS = {
+      hotels: { now: "310 000 ₽", old: "420 000 ₽", unit: "за месяц · 12 отелей 5★" },
+      stadium: { now: "890 000 ₽", old: "1 250 000 ₽", unit: "за сезон · 3 стадиона ЮФО" },
+      launch: { now: "590 000 ₽", old: "760 000 ₽", unit: "за 2 мес. · щиты + лифты + радио" },
+      boards: { now: "66 300 ₽", old: "78 000 ₽", unit: "за щит 3×6 / мес. · печать и монтаж" },
+      federal: { now: "3 900 000 ₽", old: "4 800 000 ₽", unit: "за волну · 8 городов России" },
+      lifts: { now: "185 000 ₽", old: "240 000 ₽", unit: "за месяц · 100 подъездов А3" },
+      radio: { now: "248 000 ₽", old: "310 000 ₽", unit: "за 2 недели · 40 выходов/нед." },
+      transit: { now: "415 000 ₽", old: "520 000 ₽", unit: "за месяц · 30 бортов и салоны" },
+    };
+
+    // индекс карточки + слой объёмного цилиндрического затенения грани + номер + плашка цены
     cards.forEach(function (card, idx) {
       card.dataset.prIdx = String(idx);
+      card.dataset.prNum = pad(idx + 1);
       var col4 = idx % 4;
       card.dataset.cutoutEdge = col4 === 0 ? "left" : col4 === 3 ? "right" : "mid";
+      if (!card.querySelector(".pr-drum-shade")) {
+        var shade = document.createElement("span");
+        shade.className = "pr-drum-shade";
+        shade.setAttribute("aria-hidden", "true");
+        card.appendChild(shade);
+      }
+      var body = card.querySelector(".pr-body");
+      if (body && !body.querySelector(".pr-drum-idx")) {
+        var badge = document.createElement("span");
+        badge.className = "pr-drum-idx";
+        badge.setAttribute("aria-hidden", "true");
+        badge.innerHTML = "<b>" + pad(idx + 1) + "</b> / " + pad(cards.length);
+        body.insertBefore(badge, body.firstChild);
+      }
+      var openBtn = card.querySelector("[data-promo-open]");
+      var pid = openBtn && openBtn.dataset.promoOpen;
+      var offer = pid && DRUM_OFFERS[pid];
+      if (body && offer && !body.querySelector(".pr-drum-price")) {
+        var priceEl = document.createElement("div");
+        priceEl.className = "pr-drum-price";
+        priceEl.innerHTML =
+          '<div class="pr-drum-price-nums"><strong>' + offer.now + "</strong><s>" + offer.old + "</s></div>" +
+          "<span>" + offer.unit + "</span>";
+        var meta = body.querySelector(".pr-meta") || openBtn;
+        body.insertBefore(priceEl, meta);
+      }
     });
 
     function fx() {
       return root.getAttribute("data-promofx") || "base";
     }
 
-    /* ── В · вылет: проигрываем заново при каждом показе разворота ── */
+    /* ── В · вылет ────────────────────────────────────────── */
     function replay(page) {
       if (fx() !== "fly" || !page || page.hidden) return;
       page.classList.remove("is-enter");
@@ -90,24 +132,27 @@
       });
     });
 
-    /* ── А · горизонтальный барабан во весь экран (правка 33) ──
-       Превью соседних акций органично проглядывают слева и справа.
-       Прокрутка: колесо (горизонтальное и вертикальное с мягким выходом
-       на краях), клик по соседней карточке, перетаскивание мышью/пальцем,
-       стрелки клавиатуры и нижняя направляющая. */
+    /* ── А · НАСТОЯЩИЙ 3D ГОРИЗОНТАЛЬНЫЙ БАРАБАН (правка 33) ──
+       8-гранный цилиндр вокруг вертикальной оси Y:
+         STEP = 360 / N (= 45° для 8 акций)
+         R = (W / 2) / tan(STEP / 2)
+       Каждая грань физически стыкуется с соседней край-в-край (0 px зазора)
+       и сгибается в 3D-перспективе с направленным цилиндрическим светом. */
+    var N = cards.length;
+    var STEP = 360 / N; // 45° для 8 граней
     var drumIndex = 0;
     var pos = 0;
     var target = 0;
     var running = false;
     var snapTimer = null;
-    var last = Math.max(0, cards.length - 1);
+    var last = Math.max(0, N - 1);
 
-    // нижняя направляющая барабана: стрелки, шкала по акциям, счётчик и название
+    // нижняя направляющая барабана
     var rail = stage.querySelector(".pr-drum-rail");
     if (!rail) {
       rail = document.createElement("div");
       rail.className = "pr-drum-rail";
-      rail.setAttribute("aria-label", "Навигация по акциям");
+      rail.setAttribute("aria-label", "Навигация по барабану акций");
 
       var dotsHtml = cards.map(function (c, i) {
         var h3 = c.querySelector("h3");
@@ -121,13 +166,13 @@
       rail.innerHTML =
         '<div class="pr-drum-rail-inner">' +
           '<div class="pr-drum-meta">' +
-            '<span class="pr-drum-count" data-drum-count><b>01</b> / ' + pad(cards.length) + "</span>" +
+            '<span class="pr-drum-count" data-drum-count><b>01</b> / ' + pad(N) + "</span>" +
             '<span class="pr-drum-title" data-drum-title></span>' +
           "</div>" +
           '<div class="pr-drum-dots">' + dotsHtml + "</div>" +
           '<div class="pr-drum-arrows">' +
-            '<button type="button" class="pr-drum-btn" data-drum-prev aria-label="Предыдущая акция">←</button>' +
-            '<button type="button" class="pr-drum-btn" data-drum-next aria-label="Следующая акция">→</button>' +
+            '<button type="button" class="pr-drum-btn" data-drum-prev aria-label="Повернуть барабан влево">←</button>' +
+            '<button type="button" class="pr-drum-btn" data-drum-next aria-label="Повернуть барабан вправо">→</button>' +
           "</div>" +
         "</div>";
       stage.appendChild(rail);
@@ -139,11 +184,19 @@
     var btnPrev = rail.querySelector("[data-drum-prev]");
     var btnNext = rail.querySelector("[data-drum-next]");
 
+    function shortestDelta(fromPos, toIdx) {
+      var cur = ((fromPos % N) + N) % N;
+      var d = toIdx - cur;
+      if (d > N / 2) d -= N;
+      if (d < -N / 2) d += N;
+      return d;
+    }
+
     function spin() {
       running = false;
       if (fx() !== "drum") return;
       pos += (target - pos) * 0.14;
-      if (Math.abs(target - pos) < 0.0015) pos = target;
+      if (Math.abs(target - pos) < 0.0012) pos = target;
       drawDrum();
       if (pos !== target) {
         running = true;
@@ -166,8 +219,7 @@
       }, delay || 150);
     }
 
-    // колесо мыши / трекпад: горизонтальный свайп крутит по кругу бесконечно,
-    // вертикальное колесо проходит по акциям и мягко отдаёт прокрутку странице на краях
+    // колесо мыши / трекпад
     var wheelSteps = 0;
     stage.addEventListener("wheel", function (e) {
       if (fx() !== "drum") return;
@@ -175,24 +227,25 @@
       var absY = Math.abs(e.deltaY);
       var delta = absX > absY ? e.deltaX : e.deltaY;
       if (e.deltaMode === 1) delta *= 32;
+      // при вертикальном колесе после прохода всех граней отдаём скролл странице
       if (absY >= absX) {
-        var mod = ((Math.round(target) % cards.length) + cards.length) % cards.length;
+        var mod = ((Math.round(target) % N) + N) % N;
         if ((delta < 0 && mod === 0 && wheelSteps <= 0) || (delta > 0 && mod === last && wheelSteps >= last)) {
           return;
         }
-        wheelSteps = Math.max(0, Math.min(last, wheelSteps + delta / 340));
+        wheelSteps = Math.max(0, Math.min(last, wheelSteps + delta / 320));
       }
       e.preventDefault();
-      go(target + delta / 340);
-      snapLater(140);
+      go(target + delta / 320);
+      snapLater(150);
     }, { passive: false });
 
-    // перетаскивание мышью и свайп пальцем
+    // физическое вращение барабана перетаскиванием мышью / свайпом пальцем
     var dragStartX = null;
     var dragStartY = null;
     var dragOrigin = 0;
     var dragMoved = false;
-    var dragLocked = null; // "x" | "y"
+    var dragLocked = null;
 
     stage.addEventListener("pointerdown", function (e) {
       if (fx() !== "drum") return;
@@ -207,7 +260,6 @@
 
     window.addEventListener("pointermove", function (e) {
       if (fx() !== "drum") return;
-      // лёгкий «перелив» света на активной карточке при движении курсора (в духе prevent-bureau)
       var activeCard = cards[drumIndex];
       if (activeCard && dragStartX === null) {
         var r = activeCard.getBoundingClientRect();
@@ -226,8 +278,8 @@
       }
       if (dragLocked !== "x") return;
       dragMoved = true;
-      var cardW = cards[0] ? cards[0].offsetWidth : 700;
-      go(dragOrigin - dx / Math.max(280, cardW * 0.72));
+      var cardW = cards[0] ? cards[0].offsetWidth : 780;
+      go(dragOrigin - dx / Math.max(260, cardW * 0.85));
     });
 
     window.addEventListener("pointerup", function () {
@@ -241,16 +293,7 @@
       }
     });
 
-    // клик по боковой карточке плавно подкатывает её в центр по кратчайшей дуге
-    function shortestDelta(fromPos, toIdx) {
-      var n = cards.length;
-      var cur = ((fromPos % n) + n) % n;
-      var d = toIdx - cur;
-      if (d > n / 2) d -= n;
-      if (d < -n / 2) d += n;
-      return d;
-    }
-
+    // клик по боковой грани поворачивает её в центр по кратчайшей дуге
     cards.forEach(function (card, i) {
       card.addEventListener("click", function (e) {
         if (fx() !== "drum") return;
@@ -260,7 +303,7 @@
           return;
         }
         var d = shortestDelta(pos, i);
-        if (Math.abs(d) >= 0.42) {
+        if (Math.abs(d) >= 0.35) {
           e.preventDefault();
           e.stopPropagation();
           go(Math.round(pos + d));
@@ -268,7 +311,6 @@
       }, true);
     });
 
-    // нижняя направляющая + кнопки в заголовке
     railDots.forEach(function (dot) {
       dot.addEventListener("click", function () {
         var idx = Number(dot.dataset.drumJump);
@@ -299,52 +341,65 @@
     function drawDrum() {
       if (fx() !== "drum") return;
       var p = pos;
-      var n = cards.length;
-      var sw = stage.clientWidth || window.innerWidth;
-      var cw = cards[0] ? cards[0].offsetWidth : Math.min(820, sw * 0.64);
-      var mobile = sw <= 760;
-      // шаг по горизонтали: соседние карточки красиво выглядывают слева и справа (по кругу!)
-      var stepX = mobile ? cw * 0.92 : Math.min(cw * 0.85, sw * 0.45);
-      var rotDeg = mobile ? 10 : 18;
-      var depthZ = mobile ? 80 : 175;
+      var w = cards[0] ? cards[0].offsetWidth : 800;
+      // точный радиус вписанного 8-гранника: грани стыкуются край-в-край без щелей!
+      var halfRad = (STEP / 2) * (Math.PI / 180);
+      var radius = (w / 2) / Math.tan(halfRad);
+      // адаптивная перспектива пропорционально ширине грани: барабан
+      // занимает весь экран и даёт выразительный 3D-изгиб на любой диагонали
+      stage.style.perspective = Math.round(w * 1.78) + "px";
 
       cards.forEach(function (card, i) {
-        var raw = ((i - p) % n + n) % n;
-        var d = raw > n / 2 ? raw - n : raw;
+        var raw = ((i - p) % N + N) % N;
+        var d = raw > N / 2 ? raw - N : raw;
         var ad = Math.abs(d);
-        var clamped = Math.max(-2.6, Math.min(2.6, d));
-        var tx = clamped * stepX - Math.sign(clamped) * Math.pow(Math.min(ad, 2.2), 1.6) * (mobile ? 12 : 40);
-        var tz = -Math.min(ad, 2.4) * depthZ;
-        var ry = -clamped * rotDeg;
-        var sc = Math.max(0.76, 1 - Math.min(ad, 2.2) * 0.11);
+        var deg = d * STEP;
+        var visible = Math.abs(deg) < 98;
 
+        if (!visible) {
+          card.style.visibility = "hidden";
+          card.style.pointerEvents = "none";
+          card.classList.remove("is-drum-active", "is-drum-side", "is-drum-left", "is-drum-right");
+          return;
+        }
+
+        card.style.visibility = "visible";
         card.style.transform =
-          "translate3d(calc(-50% + " + tx.toFixed(1) + "px), -50%, " + tz.toFixed(1) + "px) " +
-          "rotateY(" + ry.toFixed(2) + "deg) scale(" + sc.toFixed(3) + ")";
+          "translate(-50%, -50%) translateZ(" + (-radius).toFixed(2) + "px) rotateY(" + deg.toFixed(3) + "deg) translateZ(" + radius.toFixed(2) + "px)";
 
-        var op = ad <= 1.25 ? 1 - ad * 0.16 : Math.max(0, 0.8 - (ad - 1.25) * 0.85);
+        // физическое цилиндрическое затенение грани по углу поворота от камеры
+        var rad = Math.min(Math.PI / 2, Math.abs(deg) * Math.PI / 180);
+        var shade = Math.sin(rad) * 0.44;
+        var edgeShade = Math.min(0.62, Math.sin(rad) * 0.62);
+        card.style.setProperty("--drum-shade", shade.toFixed(3));
+        card.style.setProperty("--drum-shade-far", edgeShade.toFixed(3));
+        card.style.setProperty("--drum-angle-dir", d >= 0 ? "90deg" : "270deg");
+
+        // плавное угасание только на самом краю полуцилиндра (>72°),
+        // чтобы соседние грани (-45° и +45°) были плотными, чёткими и без просветов
+        var op = Math.abs(deg) <= 72 ? 1 : Math.max(0, 1 - (Math.abs(deg) - 72) / 26);
         card.style.opacity = op.toFixed(3);
-        card.style.filter = ad < 0.08 ? "none" : "brightness(" + (1 - Math.min(ad, 2) * 0.14).toFixed(3) + ") saturate(" + (1 - Math.min(ad, 2) * 0.12).toFixed(3) + ")";
-        card.style.zIndex = String(100 - Math.round(ad * 20));
-        card.style.pointerEvents = ad < 1.65 ? "auto" : "none";
-        card.classList.toggle("is-drum-active", ad < 0.42);
-        card.classList.toggle("is-drum-side", ad >= 0.42 && ad < 1.65);
+        card.style.zIndex = String(100 - Math.round(ad * 24));
+        card.style.pointerEvents = Math.abs(deg) < 76 ? "auto" : "none";
+
+        card.classList.toggle("is-drum-active", ad < 0.35);
+        card.classList.toggle("is-drum-side", ad >= 0.35 && Math.abs(deg) < 76);
+        card.classList.toggle("is-drum-left", d < -0.15);
+        card.classList.toggle("is-drum-right", d > 0.15);
       });
 
-      drumIndex = ((Math.round(p) % n) + n) % n;
+      drumIndex = ((Math.round(p) % N) + N) % N;
       var activeCard = cards[drumIndex];
       var h3 = activeCard && activeCard.querySelector("h3");
       var activeTitle = h3 ? h3.textContent.trim() : "";
-      var label = "Акция <b>" + pad(drumIndex + 1) + "</b> / " + pad(cards.length);
+      var label = "Акция <b>" + pad(drumIndex + 1) + "</b> / " + pad(N);
       if (flipLabel) flipLabel.innerHTML = label;
-      if (railCount) railCount.innerHTML = "<b>" + pad(drumIndex + 1) + "</b> / " + pad(cards.length);
+      if (railCount) railCount.innerHTML = "<b>" + pad(drumIndex + 1) + "</b> / " + pad(N);
       if (railTitle) railTitle.textContent = activeTitle;
       railDots.forEach(function (dot, i) {
         dot.classList.toggle("is-active", i === drumIndex);
         dot.setAttribute("aria-current", i === drumIndex ? "true" : "false");
       });
-      if (btnPrev) btnPrev.disabled = false;
-      if (btnNext) btnNext.disabled = false;
     }
 
     window.addEventListener("resize", function () {
@@ -352,11 +407,15 @@
     });
 
     function leaveDrum() {
+      stage.style.perspective = "";
       cards.forEach(function (card) {
-        ["transform", "opacity", "filter", "zIndex", "pointerEvents"].forEach(function (k) {
+        ["transform", "opacity", "visibility", "zIndex", "pointerEvents"].forEach(function (k) {
           card.style[k] = "";
         });
-        card.classList.remove("is-drum-active", "is-drum-side");
+        card.style.removeProperty("--drum-shade");
+        card.style.removeProperty("--drum-shade-far");
+        card.style.removeProperty("--drum-angle-dir");
+        card.classList.remove("is-drum-active", "is-drum-side", "is-drum-left", "is-drum-right");
       });
       if (flipLabel) flipLabel.innerHTML = flipLabelHtml;
     }
@@ -369,7 +428,15 @@
         b.setAttribute("aria-pressed", String(b.dataset.promofxSet === name));
       });
       if (was === "drum" && name !== "drum") leaveDrum();
-      if (name === "drum") requestAnimationFrame(drawDrum);
+      if (name === "drum") {
+        // параметр ?drum=0.35 позволяет отлаживать/смотреть барабан прямо в повороте
+        var drumPos = parseFloat(new URLSearchParams(location.search).get("drum"));
+        if (!isNaN(drumPos)) {
+          pos = drumPos;
+          target = drumPos;
+        }
+        requestAnimationFrame(drawDrum);
+      }
       if (name === "fly") pages.forEach(replay);
     }
 
@@ -410,7 +477,7 @@
       }
     }
 
-    /* ── правка 32: название блока — «Афиша акций и спецпредложений» или «Афиша» ── */
+    /* ── правка 32: название блока ─────────────────────────── */
     var TITLES = { long: "Афиша акций и спецпредложений", short: "Афиша" };
     var titleEl = promos.querySelector("[data-promos-title]");
     var titleButtons = panel ? panel.querySelectorAll("[data-ptitle-set]") : [];

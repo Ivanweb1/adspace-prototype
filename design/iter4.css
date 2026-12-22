@@ -39,10 +39,10 @@ body {
    37 · АКЦИИ / АФИША — белый заголовок + компактный красный фон
    ========================================================= */
 .promos {
-  padding-block: clamp(26px, 3vw, 44px);
+  padding-block: clamp(24px, 2.8vw, 40px);
 }
 .promos .section-heading {
-  margin-bottom: clamp(18px, 2vw, 28px);
+  margin-bottom: clamp(16px, 1.8vw, 26px);
 }
 .promos .eyebrow {
   color: rgba(255, 255, 255, 0.88);
@@ -50,6 +50,18 @@ body {
 }
 .promos .section-heading h2 {
   color: #ffffff;
+  max-width: none;
+}
+html[data-promofx="drum"] .promos .section-heading,
+html[data-promofx="cutout"] .promos .section-heading {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 960px) {
+  html[data-promofx="drum"] .promos .section-heading h2,
+  html[data-promofx="cutout"] .promos .section-heading h2 {
+    white-space: nowrap;
+    font-size: clamp(32px, 3.85vw, 62px);
+  }
 }
 html[data-outline="on"] .promos .section-heading h2 {
   -webkit-text-stroke: 0;
