@@ -115,21 +115,46 @@
       scene.classList.toggle("is-phase-order", phase === "order");
     };
 
+    let introObserver = null;
+    const clearIntroObserver = () => {
+      if (introObserver) {
+        introObserver.disconnect();
+        introObserver = null;
+      }
+    };
+
     const startOutdoorSequence = (scene) => {
       clearOutdoorTimers();
+      clearIntroObserver();
       const v = $("[data-scene-video]", scene);
       if (!v) return;
       v.pause();
       try { v.currentTime = 0; } catch (e) {}
       setOutdoorPhase(scene, "photo");
 
-      // Правка 34: сначала 2,4 с показываем DOOH медиафасад, затем плавно переходим на ролик
-      outdoorIntroTimer = window.setTimeout(() => {
+      const runPhotoToVideo = () => {
         if (!scene.classList.contains("is-active")) return;
-        setOutdoorPhase(scene, "video");
-        try { v.currentTime = 0; } catch (e) {}
-        v.play().catch(() => {});
-      }, 2400);
+        // Правка 34: сначала 2,4 с показываем DOOH медиафасад, затем плавно переходим на ролик
+        outdoorIntroTimer = window.setTimeout(() => {
+          if (!scene.classList.contains("is-active")) return;
+          setOutdoorPhase(scene, "video");
+          try { v.currentTime = 0; } catch (e) {}
+          v.play().catch(() => {});
+        }, 2400);
+      };
+
+      // Если сейчас открыт прелоадер — ждём его ухода, чтобы пользователь точно увидел DOOH-фасад и переход
+      if (document.documentElement.classList.contains("is-intro") && "MutationObserver" in window) {
+        introObserver = new MutationObserver(() => {
+          if (!document.documentElement.classList.contains("is-intro")) {
+            clearIntroObserver();
+            runPhotoToVideo();
+          }
+        });
+        introObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+      } else {
+        runPhotoToVideo();
+      }
     };
 
     const finishOutdoorVideo = (scene, v) => {
