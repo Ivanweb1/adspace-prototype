@@ -278,7 +278,7 @@ html[data-outline="on"] .promos .section-heading h2 {
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .dooh-steps button b {
-  color: var(--dz-red);
+  color: rgba(255, 255, 255, 0.72) !important;
   font-weight: 700;
 }
 .dooh-steps button:hover {
@@ -345,8 +345,13 @@ html:not([data-corners="sharp"]) :is(.dooh-badge, .dooh-order-toast, .dooh-steps
   font-variant-numeric: tabular-nums;
 }
 .channel-pill small::after {
-  content: "↗";
-  color: var(--dz-red);
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  background: var(--dz-red);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 11L11 3M5 3h6v6' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 11L11 3M5 3h6v6' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / contain no-repeat;
   opacity: 0;
   transform: translate(-3px, 3px);
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1457,4 +1462,44 @@ html[data-theme="light"] .site-footer {
   flex-wrap: wrap;
   justify-content: center;
   row-gap: 4px;
+}
+
+/* ── Единые геометрические стрелки по всему сайту ── */
+.dz-arr {
+  display: inline-block;
+  width: 0.92em;
+  height: 0.92em;
+  flex-shrink: 0;
+  vertical-align: -0.1em;
+  overflow: visible;
+  pointer-events: none;
+}
+.btn-arrow-ne {
+  transform: none !important;
+  display: inline-flex !important;
+  align-items: center;
+}
+.solutions .solution-list button i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.solutions .solution-list button i .dz-arr {
+  width: 22px;
+  height: 22px;
+}
+.pr-drum-btn,
+.promos .pr-flip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pr-drum-btn .dz-arr,
+.promos .pr-flip button .dz-arr {
+  width: 15px;
+  height: 15px;
+}
+.nudge-arrow .dz-arr {
+  width: 14px;
+  height: 14px;
 }

@@ -15,6 +15,49 @@
     var params = new URLSearchParams(location.search);
     var panel = document.querySelector("[data-fontpick]");
 
+    /* ── Единые геометрические стрелки по всему сайту ───────── */
+    var ARR_PATHS = {
+      ne: "M2.5 11.5L11 3M4.8 3H11V9.2",
+      r: "M1.8 7H11.5M7.2 2.6L11.6 7L7.2 11.4",
+      l: "M12.2 7H2.5M6.8 2.6L2.4 7L6.8 11.4",
+      d: "M7 1.8V11.5M2.6 7.2L7 11.6L11.4 7.2",
+      u: "M7 12.2V2.5M2.6 6.8L7 2.4L11.4 6.8",
+    };
+    function arrSvg(dir) {
+      var d = ARR_PATHS[dir] || ARR_PATHS.ne;
+      return (
+        '<svg class="dz-arr dz-arr--' + dir + '" viewBox="0 0 14 14" fill="none" aria-hidden="true">' +
+        '<path d="' + d + '" stroke="currentColor" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter"/>' +
+        "</svg>"
+      );
+    }
+    var CHAR_DIR = { "↗": "ne", "→": "r", "←": "l", "↓": "d", "↑": "u" };
+    function unifyArrows(scope) {
+      var rootEl = scope || document;
+      rootEl.querySelectorAll("span, i, button").forEach(function (el) {
+        if (el.closest && el.closest("[data-fontpick]")) return;
+        if (el.children.length > 0) return;
+        var txt = (el.textContent || "").trim();
+        if (el.classList.contains("btn-arrow-ne")) {
+          el.innerHTML = arrSvg("ne");
+          return;
+        }
+        if (CHAR_DIR[txt]) {
+          el.innerHTML = arrSvg(CHAR_DIR[txt]);
+        }
+      });
+      // встроенный текст «Забронировать →» в мини-корзине первого экрана
+      rootEl.querySelectorAll(".dz-book-cart b").forEach(function (el) {
+        if (el.querySelector(".dz-arr")) return;
+        if (el.textContent.indexOf("→") > -1) {
+          el.innerHTML = el.textContent.replace("→", "").trim() + " " + arrSvg("r");
+        }
+      });
+    }
+    unifyArrows(document);
+    // на случай если promo-fx.js добавил кнопки барабана чуть позже
+    window.setTimeout(function () { unifyArrows(document); }, 80);
+
     /* ── 36 · ТЕМА СТРАНИЦЫ (Тёмная основная ↔ Светлая) ────────── */
     var themeToggles = Array.prototype.slice.call(document.querySelectorAll("[data-theme-toggle]"));
     var themePanelBtns = panel ? Array.prototype.slice.call(panel.querySelectorAll("[data-theme-set]")) : [];
@@ -172,7 +215,7 @@
       "</div>" +
       '<div class="geo-card-total"><strong data-gc-total>1 180</strong><span data-gc-ops>поверхностей · 8 операторов</span></div>' +
       '<ul class="geo-card-bars" data-gc-bars></ul>' +
-      '<a class="geo-card-cta" href="#builder" data-gc-cta>Подобрать в этом городе <span aria-hidden="true">↗</span></a>';
+      '<a class="geo-card-cta" href="#builder" data-gc-cta>Подобрать в этом городе ' + arrSvg("ne") + "</a>";
     geoFrame.appendChild(card);
 
     // 3. Запасной интерактивный слой (работает мгновенно даже без загрузки тайлов Яндекса)
@@ -213,7 +256,7 @@
 
       var cta = card.querySelector("[data-gc-cta]");
       cta.dataset.builderCity = city.builderId || "";
-      cta.innerHTML = "Подобрать в г. " + city.name + ' <span aria-hidden="true">↗</span>';
+      cta.innerHTML = "Подобрать в г. " + city.name + " " + arrSvg("ne");
       card.classList.add("is-open");
 
       bar.querySelectorAll(".geo-city-chip").forEach(function (ch) {

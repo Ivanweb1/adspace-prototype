@@ -271,7 +271,7 @@ html[data-promofx="drum"] .promos .pr-wrap {
 html[data-promofx="drum"] .promos .pr-stage {
   position: relative;
   width: 100%;
-  height: clamp(460px, 60vh, 590px);
+  height: clamp(500px, 64vh, 610px);
   padding-bottom: 66px;
   perspective: 1480px;
   perspective-origin: 50% 44%;
@@ -321,7 +321,7 @@ html[data-promofx="drum"] .promos .pr-card--wide {
   left: 50%;
   top: calc(50% - 34px);
   width: clamp(660px, 59vw, 1040px);
-  height: clamp(340px, 47vh, 450px);
+  height: clamp(395px, 50vh, 465px);
   min-height: 0;
   margin: 0;
   border-radius: 0 !important;
@@ -395,16 +395,16 @@ html[data-promofx="drum"] .promos .pr-card:not(.pr-card--main):not(.pr-card--wid
   overflow: hidden;
 }
 
-/* текстовая колонка грани: плотная журнальная композиция без пустой «дыры» */
+/* текстовая колонка грани: плотная журнальная композиция, гарантированно помещается на всех 8 слайдах */
 html[data-promofx="drum"] .promos .pr-card .pr-body,
 html[data-promofx="drum"] .promos .pr-card--main .pr-body,
 html[data-promofx="drum"] .promos .pr-card--wide .pr-body {
   order: 1;
-  padding: clamp(22px, 2.3vw, 34px) clamp(22px, 2.4vw, 36px);
+  padding: clamp(18px, 1.8vw, 26px) clamp(20px, 2.2vw, 32px) clamp(20px, 2vw, 28px);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 10px;
+  gap: 7px;
   overflow: hidden;
   background: #ffffff;
 }
@@ -416,34 +416,42 @@ html[data-promofx="drum"] .promos .pr-drum-idx {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #8b8d97;
-  margin-bottom: 2px;
+  margin-bottom: 0;
+  flex-shrink: 0;
 }
 html[data-promofx="drum"] .promos .pr-drum-idx b {
   font-family: var(--dz-display);
   font-weight: var(--dz-weight);
-  font-size: 19px;
+  font-size: 18px;
   letter-spacing: 0.02em;
   color: var(--dz-red);
 }
 html[data-promofx="drum"] .promos .pr-card .pr-tag {
   align-self: flex-start;
   margin: 0;
+  padding: 4px 8px;
+  flex-shrink: 0;
 }
 html[data-promofx="drum"] .promos .pr-card h3 {
   margin: 0;
   font-family: var(--dz-display);
   font-weight: var(--dz-weight);
-  font-size: clamp(24px, 2.15vw, 34px);
+  font-size: clamp(20px, 1.85vw, 29px);
   line-height: 1.06;
   letter-spacing: var(--dz-track);
   text-transform: uppercase;
   color: var(--rv-ink, #1d1f27);
+  flex-shrink: 0;
 }
 html[data-promofx="drum"] .promos .pr-card p {
   margin: 0;
-  font-size: clamp(13.5px, 1.05vw, 15px);
-  line-height: 1.48;
+  font-size: clamp(13px, 0.98vw, 14.5px);
+  line-height: 1.42;
   color: #464852;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 html[data-promofx="drum"] .promos .pr-card .pr-remark {
   display: none;
@@ -451,22 +459,23 @@ html[data-promofx="drum"] .promos .pr-card .pr-remark {
 html[data-promofx="drum"] .promos .pr-drum-price {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   margin-top: auto;
-  padding: 12px 14px;
+  padding: 9px 12px;
   background: #f5f4f0;
   border-left: 3px solid var(--dz-red);
+  flex-shrink: 0;
 }
 html[data-promofx="drum"] .promos .pr-drum-price-nums {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 6px 12px;
+  gap: 4px 10px;
 }
 html[data-promofx="drum"] .promos .pr-drum-price strong {
   font-family: var(--dz-display);
   font-weight: var(--dz-weight);
-  font-size: clamp(24px, 2vw, 32px);
+  font-size: clamp(22px, 1.8vw, 28px);
   line-height: 1;
   letter-spacing: 0.01em;
   color: var(--rv-ink, #1d1f27);
@@ -474,38 +483,45 @@ html[data-promofx="drum"] .promos .pr-drum-price strong {
 html[data-promofx="drum"] .promos .pr-drum-price s {
   font-family: var(--dz-display);
   font-weight: 500;
-  font-size: 16px;
+  font-size: 15px;
   color: #8b8d97;
   text-decoration-color: var(--dz-red);
   text-decoration-thickness: 1.5px;
 }
 html[data-promofx="drum"] .promos .pr-drum-price span {
-  font: 600 12px/1.25 var(--dz-body);
+  font: 600 11.5px/1.2 var(--dz-body);
   color: #5a5c66;
 }
 html[data-promofx="drum"] .promos .pr-card--wide .pr-body .pr-figure {
+  display: inline-block;
+  align-self: flex-start;
   margin: 0;
-  font-size: clamp(28px, 2.3vw, 36px);
-  line-height: 0.95;
-  color: var(--dz-red);
+  padding: 3px 8px;
+  background: var(--dz-red);
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1.1;
+  flex-shrink: 0;
 }
 html[data-promofx="drum"] .promos .pr-card .pr-meta {
   margin: 2px 0 0;
-  padding-top: 8px;
+  padding-top: 6px;
   border-top: 1px solid rgba(26, 28, 36, 0.1);
+  flex-shrink: 0;
 }
 html[data-promofx="drum"] .promos .pr-card .pr-more {
-  margin-top: 6px;
+  margin-top: 4px;
   align-self: stretch;
   justify-content: space-between;
-  padding: 13px 16px;
+  padding: 11px 16px;
   border: 0;
   background: #1d1f27;
   color: #ffffff;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  flex-shrink: 0;
   transition: background 0.2s ease, color 0.2s ease;
 }
 html[data-promofx="drum"] .promos .pr-card .pr-more:hover {
