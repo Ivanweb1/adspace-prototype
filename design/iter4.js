@@ -197,14 +197,7 @@
     bar.setAttribute("aria-label", "Города присутствия — наведите для просмотра инвентаря");
     geoBlock.insertBefore(bar, geoBody);
 
-    // 2. Подсказка в шапке географии (не перекрывает переключатель ЮФО / Россия на карте)
-    var geoHead = geoBlock.querySelector(".geo-head");
-    var hintEl = document.createElement("span");
-    hintEl.className = "geo-map-hint";
-    hintEl.textContent = "Наведите на город — обновим цифры · кликните, чтобы приблизить карту";
-    if (geoHead) geoHead.appendChild(hintEl);
-    else geoFrame.appendChild(hintEl);
-
+    // 2. Кнопка возврата к общему масштабу карты после приближения к городу
     var zoomResetBtn = document.createElement("button");
     zoomResetBtn.type = "button";
     zoomResetBtn.className = "geo-zoom-reset";

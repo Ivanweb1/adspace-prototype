@@ -742,19 +742,6 @@ html:not([data-corners="sharp"]) .geo-card-cta {
   align-items: center;
   gap: 8px 20px;
 }
-.geo-map-hint {
-  position: static;
-  padding: 5px 10px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.78);
-  font: 600 11px/1.2 var(--dz-body);
-  letter-spacing: 0.04em;
-  pointer-events: none;
-}
-html:not([data-corners="sharp"]) .geo-map-hint {
-  border-radius: 6px;
-}
 
 /* запасной интерактивный слой точек, пока Яндекс.Карта грузится или офлайн */
 .geo-fallback-pins {
@@ -1293,10 +1280,6 @@ html[data-theme="light"]:not([data-v4]) .channel-pill--vip strong {
 /* ── Светлая тема · 03 КОНСТРУКТОР (тёплая подложка --lt-surface, не чисто белый!) ── */
 html[data-theme="light"] .builder {
   background: var(--lt-surface);
-  background-image:
-    linear-gradient(rgba(26, 28, 36, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(26, 28, 36, 0.03) 1px, transparent 1px);
-  background-size: 36px 36px;
   color: var(--lt-ink);
   border-top: 1px solid var(--lt-line);
   border-bottom: 1px solid var(--lt-line);
@@ -1455,11 +1438,6 @@ html[data-theme="light"] .geo-card-close {
 html[data-theme="light"] .geo-card-cta:hover {
   background: var(--lt-ink);
   color: #ffffff;
-}
-html[data-theme="light"] .geo-map-hint {
-  background: var(--lt-card);
-  border-color: var(--lt-line-strong);
-  color: var(--lt-muted);
 }
 
 /* ── Светлая тема · 06 КЕЙСЫ (карточка на тёплой подложке) ── */
