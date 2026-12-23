@@ -201,9 +201,15 @@
     var geoHead = geoBlock.querySelector(".geo-head");
     var hintEl = document.createElement("span");
     hintEl.className = "geo-map-hint";
-    hintEl.textContent = "Наведите на город или точку на карте — покажем инвентарь";
+    hintEl.textContent = "Наведите на город — обновим цифры · кликните, чтобы приблизить карту";
     if (geoHead) geoHead.appendChild(hintEl);
     else geoFrame.appendChild(hintEl);
+
+    var zoomResetBtn = document.createElement("button");
+    zoomResetBtn.type = "button";
+    zoomResetBtn.className = "geo-zoom-reset";
+    zoomResetBtn.innerHTML = arrSvg("l") + " Вся карта";
+    geoFrame.appendChild(zoomResetBtn);
 
     var card = document.createElement("div");
     card.className = "geo-city-card";
@@ -221,10 +227,46 @@
     // 3. Запасной интерактивный слой (работает мгновенно даже без загрузки тайлов Яндекса)
     var fbLayer = document.createElement("div");
     fbLayer.className = "geo-fallback-pins";
+    var fbCanvas = document.createElement("div");
+    fbCanvas.className = "geo-fallback-canvas";
+    fbLayer.appendChild(fbCanvas);
     geoMapWrap.appendChild(fbLayer);
+
+    // 4. Правая колонка с цифрами (.geo-stats): обновляется при наведении/выборе города
+    var geoStatsEl = geoBlock.querySelector(".geo-stats");
+    var geoCapEl = geoStatsEl ? geoStatsEl.querySelector("[data-geo-caption]") : null;
+    var geoStatRows = geoStatsEl
+      ? Array.prototype.slice.call(geoStatsEl.querySelectorAll(":scope > div")).map(function (row) {
+          return {
+            val: row.querySelector("b"),
+            lbl: row.querySelector("span"),
+            defaultLabel: row.querySelector("span") ? row.querySelector("span").textContent : "",
+          };
+        })
+      : [];
+    var statsResetBtn = null;
+    if (geoStatsEl && geoCapEl && geoCapEl.parentNode) {
+      statsResetBtn = document.createElement("button");
+      statsResetBtn.type = "button";
+      statsResetBtn.className = "geo-stats-reset";
+      statsResetBtn.textContent = "Сбросить";
+      statsResetBtn.hidden = true;
+      geoCapEl.parentNode.appendChild(statsResetBtn);
+    }
+
+    function declOfNum(n, forms) {
+      var abs = Math.abs(Number(n) || 0) % 100;
+      var rem = abs % 10;
+      if (abs > 10 && abs < 20) return forms[2];
+      if (rem > 1 && rem < 5) return forms[1];
+      if (rem === 1) return forms[0];
+      return forms[2];
+    }
 
     var currentView = "south";
     var activeCityId = null;
+    var lockedCityId = null;
+    var isZoomed = false;
     var geoMap = null;
     var pinNodes = {};
 
@@ -234,13 +276,79 @@
         : GEO_CITIES;
     }
 
+    function updateGeoStats(city) {
+      if (!geoStatsEl || geoStatRows.length < 3) return;
+      if (city) {
+        geoStatsEl.classList.add("is-city");
+        if (geoCapEl) geoCapEl.textContent = city.name;
+        if (statsResetBtn) statsResetBtn.hidden = !lockedCityId;
+        // «городов» заменяем на показатель конкретного города — DOOH-экраны
+        if (geoStatRows[0].val) geoStatRows[0].val.textContent = String(city.dooh);
+        if (geoStatRows[0].lbl) {
+          geoStatRows[0].lbl.textContent = declOfNum(city.dooh, ["DOOH-экран", "DOOH-экрана", "DOOH-экранов"]);
+        }
+        if (geoStatRows[1].val) geoStatRows[1].val.textContent = city.total;
+        if (geoStatRows[1].lbl) geoStatRows[1].lbl.textContent = "поверхностей";
+        if (geoStatRows[2].val) geoStatRows[2].val.textContent = String(city.ops);
+        if (geoStatRows[2].lbl) {
+          geoStatRows[2].lbl.textContent = declOfNum(city.ops, ["оператор", "оператора", "операторов"]);
+        }
+      } else {
+        geoStatsEl.classList.remove("is-city");
+        if (geoCapEl) geoCapEl.textContent = currentView === "south" ? "ЮФО" : "Россия";
+        if (statsResetBtn) statsResetBtn.hidden = true;
+        geoStatRows.forEach(function (r) {
+          if (r.val) {
+            r.val.textContent = currentView === "south" ? r.val.dataset.geoSouth : r.val.dataset.geoRussia;
+          }
+          if (r.lbl) r.lbl.textContent = r.defaultLabel;
+        });
+      }
+    }
+
+    function resetMapZoom(animate) {
+      isZoomed = false;
+      zoomResetBtn.classList.remove("is-visible");
+      fbCanvas.style.transformOrigin = "50% 50%";
+      fbCanvas.style.transform = "scale(1)";
+      if (geoMap && window.ymaps) {
+        var pts = citiesForView(currentView).map(function (c) { return c.coords; });
+        geoMap.setBounds(ymaps.util.bounds.fromPoints(pts), {
+          checkZoomRange: true,
+          zoomMargin: 44,
+          duration: animate ? 500 : 0,
+        }).then(function () {
+          if (geoMap.getZoom() > 8) geoMap.setZoom(8);
+        });
+      }
+    }
+
+    function zoomToCity(city) {
+      if (!city) return;
+      isZoomed = true;
+      zoomResetBtn.classList.add("is-visible");
+      // приближение для запасного слоя (если тайлы Яндекса недоступны)
+      fbCanvas.style.transformOrigin = city.fb[0] + "% " + city.fb[1] + "%";
+      fbCanvas.style.transform = "scale(2.15)";
+      // приближение для интерактивной Яндекс.Карты
+      if (geoMap) {
+        geoMap.setCenter(city.coords, 11, {
+          duration: 550,
+          timingFunction: "ease-in-out",
+        });
+      }
+    }
+
     function openCity(city, focusMap) {
       if (!city) return;
       activeCityId = city.id;
+      if (focusMap) lockedCityId = city.id;
+
       card.querySelector("[data-gc-region]").textContent = city.region;
       card.querySelector("[data-gc-name]").textContent = city.name;
       card.querySelector("[data-gc-total]").textContent = city.total;
-      card.querySelector("[data-gc-ops]").textContent = "поверхностей · " + city.ops + " операторов";
+      card.querySelector("[data-gc-ops]").textContent =
+        "поверхностей · " + city.ops + " " + declOfNum(city.ops, ["оператор", "оператора", "операторов"]);
 
       var maxVal = Math.max(city.ooh, city.dooh, city.indoor, city.radio, 1);
       var rows = [
@@ -259,35 +367,63 @@
       cta.innerHTML = "Подобрать в г. " + city.name + " " + arrSvg("ne");
       card.classList.add("is-open");
 
+      // обновляем правую колонку цифр под выбранный/наведённый город
+      updateGeoStats(city);
+
       bar.querySelectorAll(".geo-city-chip").forEach(function (ch) {
         ch.classList.toggle("is-active", ch.dataset.cityId === city.id);
       });
-      fbLayer.querySelectorAll(".geo-fb-dot").forEach(function (dot) {
+      fbCanvas.querySelectorAll(".geo-fb-dot").forEach(function (dot) {
         dot.classList.toggle("is-active", dot.dataset.cityId === city.id);
       });
       Object.keys(pinNodes).forEach(function (id) {
         if (pinNodes[id]) pinNodes[id].classList.toggle("is-active", id === city.id);
       });
 
-      if (focusMap && geoMap) {
-        geoMap.panTo(city.coords, { flying: true, duration: 450 });
+      if (focusMap) {
+        zoomToCity(city);
       }
     }
 
-    function closeCity() {
+    function closeCity(resetZoom) {
       activeCityId = null;
+      lockedCityId = null;
       card.classList.remove("is-open");
+      updateGeoStats(null);
       bar.querySelectorAll(".geo-city-chip").forEach(function (ch) { ch.classList.remove("is-active"); });
-      fbLayer.querySelectorAll(".geo-fb-dot").forEach(function (dot) { dot.classList.remove("is-active"); });
+      fbCanvas.querySelectorAll(".geo-fb-dot").forEach(function (dot) { dot.classList.remove("is-active"); });
       Object.keys(pinNodes).forEach(function (id) {
         if (pinNodes[id]) pinNodes[id].classList.remove("is-active");
       });
+      if (resetZoom && isZoomed) {
+        resetMapZoom(true);
+      }
     }
 
-    card.querySelector("[data-gc-close]").addEventListener("click", closeCity);
+    card.querySelector("[data-gc-close]").addEventListener("click", function () {
+      closeCity(true);
+    });
+    zoomResetBtn.addEventListener("click", function () {
+      closeCity(true);
+    });
+    if (statsResetBtn) {
+      statsResetBtn.addEventListener("click", function () {
+        closeCity(true);
+      });
+    }
+
+    // при уходе курсора из блока карты возвращаем сводные показатели (если город не закреплён кликом)
+    geoBlock.addEventListener("mouseleave", function () {
+      if (lockedCityId) {
+        var locked = GEO_CITIES.find(function (c) { return c.id === lockedCityId; });
+        if (locked && activeCityId !== lockedCityId) openCity(locked, false);
+      } else if (activeCityId) {
+        closeCity(false);
+      }
+    });
 
     // кнопка в карточке выбирает этот город в конструкторе и плавно скроллит туда
-    card.querySelector("[data-gc-cta]").addEventListener("click", function (e) {
+    card.querySelector("[data-gc-cta]").addEventListener("click", function () {
       var targetId = this.dataset.builderCity;
       if (!targetId) return;
       var cb = document.querySelector('[data-city-check][value="' + targetId + '"]');
@@ -318,14 +454,14 @@
         btn.addEventListener("click", function () { openCity(city, true); });
       });
 
-      fbLayer.innerHTML = list.map(function (c) {
+      fbCanvas.innerHTML = list.map(function (c) {
         return (
           '<button type="button" class="geo-fb-dot" data-city-id="' + c.id + '" style="--x:' + c.fb[0] + '%;--y:' + c.fb[1] + '%">' +
           c.name + "</button>"
         );
       }).join("");
 
-      fbLayer.querySelectorAll(".geo-fb-dot").forEach(function (dot) {
+      fbCanvas.querySelectorAll(".geo-fb-dot").forEach(function (dot) {
         var city = GEO_CITIES.find(function (c) { return c.id === dot.dataset.cityId; });
         dot.addEventListener("mouseenter", function () { openCity(city, false); });
         dot.addEventListener("click", function () { openCity(city, true); });
@@ -393,12 +529,11 @@
         document.querySelectorAll("[data-geo-view]").forEach(function (x) {
           x.setAttribute("aria-pressed", String(x === b));
         });
-        var cap = document.querySelector("[data-geo-caption]");
-        if (cap) cap.textContent = b.textContent;
-        document.querySelectorAll("[data-geo-south]").forEach(function (n) {
-          n.textContent = currentView === "south" ? n.dataset.geoSouth : n.dataset.geoRussia;
-        });
-        closeCity();
+        closeCity(false);
+        isZoomed = false;
+        zoomResetBtn.classList.remove("is-visible");
+        fbCanvas.style.transformOrigin = "50% 50%";
+        fbCanvas.style.transform = "scale(1)";
         renderChipsAndFallback(currentView);
         drawGeoInteractive(true);
       });

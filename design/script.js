@@ -157,18 +157,24 @@
       }
     };
 
-    const finishOutdoorVideo = (scene, v) => {
+    const finishOutdoorVideo = (scene, v, manual = false) => {
       if (!scene.classList.contains("is-active")) return;
       if (scene.dataset.outdoorPhase === "order") return;
       v.pause();
+      try {
+        if (v.currentTime < 20.3) v.currentTime = 20.35;
+      } catch (e) {}
       setOutdoorPhase(scene, "order");
       clearOutdoorTimers();
-      outdoorEndTimer = window.setTimeout(() => {
-        if (!scene.classList.contains("is-active")) return;
-        if (outdoorHovered) return;
-        showScene(index + 1);
-        play();
-      }, 1500);
+      // держим кадр с живой кнопкой «Заказать» достаточно долго, чтобы на неё успели нажать
+      if (!manual) {
+        outdoorEndTimer = window.setTimeout(() => {
+          if (!scene.classList.contains("is-active")) return;
+          if (outdoorHovered) return;
+          showScene(index + 1);
+          play();
+        }, 7000);
+      }
     };
 
     const showScene = (next) => {
@@ -221,8 +227,23 @@
       v.addEventListener("ended", () => finishOutdoorVideo(sc, v));
     });
 
-    // клик по шагам на сцене DOOH позволяет вручную переключить DOOH / ролик
+    // клик по шагам на сцене DOOH позволяет вручную переключить DOOH / ролик / живую кнопку «Заказать»
     stage.addEventListener("click", (e) => {
+      const orderLink = e.target.closest?.("[data-dooh-order-btn]");
+      if (orderLink) {
+        // выбираем Краснодар (из ролика) в конструкторе и плавно прокручиваем к заказу
+        const krdCheck = $('[data-city-check][value="krd"]');
+        if (krdCheck && !krdCheck.checked) {
+          krdCheck.checked = true;
+          krdCheck.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        const builder = $("#builder");
+        if (builder) {
+          e.preventDefault();
+          builder.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return;
+      }
       const stepBtn = e.target.closest?.("[data-outdoor-step]");
       if (!stepBtn) return;
       const sc = stepBtn.closest("[data-scene]");
@@ -237,9 +258,14 @@
         try { v.currentTime = 0; } catch (err) {}
         v.play().catch(() => {});
       } else if (step === "order") {
-        setOutdoorPhase(sc, "video");
-        try { v.currentTime = 18.6; } catch (err) {}
-        v.play().catch(() => {});
+        if (sc.dataset.outdoorPhase === "order") {
+          const builder = $("#builder");
+          if (builder) builder.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        v.pause();
+        try { v.currentTime = 20.35; } catch (err) {}
+        finishOutdoorVideo(sc, v, true);
       }
     });
 
@@ -262,12 +288,13 @@
       outdoorHovered = false;
       const activeScene = scenes[index];
       if (activeScene && activeScene.dataset.outdoorPhase === "order") {
+        clearOutdoorTimers();
         outdoorEndTimer = window.setTimeout(() => {
           if (activeScene.classList.contains("is-active") && !outdoorHovered) {
             showScene(index + 1);
             play();
           }
-        }, 900);
+        }, 4500);
       } else {
         play();
       }

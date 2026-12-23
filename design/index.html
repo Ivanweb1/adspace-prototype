@@ -32,7 +32,7 @@
     <!-- Правка 29/33/39: эффекты блока «Акции», ?promofx=drum|cutout|fly|base -->
     <link rel="stylesheet" href="promo-fx.css?v=12" />
     <!-- IV итерация + п. 31: DOOH→ролик, светлая/тёмная тема, полоса направлений, карта -->
-    <link rel="stylesheet" href="iter4.css?v=7" />
+    <link rel="stylesheet" href="iter4.css?v=8" />
     <!-- Прелоадер: показываем один раз за сессию, до первой отрисовки.
          ?intro=on — показать снова, ?intro=off — без заставки. -->
     <script>
@@ -234,12 +234,18 @@
                   <span class="dz-board dz-board--outdoor"><b>Ваш бренд</b></span>
                 </div>
                 <span class="dooh-badge" aria-hidden="true">DOOH · Цифровой медиафасад</span>
-                <video class="dz-scene-video" data-scene-video src="assets/video/outdoor-platform-order.mp4"
-                  poster="assets/photos-light/dooh.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
-                <div class="dooh-order-fx" aria-hidden="true">
-                  <span class="dooh-order-pulse"></span>
-                  <div class="dooh-order-toast"><i>✓</i><span>Нажата кнопка «Заказать» · в корзине</span></div>
+                <div class="dooh-video-wrap">
+                  <div class="dooh-video-box">
+                    <video class="dz-scene-video" data-scene-video src="assets/video/outdoor-platform-order.mp4"
+                      poster="assets/photos-light/dooh.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+                    <img class="dooh-end-frame" src="assets/video/outdoor-platform-end.jpg" alt="" aria-hidden="true" />
+                    <a class="dooh-order-btn" href="#builder" data-dooh-order-btn aria-label="Заказать выбранную поверхность">
+                      <span class="dooh-order-btn-ring" aria-hidden="true"></span>
+                      <span>Заказать</span>
+                    </a>
+                  </div>
                 </div>
+                <div class="dooh-order-hint" aria-live="polite">Нажмите «Заказать» на экране — перейдёте к расчёту</div>
                 <div class="dooh-steps" aria-label="Этапы сюжета">
                   <button type="button" data-outdoor-step="photo"><b>01</b> DOOH-фасад</button>
                   <button type="button" data-outdoor-step="video"><b>02</b> Выбор на карте</button>
@@ -1827,12 +1833,12 @@
       </div>
     </section>
 
-    <script src="script.js?v=25"></script>
+    <script src="script.js?v=26"></script>
     <script src="promo-fx.js?v=9"></script>
     <!-- Яндекс.Карты. Для рабочего сайта нужен бесплатный API-ключ на домен
          заказчика: добавить &apikey=… в адрес ниже. -->
     <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
-    <script src="iter4.js?v=2"></script>
+    <script src="iter4.js?v=3"></script>
     <!-- Панель для показа вариантов заказчику -->
     <div class="dz-fontpick" role="group" aria-label="Настройки показа" data-fontpick>
       <span>Тема</span>
@@ -2252,7 +2258,7 @@
           setTimeout(function () {
             root.classList.remove("is-intro", "is-intro-out");
             intro.remove();
-          }, 1500);
+          }, 700);
         }
         // заставка ~3 с (правка 30: медленнее); если страница грузится дольше — ждём, но не больше 6 с
         var minTime = new Promise(function (r) { setTimeout(r, 3000); });
