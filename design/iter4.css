@@ -142,8 +142,10 @@ html[data-outline="on"] .promos .section-heading h2 {
 }
 .scene--outdoor.is-phase-order .dooh-video-wrap {
   opacity: 1;
-  z-index: 6;
-  pointer-events: auto;
+}
+.scene--outdoor.is-wiping .dooh-video-wrap {
+  transform: scale(1.055);
+  transition: transform 0.38s cubic-bezier(0.55, 0, 0.78, 0.15);
 }
 .scene--outdoor .dooh-video-box {
   position: relative;
@@ -159,21 +161,6 @@ html[data-outline="on"] .promos .section-heading h2 {
   object-fit: cover;
   background: #2b2f36;
   display: block;
-  opacity: 1;
-}
-.scene--outdoor .dooh-end-frame {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease;
-}
-.scene--outdoor.is-phase-order .dooh-end-frame {
   opacity: 1;
 }
 
@@ -211,125 +198,107 @@ html[data-outline="on"] .promos .section-heading h2 {
   transform: translateY(-6px);
 }
 
-/* финал ролика: кнопка «ЗАКАЗАТЬ» в кадре превращается в настоящую кликабельную кнопку */
-.dooh-order-btn {
+/* динамический переход от клика «Заказать» на ролике к слайду «Лифты»
+   (в стиле оригинального ролика: круговое раскрытие фирменным красным от кнопки + диагональный уход) */
+.stage-wipe {
+  --wx: 45.08%;
+  --wy: 59.1%;
   position: absolute;
-  /* точный центр кнопки «ЗАКАЗАТЬ» в кадре 1280×720: x=471..683 (45.08%), y=409..442 (59.10%) */
-  left: 45.08%;
-  top: 59.1%;
-  z-index: 5;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  min-width: max(17.4%, 104px);
-  height: max(5.6%, 24px);
-  padding: 0 12px;
-  background: var(--dz-red);
-  color: #ffffff !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
-  border-radius: 4px;
-  font: 800 clamp(9.5px, 0.85vw, 12px) / 1 var(--dz-body);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
+  inset: 0;
+  z-index: 24;
   pointer-events: none;
+  overflow: hidden;
   opacity: 0;
-  transform: translate(-50%, -50%) scale(0.92);
-  box-shadow: 0 8px 22px rgba(235, 34, 70, 0.45), 0 0 0 0 rgba(235, 34, 70, 0.55);
-  transition:
-    opacity 0.28s ease,
-    transform 0.36s cubic-bezier(0.2, 0.9, 0.25, 1.15),
-    background-color 0.2s ease,
-    box-shadow 0.25s ease;
 }
-.dooh-order-btn-ring {
-  position: absolute;
-  inset: -4px;
-  border-radius: 6px;
-  border: 2px solid var(--dz-red);
-  opacity: 0;
-  pointer-events: none;
-}
-.scene--outdoor.is-phase-order .dooh-order-btn {
+.stage-wipe.is-in {
   opacity: 1;
-  pointer-events: auto;
-  transform: translate(-50%, -50%) scale(1.12);
-  animation: doohBtnPulse 2.1s 0.35s ease-out infinite;
 }
-.scene--outdoor.is-phase-order .dooh-order-btn-ring {
-  animation: doohBtnRing 1.8s 0.15s cubic-bezier(0.16, 0.8, 0.2, 1) infinite;
+.stage-wipe-mask {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(0% at var(--wx) var(--wy));
+  will-change: clip-path;
 }
-.scene--outdoor.is-phase-order .dooh-order-btn:hover {
-  background: #ff274f;
-  transform: translate(-50%, -50%) scale(1.18);
-  box-shadow: 0 12px 28px rgba(235, 34, 70, 0.62);
+.stage-wipe.is-in .stage-wipe-mask {
+  clip-path: circle(155% at var(--wx) var(--wy));
+  transition: clip-path 0.4s cubic-bezier(0.62, 0, 0.22, 1);
 }
-.scene--outdoor.is-phase-order .dooh-order-btn:active {
-  transform: translate(-50%, -50%) scale(1.06);
+.stage-wipe-mover {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -16%;
+  right: -4%;
+  clip-path: polygon(13% 0, 100% 0, 100% 100%, 0 100%);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
 }
-.scene--outdoor.is-phase-order .dooh-order-btn:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 3px;
+.stage-wipe.is-out .stage-wipe-mover {
+  transform: translate3d(102%, 0, 0);
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.2, 1);
 }
-@keyframes doohBtnPulse {
-  0%,
-  100% {
-    box-shadow: 0 8px 22px rgba(235, 34, 70, 0.5), 0 0 0 0 rgba(235, 34, 70, 0.5);
-  }
-  55% {
-    box-shadow: 0 10px 26px rgba(235, 34, 70, 0.65), 0 0 0 10px rgba(235, 34, 70, 0);
-  }
+.stage-wipe-curtain {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 28% 35%, rgba(255, 86, 114, 0.28) 0%, transparent 54%),
+    linear-gradient(128deg, #eb2246 0%, #c81533 48%, #8d0e22 100%);
 }
-@keyframes doohBtnRing {
+.stage-wipe-lines {
+  position: absolute;
+  inset: -20%;
+  opacity: 0;
+  background-image:
+    linear-gradient(-38deg, transparent 42%, rgba(255, 255, 255, 0.22) 42.35%, transparent 42.7%),
+    linear-gradient(-38deg, transparent 54%, rgba(255, 255, 255, 0.14) 54.25%, transparent 54.55%),
+    linear-gradient(-38deg, transparent 66%, rgba(255, 255, 255, 0.18) 66.3%, transparent 66.6%);
+  transform: translate3d(-18%, 12%, 0);
+  will-change: transform, opacity;
+}
+.stage-wipe.is-in .stage-wipe-lines {
+  opacity: 1;
+  transform: translate3d(6%, -4%, 0);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, opacity 0.22s ease 0.14s;
+}
+.stage-wipe-ripple {
+  position: absolute;
+  left: var(--wx);
+  top: var(--wy);
+  width: 96px;
+  height: 96px;
+  margin: -48px 0 0 -48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 0 0 1px rgba(235, 34, 70, 0.45);
+  opacity: 0;
+  transform: scale(0.22);
+  will-change: transform, opacity;
+}
+.stage-wipe.is-in .stage-wipe-ripple {
+  animation: stageWipeRipple 0.42s cubic-bezier(0.16, 0.85, 0.24, 1) forwards;
+}
+@keyframes stageWipeRipple {
   0% {
-    opacity: 0.9;
-    transform: scale(1);
+    opacity: 0.95;
+    transform: scale(0.22);
+  }
+  70% {
+    opacity: 0.55;
   }
   100% {
     opacity: 0;
-    transform: scale(1.32, 1.65);
+    transform: scale(5.2);
   }
 }
-.dooh-order-hint {
-  position: absolute;
-  left: 50%;
-  bottom: 44px;
-  z-index: 7;
-  transform: translate(-50%, 8px);
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  background: rgba(20, 22, 30, 0.9);
-  border: 1px solid rgba(235, 34, 70, 0.65);
-  color: #ffffff;
-  font: 600 10.5px/1.2 var(--dz-body);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
-  opacity: 0;
-  pointer-events: none;
-  transition: transform 0.35s cubic-bezier(0.2, 0.85, 0.25, 1), opacity 0.3s ease;
+.scene.is-wipe-enter {
+  animation: stageSlideEnter 0.52s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-.dooh-order-hint::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--dz-red);
-  box-shadow: 0 0 8px rgba(235, 34, 70, 0.9);
-}
-.scene--outdoor.is-phase-order .dooh-order-hint {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-@media (max-width: 560px) {
-  .dooh-order-hint {
-    font-size: 9.5px;
-    padding: 5px 9px;
+@keyframes stageSlideEnter {
+  0% {
+    transform: scale(1.06) translateX(-16px);
+  }
+  100% {
+    transform: scale(1) translateX(0);
   }
 }
 
@@ -396,28 +365,72 @@ html:not([data-corners="sharp"]) :is(.dooh-badge, .dooh-order-hint, .dooh-steps 
 .channel-strip {
   width: 100%;
   margin-top: clamp(20px, 2.2vw, 32px);
-  background: #1d1f27;
+  background: #181a22;
   color: #ffffff;
   border-top: 2px solid var(--dz-red);
 }
+/* Полоса направлений от края до края экрана (без боковых отступов контейнера) */
+html:not([data-v4]) .channel-strip {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0 !important;
+}
 .channel-strip-inner {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
 }
 .channel-pill {
   position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  padding: clamp(14px, 1.5vw, 20px) clamp(10px, 1.2vw, 18px);
+  padding: clamp(16px, 1.65vw, 24px) clamp(14px, 1.5vw, 24px);
   border-right: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
   color: #ffffff;
   text-decoration: none;
-  transition: background 0.22s ease, color 0.22s ease;
+  transition: background-color 0.32s cubic-bezier(0.22, 1, 0.36, 1), color 0.24s ease;
+}
+/* Чёткая цветовая заливка снизу вверх при наведении / фокусе */
+.channel-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--dz-red);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Тонкая верхняя акцентная полоска для спокойной пошаговой анимации */
+.channel-pill::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--dz-red);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
 }
 .channel-pill:last-child {
   border-right: 0;
+}
+.channel-pill small,
+.channel-pill strong,
+.channel-pill span {
+  position: relative;
+  z-index: 1;
+  transition: color 0.26s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .channel-pill small {
   display: flex;
@@ -425,7 +438,7 @@ html:not([data-corners="sharp"]) :is(.dooh-badge, .dooh-order-hint, .dooh-steps 
   justify-content: space-between;
   font: 700 10px/1 var(--dz-body);
   letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.46);
   font-variant-numeric: tabular-nums;
 }
 .channel-pill small::after {
@@ -438,7 +451,7 @@ html:not([data-corners="sharp"]) :is(.dooh-badge, .dooh-order-hint, .dooh-steps 
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 11L11 3M5 3h6v6' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / contain no-repeat;
   opacity: 0;
   transform: translate(-3px, 3px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
 }
 .channel-pill strong {
   font-family: var(--dz-display);
@@ -452,49 +465,85 @@ html:not([data-corners="sharp"]) :is(.dooh-badge, .dooh-order-hint, .dooh-steps 
 }
 .channel-pill span {
   font: 500 11px/1.2 var(--dz-body);
-  color: rgba(255, 255, 255, 0.56);
+  color: rgba(255, 255, 255, 0.58);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.channel-pill:hover {
-  background: rgba(235, 34, 70, 0.14);
+/* Спокойная волна-подсветка на более чёткий контрастный фон */
+.channel-pill.is-ambient {
+  background-color: #262a38;
 }
-.channel-pill:hover small {
-  color: rgba(255, 255, 255, 0.85);
+.channel-pill.is-ambient::after {
+  transform: scaleX(1);
 }
-.channel-pill:hover small::after {
+.channel-pill.is-ambient small {
+  color: rgba(255, 255, 255, 0.84);
+}
+.channel-pill.is-ambient small::after {
+  opacity: 0.9;
+  transform: none;
+}
+.channel-pill.is-ambient span {
+  color: rgba(255, 255, 255, 0.8);
+}
+/* Ховер / фокус: сочный, чёткий фирменный красный фон + чистая белая типографика */
+.channel-pill:hover,
+.channel-pill:focus-visible {
+  outline: none;
+}
+.channel-pill:hover::before,
+.channel-pill:focus-visible::before {
+  transform: scaleY(1);
+}
+.channel-pill:hover::after,
+.channel-pill:focus-visible::after {
+  background-color: #ffffff;
+  transform: scaleX(1);
+}
+.channel-pill:hover small,
+.channel-pill:focus-visible small {
+  color: rgba(255, 255, 255, 0.92);
+  transform: translateY(-2px);
+}
+.channel-pill:hover small::after,
+.channel-pill:focus-visible small::after {
+  background: #ffffff;
   opacity: 1;
   transform: none;
 }
-.channel-pill:hover strong {
+.channel-pill:hover strong,
+.channel-pill:focus-visible strong {
   color: #ffffff;
+  transform: translateY(-2px);
+}
+.channel-pill:hover span,
+.channel-pill:focus-visible span {
+  color: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
 }
 .channel-pill--vip {
-  background: linear-gradient(135deg, rgba(235, 34, 70, 0.22), rgba(235, 34, 70, 0.06));
+  background-color: #28151d;
 }
 .channel-pill--vip strong {
   color: #ffccd6;
 }
-html:not([data-corners="sharp"]):not([data-v4]) .channel-strip {
-  border-radius: var(--rv-r-sm, 10px);
-  overflow: hidden;
+.channel-pill--vip.is-ambient {
+  background-color: #3a1724;
 }
 
-/* внутри hero-photo.html полоса направлений встроена в нижний стеклянный бар */
+/* внутри hero-photo.html полоса направлений также идёт от края до края */
 html[data-v4] .v4-metrics-bar .channel-strip {
   margin-top: 0;
-  background: transparent;
-  border-top: 0;
+  background: rgba(22, 24, 32, 0.88);
+  border-top: 2px solid var(--dz-red);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 html[data-v4] .v4-metrics-bar .channel-strip-inner {
-  width: min(1440px, 100%);
-  margin: 0 auto;
-  padding: 0 clamp(20px, 3vw, 48px);
-}
-html[data-v4] .v4-metrics-bar .channel-pill:first-child {
-  padding-left: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
 }
 
 /* режимы показа полосы */
@@ -527,7 +576,7 @@ html[data-stats-mode="channels"][data-v4] .v4-metrics-bar .channel-strip {
     grid-column: 1 / -1;
   }
   html[data-v4] .v4-metrics-bar .channel-strip-inner {
-    padding: 0 16px;
+    padding: 0;
   }
 }
 
@@ -1226,6 +1275,8 @@ html[data-theme="light"][data-v4] .v4-metrics-bar .metric-strip span {
   color: var(--lt-muted);
 }
 html[data-theme="light"][data-v4] .v4-metrics-bar .channel-strip {
+  background: var(--lt-surface);
+  border-top: 2px solid var(--dz-red);
   border-bottom-color: var(--lt-line);
 }
 html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill {
@@ -1241,20 +1292,39 @@ html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill strong {
 html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill span {
   color: var(--lt-muted);
 }
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill.is-ambient {
+  background-color: #ffffff;
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill.is-ambient small {
+  color: var(--dz-red);
+}
 html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill--vip {
-  background: rgba(235, 34, 70, 0.09);
+  background-color: #f4e4e7;
 }
 html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill--vip strong {
   color: var(--dz-red);
 }
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill--vip.is-ambient {
+  background-color: #fdecef;
+}
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill:hover small,
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill:hover strong,
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill:hover span,
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill:focus-visible small,
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill:focus-visible strong,
+html[data-theme="light"][data-v4] .v4-metrics-bar .channel-pill:focus-visible span {
+  color: #ffffff;
+}
 
 /* ── Светлая тема · Полоса направлений (на index.html) ── */
-/* Сохраняем лёгкую тёплую подложку или контрастный акцент в светлой теме */
+/* Сохраняем тёплую подложку от края до края и чёткую контрастную анимацию */
 html[data-theme="light"]:not([data-v4]) .channel-strip {
   background: var(--lt-surface);
   color: var(--lt-ink);
-  border: 1px solid var(--lt-line);
   border-top: 2px solid var(--dz-red);
+  border-bottom: 1px solid var(--lt-line);
+  border-left: 0;
+  border-right: 0;
 }
 html[data-theme="light"]:not([data-v4]) .channel-pill {
   border-right-color: var(--lt-line);
@@ -1267,14 +1337,28 @@ html[data-theme="light"]:not([data-v4]) .channel-pill span {
 html[data-theme="light"]:not([data-v4]) .channel-pill strong {
   color: var(--lt-ink);
 }
-html[data-theme="light"]:not([data-v4]) .channel-pill:hover {
-  background: rgba(235, 34, 70, 0.08);
+html[data-theme="light"]:not([data-v4]) .channel-pill.is-ambient {
+  background-color: #ffffff;
+}
+html[data-theme="light"]:not([data-v4]) .channel-pill.is-ambient small {
+  color: var(--dz-red);
 }
 html[data-theme="light"]:not([data-v4]) .channel-pill--vip {
-  background: rgba(235, 34, 70, 0.09);
+  background-color: #f4e4e7;
 }
 html[data-theme="light"]:not([data-v4]) .channel-pill--vip strong {
   color: var(--dz-red);
+}
+html[data-theme="light"]:not([data-v4]) .channel-pill--vip.is-ambient {
+  background-color: #fdecef;
+}
+html[data-theme="light"]:not([data-v4]) .channel-pill:hover small,
+html[data-theme="light"]:not([data-v4]) .channel-pill:hover strong,
+html[data-theme="light"]:not([data-v4]) .channel-pill:hover span,
+html[data-theme="light"]:not([data-v4]) .channel-pill:focus-visible small,
+html[data-theme="light"]:not([data-v4]) .channel-pill:focus-visible strong,
+html[data-theme="light"]:not([data-v4]) .channel-pill:focus-visible span {
+  color: #ffffff;
 }
 
 /* ── Светлая тема · 03 КОНСТРУКТОР (тёплая подложка --lt-surface, не чисто белый!) ── */
@@ -1649,6 +1733,20 @@ html[data-theme="light"] .site-footer {
 .nudge-arrow .dz-arr {
   width: 14px;
   height: 14px;
+}
+/* Видимость плашки «География» управляется напрямую через .is-shown в script.js;
+   z-index выше служебных нижних панелей и автоматический отступ над ними */
+.nudge {
+  z-index: 98;
+  bottom: var(--nudge-bottom, 0px);
+  transform: translateY(calc(100% + var(--nudge-bottom, 0px) + 16px));
+  transition: transform 0.42s var(--ease), bottom 0.25s ease;
+}
+.nudge.is-shown {
+  transform: none;
+}
+.dz-hero-in-view .nudge.is-shown {
+  transform: none;
 }
 
 /* ── Прелоадер: из тёмного сразу на сайт, без красной шторки ── */

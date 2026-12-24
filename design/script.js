@@ -81,14 +81,25 @@
     let index = 0;
     let timer = null;
     let outdoorIntroTimer = null;
-    let outdoorEndTimer = null;
+    let outdoorWipeTimer = null;
+    let outdoorWipeEndTimer = null;
     let outdoorHovered = false;
+    let outdoorTransitioning = false;
+    const stageScreen = $("[data-stage-screen]", stage);
+    const stageWipe = $("[data-stage-wipe]", stage);
 
     const clearOutdoorTimers = () => {
       if (outdoorIntroTimer) window.clearTimeout(outdoorIntroTimer);
-      if (outdoorEndTimer) window.clearTimeout(outdoorEndTimer);
+      if (outdoorWipeTimer) window.clearTimeout(outdoorWipeTimer);
+      if (outdoorWipeEndTimer) window.clearTimeout(outdoorWipeEndTimer);
       outdoorIntroTimer = null;
-      outdoorEndTimer = null;
+      outdoorWipeTimer = null;
+      outdoorWipeEndTimer = null;
+      outdoorTransitioning = false;
+      if (stageWipe) {
+        stageWipe.classList.remove("is-in", "is-out");
+      }
+      scenes.forEach((sc) => sc.classList.remove("is-wiping", "is-wipe-enter"));
     };
 
     const plain = (value) => new Intl.NumberFormat("ru-RU").format(Math.round(value));
@@ -157,24 +168,83 @@
       }
     };
 
-    const finishOutdoorVideo = (scene, v, manual = false) => {
-      if (!scene.classList.contains("is-active")) return;
-      if (scene.dataset.outdoorPhase === "order") return;
-      v.pause();
-      try {
-        if (v.currentTime < 20.3) v.currentTime = 20.35;
-      } catch (e) {}
-      setOutdoorPhase(scene, "order");
-      clearOutdoorTimers();
-      // держим кадр с живой кнопкой «Заказать» достаточно долго, чтобы на неё успели нажать
-      if (!manual) {
-        outdoorEndTimer = window.setTimeout(() => {
-          if (!scene.classList.contains("is-active")) return;
-          if (outdoorHovered) return;
-          showScene(index + 1);
-          play();
-        }, 7000);
+    const positionWipeOrigin = (scene) => {
+      if (!stageWipe || !stageScreen) return;
+      const box = $(".dooh-video-box", scene);
+      if (!box) {
+        stageWipe.style.setProperty("--wx", "45.08%");
+        stageWipe.style.setProperty("--wy", "59.1%");
+        return;
       }
+      const scrRect = stageScreen.getBoundingClientRect();
+      const boxRect = box.getBoundingClientRect();
+      if (scrRect.width > 0 && scrRect.height > 0 && boxRect.width > 0 && boxRect.height > 0) {
+        const bx = boxRect.left - scrRect.left + boxRect.width * 0.4508;
+        const by = boxRect.top - scrRect.top + boxRect.height * 0.591;
+        stageWipe.style.setProperty("--wx", `${((bx / scrRect.width) * 100).toFixed(2)}%`);
+        stageWipe.style.setProperty("--wy", `${((by / scrRect.height) * 100).toFixed(2)}%`);
+      } else {
+        stageWipe.style.setProperty("--wx", "45.08%");
+        stageWipe.style.setProperty("--wy", "59.1%");
+      }
+    };
+
+    const triggerOutdoorTransition = (scene, v) => {
+      if (!scene.classList.contains("is-active") || outdoorTransitioning) return;
+      outdoorTransitioning = true;
+      v.pause();
+      setOutdoorPhase(scene, "order");
+
+      const nextIndex = (index + 1) % scenes.length;
+      if (!stageWipe || reduceMotion.matches) {
+        outdoorTransitioning = false;
+        showScene(nextIndex);
+        if (!outdoorHovered) play();
+        return;
+      }
+
+      positionWipeOrigin(scene);
+      stageWipe.classList.remove("is-in", "is-out");
+      void stageWipe.offsetWidth;
+      scene.classList.add("is-wiping");
+      stageWipe.classList.add("is-in");
+
+      // В пике красного кругового раскрытия подменяем сцену на «Лифты» и динамично уводим шторку
+      outdoorWipeTimer = window.setTimeout(() => {
+        if (!outdoorTransitioning) return;
+        outdoorWipeTimer = null;
+        index = nextIndex;
+        scenes.forEach((sc, i) => {
+          const active = i === index;
+          sc.classList.toggle("is-active", active);
+          sc.classList.remove("is-wiping");
+          sc.classList.toggle("is-wipe-enter", active);
+        });
+        dots.forEach((dot, i) => dot.setAttribute("aria-selected", String(i === index)));
+        caption.textContent = titles[scenes[index].dataset.scene] || "";
+        if (cta) {
+          cta.textContent = ctas[scenes[index].dataset.scene] || "";
+          cta.classList.remove("is-in");
+          void cta.offsetWidth;
+          cta.classList.add("is-in");
+        }
+        v.pause();
+        setOutdoorPhase(scene, "photo");
+
+        const counter = $("[data-count-to]", scenes[index]);
+        if (counter) countUp(counter);
+        $$("[data-count-num]", scenes[index]).forEach((node) => countUp(node, plain));
+
+        stageWipe.classList.add("is-out");
+
+        outdoorWipeEndTimer = window.setTimeout(() => {
+          outdoorWipeEndTimer = null;
+          outdoorTransitioning = false;
+          stageWipe.classList.remove("is-in", "is-out");
+          scenes.forEach((sc) => sc.classList.remove("is-wipe-enter"));
+          if (!outdoorHovered) play();
+        }, 460);
+      }, 410);
     };
 
     const showScene = (next) => {
@@ -189,7 +259,7 @@
         void cta.offsetWidth;
         cta.classList.add("is-in");
       }
-      // правка 34: сцена «Наружка» — DOOH-визуал → переход на ролик → финал с кнопкой «Заказать»
+      // правка 34: сцена «Наружка» — DOOH-визуал → ролик → после клика «Заказать» динамический переход на «Лифты»
       $$("[data-scene-video]", stage).forEach((v) => {
         const sc = v.closest("[data-scene]");
         if (sc === scenes[index]) {
@@ -208,7 +278,7 @@
     const play = () => {
       if (reduceMotion.matches) return;
       stop();
-      // слайд с роликом не листаем по таймеру — ждём финала DOOH → видео → «Заказать»
+      // слайд с роликом не листаем по таймеру — ждём клика «Заказать» в ролике
       if ($("[data-scene-video]", scenes[index])) return;
       timer = window.setInterval(() => {
         showScene(index + 1);
@@ -219,31 +289,21 @@
     $$("[data-scene-video]", stage).forEach((v) => {
       const sc = v.closest("[data-scene]");
       v.addEventListener("timeupdate", () => {
-        // страховка: останавливаем ровно на клике по кнопке «Заказать» (~20.38s)
-        if (v.currentTime >= 20.35 && sc.dataset.outdoorPhase === "video") {
-          finishOutdoorVideo(sc, v);
+        if (!sc.classList.contains("is-active") || outdoorTransitioning) return;
+        // подсвечиваем шаг «03 Заказать», когда курсор подходит к кнопке
+        if (v.currentTime >= 18.4 && sc.dataset.outdoorPhase === "video") {
+          setOutdoorPhase(sc, "order");
+        }
+        // сразу после клика по кнопке «Заказать» (~20.22s) запускаем динамический переход на «Лифты»
+        if (v.currentTime >= 20.22 && (sc.dataset.outdoorPhase === "video" || sc.dataset.outdoorPhase === "order")) {
+          triggerOutdoorTransition(sc, v);
         }
       });
-      v.addEventListener("ended", () => finishOutdoorVideo(sc, v));
+      v.addEventListener("ended", () => triggerOutdoorTransition(sc, v));
     });
 
-    // клик по шагам на сцене DOOH позволяет вручную переключить DOOH / ролик / живую кнопку «Заказать»
+    // клик по шагам на сцене DOOH позволяет вручную переключить DOOH / ролик / момент клика «Заказать» → переход
     stage.addEventListener("click", (e) => {
-      const orderLink = e.target.closest?.("[data-dooh-order-btn]");
-      if (orderLink) {
-        // выбираем Краснодар (из ролика) в конструкторе и плавно прокручиваем к заказу
-        const krdCheck = $('[data-city-check][value="krd"]');
-        if (krdCheck && !krdCheck.checked) {
-          krdCheck.checked = true;
-          krdCheck.dispatchEvent(new Event("change", { bubbles: true }));
-        }
-        const builder = $("#builder");
-        if (builder) {
-          e.preventDefault();
-          builder.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-        return;
-      }
       const stepBtn = e.target.closest?.("[data-outdoor-step]");
       if (!stepBtn) return;
       const sc = stepBtn.closest("[data-scene]");
@@ -258,14 +318,12 @@
         try { v.currentTime = 0; } catch (err) {}
         v.play().catch(() => {});
       } else if (step === "order") {
-        if (sc.dataset.outdoorPhase === "order") {
-          const builder = $("#builder");
-          if (builder) builder.scrollIntoView({ behavior: "smooth", block: "start" });
-          return;
-        }
-        v.pause();
-        try { v.currentTime = 20.35; } catch (err) {}
-        finishOutdoorVideo(sc, v, true);
+        // перематываем к моменту наведения и клика по кнопке «Заказать», чтобы сразу увидеть переход на «Лифты»
+        setOutdoorPhase(sc, "order");
+        try { v.currentTime = 18.5; } catch (err) {}
+        v.play().catch(() => {
+          triggerOutdoorTransition(sc, v);
+        });
       }
     });
 
@@ -286,18 +344,7 @@
     });
     stage.addEventListener("mouseleave", () => {
       outdoorHovered = false;
-      const activeScene = scenes[index];
-      if (activeScene && activeScene.dataset.outdoorPhase === "order") {
-        clearOutdoorTimers();
-        outdoorEndTimer = window.setTimeout(() => {
-          if (activeScene.classList.contains("is-active") && !outdoorHovered) {
-            showScene(index + 1);
-            play();
-          }
-        }, 4500);
-      } else {
-        play();
-      }
+      if (!outdoorTransitioning) play();
     });
     stage.addEventListener("focusin", stop);
     stage.addEventListener("focusout", play);
@@ -1426,56 +1473,114 @@
   }
 
   /* ── «напоминашка» о карте присутствия ──────────────────
-     Одно окошко-щит, а не набор всплывашек по всему сайту: выезжает
-     после первого экрана и уходит, как только человек добрался
-     до карты сам или закрыл подсказку. */
+     Появляется сразу после первого экрана, остаётся видимой
+     вплоть до блока карты (#geo) и снова появляется при
+     прокрутке обратно вверх к началу сайта. */
   const nudge = $("[data-nudge]");
+  const heroSection = $(".hero");
   const geoSection = $("#geo");
-  if (nudge && geoSection && "IntersectionObserver" in window) {
-    let nudgeDone = false;
+  if (nudge && geoSection) {
+    let dismissed = false;
+    let visibleWant = false;
+    let hideTimer = null;
+    let rafId = null;
 
-    const hideNudge = () => {
-      nudgeDone = true;
-      nudge.classList.remove("is-shown");
-      window.setTimeout(() => {
-        nudge.hidden = true;
-      }, 420);
+    const setNudgeVisible = (show) => {
+      if (visibleWant === show && (show ? nudge.classList.contains("is-shown") && !nudge.hidden : nudge.hidden)) {
+        return;
+      }
+      visibleWant = show;
+      if (hideTimer) {
+        window.clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+      if (show) {
+        if (nudge.hidden) {
+          nudge.hidden = false;
+          window.requestAnimationFrame(() =>
+            window.requestAnimationFrame(() => {
+              if (visibleWant) nudge.classList.add("is-shown");
+            })
+          );
+        } else {
+          nudge.classList.add("is-shown");
+        }
+      } else {
+        nudge.classList.remove("is-shown");
+        hideTimer = window.setTimeout(() => {
+          hideTimer = null;
+          if (!visibleWant) nudge.hidden = true;
+        }, 440);
+      }
     };
 
-    $$("[data-nudge-close], [data-nudge-go]", nudge).forEach((element) =>
-      element.addEventListener("click", hideNudge)
-    );
-
-    // подсказку убирает и конструктор, когда разворачивает список городов
-    document.addEventListener("nudge:hide", hideNudge);
-
-    // карта попала в кадр — подсказка больше не нужна
-    new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) hideNudge();
-      },
-      { threshold: 0.2 }
-    ).observe(geoSection);
-
-    const showNudge = () => {
-      if (nudgeDone || !nudge.hidden) return;
-      nudge.hidden = false;
-      // перерисовка кадра, иначе переход от hidden срабатывает мгновенно
-      window.requestAnimationFrame(() =>
-        window.requestAnimationFrame(() => nudge.classList.add("is-shown"))
-      );
+    const syncNudgeBottomOffset = () => {
+      const vh = window.innerHeight || 800;
+      const vw = window.innerWidth || 1440;
+      const nudgeRightZoneLeft = vw - 310;
+      let offset = 0;
+      $$(".dz-fontpick, [data-cookie]").forEach((bar) => {
+        if (!bar || bar.hidden) return;
+        const cs = window.getComputedStyle(bar);
+        if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) return;
+        const r = bar.getBoundingClientRect();
+        if (r.height < 4 || r.right < nudgeRightZoneLeft) return;
+        const topFromBottom = Math.max(0, vh - r.top);
+        if (topFromBottom > offset) offset = topFromBottom;
+      });
+      nudge.style.setProperty("--nudge-bottom", offset > 0 ? `${Math.round(offset)}px` : "0px");
     };
 
-    // Триггер — конструктор: заказчик просил показывать подсказку позже,
-    // уже после того как человек пролистал акции. Наблюдатель, а не
-    // событие scroll: после перезагрузки браузер восстанавливает позицию,
-    // и события прокрутки может не быть вовсе.
-    new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) showNudge();
-      },
-      { threshold: 0.15 }
-    ).observe($("#builder"));
+    const updateNudge = () => {
+      rafId = null;
+      if (dismissed) {
+        setNudgeVisible(false);
+        return;
+      }
+      // на телефоне не перекрываем раскрытую выпадашку конструктора
+      const mobilePickerOpen = isMobile() && Boolean($("[data-picker-pop]:not([hidden])"));
+      if (mobilePickerOpen) {
+        setNudgeVisible(false);
+        return;
+      }
+      syncNudgeBottomOffset();
+      const vh = window.innerHeight || 800;
+      const heroRect = heroSection ? heroSection.getBoundingClientRect() : null;
+      const geoRect = geoSection.getBoundingClientRect();
+      // Появляется сразу после первого экрана и держится вплоть до карты
+      const pastHero = heroRect ? heroRect.bottom <= vh * 0.35 : window.scrollY > vh * 0.6;
+      const beforeMap = geoRect.top > vh * 0.72;
+      setNudgeVisible(pastHero && beforeMap);
+    };
+
+    const scheduleNudgeUpdate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(updateNudge);
+    };
+
+    const closeBtn = $("[data-nudge-close]", nudge);
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        dismissed = true;
+        setNudgeVisible(false);
+      });
+    }
+
+    // При переходе к карте плашка уходит сама, а при прокрутке назад вверх — снова появится
+    const goBtn = $("[data-nudge-go]", nudge);
+    if (goBtn) {
+      goBtn.addEventListener("click", () => {
+        setNudgeVisible(false);
+      });
+    }
+
+    // При открытии/закрытии выпадашки на мобильном пересчитываем видимость
+    document.addEventListener("nudge:hide", scheduleNudgeUpdate);
+    document.addEventListener("click", () => window.setTimeout(scheduleNudgeUpdate, 0));
+    window.addEventListener("scroll", scheduleNudgeUpdate, { passive: true });
+    window.addEventListener("resize", scheduleNudgeUpdate, { passive: true });
+    window.addEventListener("load", scheduleNudgeUpdate);
+    updateNudge();
   }
 
   /* ── появление блоков при скролле ───────────────────── */

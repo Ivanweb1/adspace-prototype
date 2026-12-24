@@ -157,6 +157,52 @@
       });
     });
 
+    // спокойная пошаговая подсветка направлений более чётким фоном (пауза при наведении/фокусе)
+    var channelStrip = document.querySelector(".channel-strip");
+    var channelPills = channelStrip ? Array.prototype.slice.call(channelStrip.querySelectorAll(".channel-pill")) : [];
+    if (channelStrip && channelPills.length > 1) {
+      var ambIdx = -1;
+      var ambPaused = false;
+      var ambTimer = null;
+
+      function clearAmbient() {
+        channelPills.forEach(function (p) { p.classList.remove("is-ambient"); });
+      }
+      function stepAmbient() {
+        if (ambPaused) return;
+        ambIdx = (ambIdx + 1) % channelPills.length;
+        channelPills.forEach(function (p, i) {
+          p.classList.toggle("is-ambient", i === ambIdx);
+        });
+      }
+      function startAmbient() {
+        if (ambTimer) window.clearInterval(ambTimer);
+        ambTimer = window.setInterval(stepAmbient, 2200);
+      }
+
+      channelStrip.addEventListener("mouseenter", function () {
+        ambPaused = true;
+        clearAmbient();
+      });
+      channelStrip.addEventListener("mouseleave", function () {
+        ambPaused = false;
+        stepAmbient();
+      });
+      channelStrip.addEventListener("focusin", function () {
+        ambPaused = true;
+        clearAmbient();
+      });
+      channelStrip.addEventListener("focusout", function () {
+        ambPaused = false;
+      });
+
+      // запускаем мягкий цикл через 1.2с после старта
+      window.setTimeout(function () {
+        if (!ambPaused) stepAmbient();
+        startAmbient();
+      }, 1200);
+    }
+
     /* ── 31 · ГЕОГРАФИЯ ПРИСУТСТВИЯ: ИНТЕРАКТИВНЫЕ КАРТОЧКИ ГОРОДОВ ── */
     var GEO_CITIES = [
       // ЮФО (10 городов)

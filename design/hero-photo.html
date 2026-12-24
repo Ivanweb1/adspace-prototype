@@ -36,7 +36,7 @@
     <link rel="stylesheet" href="review2.css?v=24" />
     <link rel="stylesheet" href="promo-fx.css?v=12" />
     <link rel="stylesheet" href="hero-photo.css?v=4" />
-    <link rel="stylesheet" href="iter4.css?v=9" />
+    <link rel="stylesheet" href="iter4.css?v=10" />
     <!-- Прелоадер: показываем один раз за сессию, до первой отрисовки.
          ?intro=on — показать снова, ?intro=off — без заставки. -->
     <script>
@@ -244,7 +244,18 @@
               </div>
 
               <div class="stage-screen" data-stage-screen>
-                <!-- сцена 1 — наружная реклама (правка 34: DOOH-медиафасад → переход на ролик → финал с кнопкой «Заказать») -->
+                <!-- Динамический цветовой переход после клика «Заказать» на ролике → слайд «Лифты» -->
+                <div class="stage-wipe" data-stage-wipe aria-hidden="true">
+                  <div class="stage-wipe-mask">
+                    <div class="stage-wipe-mover">
+                      <span class="stage-wipe-curtain"></span>
+                      <span class="stage-wipe-lines"></span>
+                    </div>
+                  </div>
+                  <span class="stage-wipe-ripple"></span>
+                </div>
+
+                <!-- сцена 1 — наружная реклама (правка 34: DOOH-медиафасад → ролик → после клика «Заказать» динамический переход на «Лифты») -->
                 <div class="scene scene--outdoor is-active is-phase-photo" data-scene="outdoor" data-outdoor-phase="photo">
                   <div class="dz-frame" aria-hidden="true">
                     <img class="scene-photo" src="assets/photos-light/dooh.jpg" alt="Цифровой медиафасад DOOH" />
@@ -263,19 +274,8 @@
                         preload="auto"
                         aria-hidden="true"
                       ></video>
-                      <img class="dooh-end-frame" src="assets/video/outdoor-platform-end.jpg" alt="" aria-hidden="true" />
-                      <a
-                        class="dooh-order-btn"
-                        href="#builder"
-                        data-dooh-order-btn
-                        aria-label="Заказать выбранную поверхность"
-                      >
-                        <span class="dooh-order-btn-ring" aria-hidden="true"></span>
-                        <span>Заказать</span>
-                      </a>
                     </div>
                   </div>
-                  <div class="dooh-order-hint" aria-live="polite">Нажмите «Заказать» на экране — перейдёте к расчёту</div>
                   <div class="dooh-steps" aria-label="Этапы сюжета">
                     <button type="button" data-outdoor-step="photo"><b>01</b> DOOH-фасад</button>
                     <button type="button" data-outdoor-step="video"><b>02</b> Выбор на карте</button>
@@ -1876,12 +1876,12 @@
       </div>
     </section>
 
-    <script src="script.js?v=26"></script>
+    <script src="script.js?v=27"></script>
     <script src="promo-fx.js?v=9"></script>
     <!-- Яндекс.Карты. Для рабочего сайта нужен бесплатный API-ключ на домен
          заказчика: добавить &apikey=… в адрес ниже. -->
     <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
-    <script src="iter4.js?v=4"></script>
+    <script src="iter4.js?v=5"></script>
 
     <!-- Компактная панель переключения для показа заказчику -->
     <div class="dz-fontpick" role="group" aria-label="Настройки показа" data-fontpick>
