@@ -1733,6 +1733,14 @@ html[data-theme="light"] .site-footer {
 .nudge-arrow .dz-arr {
   width: 14px;
   height: 14px;
+  transition: transform 0.28s ease;
+}
+.nudge.is-above .nudge-arrow .dz-arr {
+  transform: rotate(180deg);
+}
+/* <picture> обёртки для WebP не влияют на flex/grid/позиционирование изображений */
+picture {
+  display: contents;
 }
 /* Видимость плашки «География» управляется напрямую через .is-shown в script.js;
    z-index выше служебных нижних панелей и автоматический отступ над ними */

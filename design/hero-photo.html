@@ -18,25 +18,76 @@
     <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
     <meta
       name="description"
-      content="ADSPACE Group — вариант 4A (Deep Steel): полноэкранное холодное фото города и парящее окно платформы."
+      content="Подбор, расчёт и запуск рекламных кампаний по всей России в одном окне: 12 400+ поверхностей OOH/DOOH, реклама в лифтах, ТЦ, на радио, ТВ и транспорте."
     />
     <meta name="theme-color" content="#091524" />
-    <title>ADSPACE Group — дизайн (Deep Steel)</title>
+    <title>ADSPACE Group — рекламная экосистема для бизнеса по всей России</title>
+    <!-- PRODUCTION-SEO: при выкладке на боевой домен уберите meta robots noindex выше и раскомментируйте canonical:
+         <link rel="canonical" href="https://adspace.pro/" /> -->
+    <!-- Favicons -->
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <!-- Open Graph / Telegram / соцсети -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="ADSPACE Group" />
+    <meta property="og:title" content="ADSPACE Group — рекламная экосистема для бизнеса по всей России" />
+    <meta property="og:description" content="Подбор, расчёт и запуск рекламных кампаний по всей России в одном окне: 12 400+ поверхностей OOH/DOOH, реклама в лифтах, ТЦ, на радио, ТВ и транспорте." />
+    <meta property="og:image" content="assets/photos-light/dooh.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Локальные вариативные шрифты WOFF2 (без запросов к Google Fonts / 152-ФЗ) -->
+    <link rel="preload" href="assets/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/oswald-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- LCP preload (адаптивный фон WebP + медиафасад DOOH) -->
+    <link rel="preload" as="image" href="assets/photos-light/hero-city-steel-m.webp" media="(max-width: 820px)" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/photos-light/hero-city-steel.webp" media="(min-width: 821px)" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/photos-light/dooh.webp" type="image/webp" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "AdvertisingAgency",
+            "@id": "https://adspace.pro/#organization",
+            "name": "ADSPACE Group",
+            "url": "https://adspace.pro/",
+            "telephone": "+7-495-187-64-85",
+            "areaServed": {
+              "@type": "Country",
+              "name": "Россия"
+            },
+            "description": "Рекламная экосистема для подбора, расчёта и запуска кампаний по всей России: OOH/DOOH, реклама в лифтах и indoor, радио и ТВ, транспорт, спецпроекты.",
+            "serviceType": [
+              "Наружная реклама (OOH / DOOH)",
+              "Реклама в лифтах и Indoor",
+              "Эфирная реклама (Радио и ТВ)",
+              "Транзитная реклама",
+              "Реклама в аэропортах и спорт-событиях",
+              "Спецпроекты и VIP Ads"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://adspace.pro/#website",
+            "url": "https://adspace.pro/",
+            "name": "ADSPACE Group",
+            "inLanguage": "ru-RU",
+            "publisher": { "@id": "https://adspace.pro/#organization" }
+          }
+        ]
+      }
+    </script>
     <link rel="stylesheet" href="styles.css?v=2" />
     <link rel="stylesheet" href="mono.css?v=1" />
     <link rel="stylesheet" href="v2.css?v=18" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap"
-    />
+    <link rel="stylesheet" href="fonts.css?v=1" />
     <link rel="stylesheet" href="design.css?v=70" />
     <link rel="stylesheet" href="review.css?v=10" />
     <link rel="stylesheet" href="review2.css?v=24" />
     <link rel="stylesheet" href="promo-fx.css?v=12" />
-    <link rel="stylesheet" href="hero-photo.css?v=4" />
-    <link rel="stylesheet" href="iter4.css?v=10" />
+    <link rel="stylesheet" href="hero-photo.css?v=5" />
+    <link rel="stylesheet" href="iter4.css?v=11" />
     <!-- Прелоадер: показываем один раз за сессию, до первой отрисовки.
          ?intro=on — показать снова, ?intro=off — без заставки. -->
     <script>
@@ -63,7 +114,7 @@
     <div class="intro" aria-hidden="true" data-intro>
       <div class="intro-curtain"></div>
       <div class="intro-inner">
-        <img class="intro-logo" src="assets/logo-adspace-group-on-dark.svg" alt="" width="1105" height="118" />
+        <img class="intro-logo" src="assets/logo-adspace-group-on-dark.svg" alt="" aria-hidden="true" width="1105" height="118"  decoding="async" />
         <span class="intro-line"></span>
         <p class="intro-slogan"><span>Просто выбрать.</span> <b>Легко заказать.</b></p>
       </div>
@@ -78,7 +129,7 @@
           alt="ADSPACE Group"
           width="1105"
           height="118"
-        />
+         decoding="async" />
       </a>
 
       <button
@@ -171,19 +222,19 @@
         <!-- Фирменная бегущая строка сверху -->
         <div class="hero-banner" aria-hidden="true">
           <div class="hero-banner-track">
-            <img src="assets/logo-adspace-group-white.svg" alt="" />
+            <img src="assets/logo-adspace-group-white.svg" alt="" aria-hidden="true"  width="1105" height="118"  decoding="async" />
             <span class="hero-banner-dot"></span>
             <span class="dz-ticker-slogan">Просто выбрать. Легко заказать<sup>®</sup></span>
             <span class="hero-banner-dot"></span>
-            <img src="assets/logo-adspace-group-white.svg" alt="" />
+            <img src="assets/logo-adspace-group-white.svg" alt="" aria-hidden="true"  width="1105" height="118"  decoding="async" />
             <span class="hero-banner-dot"></span>
             <span class="dz-ticker-slogan">Просто выбрать. Легко заказать<sup>®</sup></span>
             <span class="hero-banner-dot"></span>
-            <img src="assets/logo-adspace-group-white.svg" alt="" />
+            <img src="assets/logo-adspace-group-white.svg" alt="" aria-hidden="true"  width="1105" height="118"  decoding="async" />
             <span class="hero-banner-dot"></span>
             <span class="dz-ticker-slogan">Просто выбрать. Легко заказать<sup>®</sup></span>
             <span class="hero-banner-dot"></span>
-            <img src="assets/logo-adspace-group-white.svg" alt="" />
+            <img src="assets/logo-adspace-group-white.svg" alt="" aria-hidden="true"  width="1105" height="118"  decoding="async" />
             <span class="hero-banner-dot"></span>
             <span class="dz-ticker-slogan">Просто выбрать. Легко заказать<sup>®</sup></span>
             <span class="hero-banner-dot"></span>
@@ -202,7 +253,7 @@
                 <span class="dz-title-line">Просто выбрать</span>
                 <span class="dz-title-line"
                   ><mark
-                    ><span>Легко</span
+                    ><span>Легко </span
                     ><span
                       >заказать<sup class="dz-tm" title="Зарегистрированный товарный знак"
                         >®</sup
@@ -258,7 +309,7 @@
                 <!-- сцена 1 — наружная реклама (правка 34: DOOH-медиафасад → ролик → после клика «Заказать» динамический переход на «Лифты») -->
                 <div class="scene scene--outdoor is-active is-phase-photo" data-scene="outdoor" data-outdoor-phase="photo">
                   <div class="dz-frame" aria-hidden="true">
-                    <img class="scene-photo" src="assets/photos-light/dooh.jpg" alt="Цифровой медиафасад DOOH" />
+                    <picture><source srcset="assets/photos-light/dooh.webp" type="image/webp" /><img class="scene-photo" src="assets/photos-light/dooh.jpg" alt="Цифровой медиафасад DOOH"  width="1200" height="800"  fetchpriority="high" decoding="async" /></picture>
                     <span class="dz-board dz-board--outdoor"><b>Ваш бренд</b></span>
                   </div>
                   <span class="dooh-badge" aria-hidden="true">DOOH · Цифровой медиафасад</span>
@@ -268,10 +319,10 @@
                         class="dz-scene-video"
                         data-scene-video
                         src="assets/video/outdoor-platform-order.mp4"
-                        poster="assets/photos-light/dooh.jpg"
+                        poster="assets/photos-light/dooh.webp"
                         muted
                         playsinline
-                        preload="auto"
+                        preload="metadata"
                         aria-hidden="true"
                       ></video>
                     </div>
@@ -554,7 +605,7 @@
                 <video
                   class="pr-story-video"
                   src="assets/video/promo-hotels-story.mp4"
-                  poster="assets/video/promo-hotels-story.jpg"
+                  poster="assets/video/promo-hotels-story.webp"
                   muted
                   loop
                   playsinline
@@ -563,7 +614,7 @@
                 <div class="pr-story-ui">
                   <div class="pr-story-bars" data-story-bars><i></i><i></i><i></i></div>
                   <div class="pr-story-head">
-                    <span class="pr-story-ava"><img src="assets/logo-adspace-group-white.svg" alt="" /></span>
+                    <span class="pr-story-ava"><img src="assets/logo-adspace-group-white.svg" alt="" aria-hidden="true"  width="1105" height="118"  decoding="async" /></span>
                     <b>ADSPACE Group</b>
                     <small>Спецразмещение</small>
                   </div>
@@ -586,7 +637,7 @@
             <article class="pr-card" data-tentative="акция демонстрационная">
               <div class="pr-media" aria-hidden="true">
                 <div class="dz-frame" style="--px: 0.5; --py: 0.55">
-                  <img src="assets/photos-light/promo-stadium.jpg" alt="" loading="lazy" />
+                  <picture><source srcset="assets/photos-light/promo-stadium.webp" type="image/webp" /><img src="assets/photos-light/promo-stadium.jpg" alt="Реклама бренда на стадионе и спортивных событиях" loading="lazy"  width="1200" height="800"  decoding="async" /></picture>
                 </div>
                 <span class="pr-figure">90&#39;</span>
               </div>
@@ -603,7 +654,7 @@
             <article class="pr-card" data-tentative="акция демонстрационная">
               <div class="pr-media" aria-hidden="true">
                 <div class="dz-frame" style="--px: 0.5; --py: 0.7">
-                  <img src="assets/photos-light/promo-launch.jpg" alt="" loading="lazy" />
+                  <picture><source srcset="assets/photos-light/promo-launch.webp" type="image/webp" /><img src="assets/photos-light/promo-launch.jpg" alt="Комплексный запуск наружной, эфирной и indoor-рекламы" loading="lazy"  width="1200" height="800"  decoding="async" /></picture>
                   <span class="dz-board dz-board--launch"><b>Ваш бренд</b></span>
                 </div>
               </div>
@@ -620,7 +671,7 @@
             <article class="pr-card pr-card--wide" data-tentative="акция демонстрационная">
               <div class="pr-media" aria-hidden="true">
                 <div class="dz-frame" style="--px: 0.8; --py: 0.3">
-                  <img src="assets/photos-light/promo-boards.jpg?v=3" alt="" loading="lazy" />
+                  <picture><source srcset="assets/photos-light/promo-boards.webp?v=3" type="image/webp" /><img src="assets/photos-light/promo-boards.jpg?v=3" alt="Сеть рекламных щитов 3×6 и суперсайтов на магистралях" loading="lazy"  width="1200" height="800"  decoding="async" /></picture>
                   <span class="dz-board dz-board--boards"><b>Ваш бренд</b></span>
                 </div>
               </div>
@@ -641,7 +692,7 @@
             <article class="pr-card pr-card--main" data-tentative="акция демонстрационная">
               <div class="pr-media" aria-hidden="true">
                 <div class="dz-frame" style="--ar: 0.6667; --px: 0.5; --py: 0.45" data-modal-bg="federal">
-                  <img src="assets/photos-light/promo-federal-v.jpg" alt="" loading="lazy" />
+                  <picture><source srcset="assets/photos-light/promo-federal-v.webp" type="image/webp" /><img src="assets/photos-light/promo-federal-v.jpg" alt="Федеральная рекламная кампания по городам России" loading="lazy"  width="900" height="1350"  decoding="async" /></picture>
                   <span class="dz-board dz-board--federal"><b>Ваш бренд</b></span>
                 </div>
               </div>
@@ -662,7 +713,7 @@
             <article class="pr-card" data-tentative="акция демонстрационная">
               <div class="pr-media" aria-hidden="true">
                 <div class="dz-frame" style="--px: 0.5; --py: 0.12">
-                  <img src="assets/photos-light/promo-lifts.jpg" alt="" loading="lazy" />
+                  <picture><source srcset="assets/photos-light/promo-lifts.webp" type="image/webp" /><img src="assets/photos-light/promo-lifts.jpg" alt="Рекламные стенды в лифтах жилых комплексов" loading="lazy"  width="1200" height="800"  decoding="async" /></picture>
                   <span class="dz-board dz-board--lifts"><b>Ваш<br />бренд</b></span>
                 </div>
               </div>
@@ -679,7 +730,7 @@
             <article class="pr-card" data-tentative="акция демонстрационная">
               <div class="pr-media" aria-hidden="true">
                 <div class="dz-frame" style="--px: 0.5; --py: 0.5">
-                  <img src="assets/photos-light/promo-radio.jpg" alt="" loading="lazy" />
+                  <picture><source srcset="assets/photos-light/promo-radio.webp" type="image/webp" /><img src="assets/photos-light/promo-radio.jpg" alt="Размещение аудиороликов на радиостанциях" loading="lazy"  width="1200" height="800"  decoding="async" /></picture>
                 </div>
                 <span class="pr-figure">07:00</span>
               </div>
@@ -696,7 +747,7 @@
             <article class="pr-card pr-card--wide" data-tentative="акция демонстрационная">
               <div class="pr-media" aria-hidden="true">
                 <div class="dz-frame" style="--px: 0.6; --py: 0.55">
-                  <img src="assets/photos-light/promo-transit.jpg" alt="" loading="lazy" />
+                  <picture><source srcset="assets/photos-light/promo-transit.webp" type="image/webp" /><img src="assets/photos-light/promo-transit.jpg" alt="Брендирование общественного транспорта и реклама в метро" loading="lazy"  width="1200" height="800"  decoding="async" /></picture>
                   <span class="dz-board dz-board--transit"><b>Ваш бренд</b></span>
                 </div>
               </div>
@@ -975,37 +1026,37 @@
             <div class="preview-canvas" data-preview-canvas data-kind="outdoor">
               <div class="pv pv--outdoor">
                 <div class="dz-frame" style="--px: 0.5; --py: 0.15">
-                  <img src="assets/photos-light/outdoor.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty')" />
+                  <picture><source srcset="assets/photos-light/outdoor.webp" type="image/webp" /><img src="assets/photos-light/outdoor.jpg" alt="Наружная реклама: билборды, суперсайты и медиафасады" loading="lazy" onerror="this.closest('.dz-pv')?.classList.add('is-empty')"  width="1200" height="800"  decoding="async" /></picture>
                 </div>
                 <span class="dz-pv-ph">фото · outdoor.jpg</span>
               </div>
               <div class="pv pv--broadcast">
                 <div class="dz-frame" style="--px: 0.5; --py: 0.5">
-                  <img src="assets/photos-light/tv.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty')" />
+                  <picture><source srcset="assets/photos-light/tv.webp" type="image/webp" /><img src="assets/photos-light/tv.jpg" alt="Эфирная реклама на радио и телевидении" loading="lazy" onerror="this.closest('.dz-pv')?.classList.add('is-empty')"  width="1200" height="800"  decoding="async" /></picture>
                 </div>
                 <span class="dz-pv-ph">фото · tv.jpg</span>
               </div>
               <div class="pv pv--transit">
                 <div class="dz-frame" style="--px: 0.6; --py: 0.5">
-                  <img src="assets/photos-light/promo-transit.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty')" />
+                  <picture><source srcset="assets/photos-light/promo-transit.webp" type="image/webp" /><img src="assets/photos-light/promo-transit.jpg" alt="Брендирование общественного транспорта и реклама в метро" loading="lazy" onerror="this.closest('.dz-pv')?.classList.add('is-empty')"  width="1200" height="800"  decoding="async" /></picture>
                 </div>
                 <span class="dz-pv-ph">фото · promo-transit.jpg</span>
               </div>
               <div class="pv pv--indoor">
                 <div class="dz-frame" style="--px: 0.5; --py: 0.3">
-                  <img src="assets/photos-light/indoor.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty')" />
+                  <picture><source srcset="assets/photos-light/indoor.webp" type="image/webp" /><img src="assets/photos-light/indoor.jpg" alt="Indoor-реклама в торговых и бизнес-центрах и лифтах" loading="lazy" onerror="this.closest('.dz-pv')?.classList.add('is-empty')"  width="1200" height="800"  decoding="async" /></picture>
                 </div>
                 <span class="dz-pv-ph">фото · indoor.jpg</span>
               </div>
               <div class="pv pv--special">
                 <div class="dz-frame" style="--px: 0.5; --py: 0.5">
-                  <img src="assets/photos-light/promo-stadium.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty')" />
+                  <picture><source srcset="assets/photos-light/promo-stadium.webp" type="image/webp" /><img src="assets/photos-light/promo-stadium.jpg" alt="Реклама бренда на стадионе и спортивных событиях" loading="lazy" onerror="this.closest('.dz-pv')?.classList.add('is-empty')"  width="1200" height="800"  decoding="async" /></picture>
                 </div>
                 <span class="dz-pv-ph">фото · promo-stadium.jpg</span>
               </div>
               <div class="pv pv--production">
                 <div class="dz-frame" style="--px: 0.5; --py: 0.5">
-                  <img src="assets/photos-light/production.jpg" alt="" loading="lazy" onerror="this.parentNode.classList.add('is-empty')" />
+                  <picture><source srcset="assets/photos-light/production.webp" type="image/webp" /><img src="assets/photos-light/production.jpg" alt="Спецпроекты, печать и продакшн рекламных материалов" loading="lazy" onerror="this.closest('.dz-pv')?.classList.add('is-empty')"  width="1200" height="800"  decoding="async" /></picture>
                 </div>
                 <span class="dz-pv-ph">фото · production.jpg</span>
               </div>
@@ -1132,7 +1183,7 @@
         <div class="section-shell accuracy-grid">
           <div class="accuracy-copy reveal">
             <p class="eyebrow eyebrow--light">Точный расчёт</p>
-            <h2 id="accuracy-title">Не «примерно»<br /><span>По делу</span></h2>
+            <h2 id="accuracy-title">Не «примерно» <br /><span>По делу</span></h2>
             <p>Считаем всё, что входит в кампанию, — в одной смете, сразу со скидками:</p>
             <ul class="dz-includes">
               <li>Размещение</li>
@@ -1215,7 +1266,7 @@
         <div class="section-heading reveal">
           <div>
             <p class="eyebrow">Кейсы и клиенты</p>
-            <h2 id="cases-title">Кампании,<br /><span>которые замечают</span></h2>
+            <h2 id="cases-title">Кампании, <br /><span>которые замечают</span></h2>
           </div>
           <div class="heading-aside">
             <p>
@@ -1234,7 +1285,7 @@
 
             <div class="show-screen">
               <article class="show-panel is-shown" data-show-panel="1" data-tentative="кейс демонстрационный">
-                <div class="show-visual photo-slot" data-photo-label="Фото кейса · day-6-residential.jpg" data-dz-src="day-6-residential.jpg">
+                <div class="show-visual photo-slot" data-photo-label="Фото кейса · day-6-residential.jpg" data-dz-src="day-6-residential.webp">
                 </div>
                 <div class="show-copy">
                   <span class="show-tag">Девелопмент · 2026</span>
@@ -1252,7 +1303,7 @@
                 </div>
               </article>
               <article class="show-panel" data-show-panel="2" data-tentative="кейс демонстрационный">
-                <div class="show-visual photo-slot" data-photo-label="Фото кейса · case-2.jpg" data-dz-src="case-2.jpg">
+                <div class="show-visual photo-slot" data-photo-label="Фото кейса · case-2.jpg" data-dz-src="case-2.webp">
                 </div>
                 <div class="show-copy">
                   <span class="show-tag">Сетевой ритейл · 2026</span>
@@ -1270,7 +1321,7 @@
                 </div>
               </article>
               <article class="show-panel" data-show-panel="3" data-tentative="кейс демонстрационный">
-                <div class="show-visual photo-slot" data-photo-label="Фото кейса · day-3-dealer.jpg" data-dz-src="day-3-dealer.jpg">
+                <div class="show-visual photo-slot" data-photo-label="Фото кейса · day-3-dealer.jpg" data-dz-src="day-3-dealer.webp">
                 </div>
                 <div class="show-copy">
                   <span class="show-tag">Автодилер · 2025</span>
@@ -1288,7 +1339,7 @@
                 </div>
               </article>
               <article class="show-panel" data-show-panel="4" data-tentative="кейс демонстрационный">
-                <div class="show-visual photo-slot" data-photo-label="Фото кейса · day-2-mall.jpg" data-dz-src="day-2-mall.jpg">
+                <div class="show-visual photo-slot" data-photo-label="Фото кейса · day-2-mall.jpg" data-dz-src="day-2-mall.webp">
                 </div>
                 <div class="show-copy">
                   <span class="show-tag">Торговый центр · 2025</span>
@@ -1355,20 +1406,20 @@
           <div class="clients-marquee">
             <div class="clients-track">
               <ul class="clients-logos" aria-label="Логотипы клиентов">
-            <li><img src="assets/logo-adspace-group.svg" alt="Клиент 01" width="1105" height="118" /></li>
-            <li><img src="assets/logo-adspace-group.svg" alt="Клиент 02" width="1105" height="118" /></li>
-            <li><img src="assets/logo-adspace-group.svg" alt="Клиент 03" width="1105" height="118" /></li>
-            <li><img src="assets/logo-adspace-group.svg" alt="Клиент 04" width="1105" height="118" /></li>
-            <li><img src="assets/logo-adspace-group.svg" alt="Клиент 05" width="1105" height="118" /></li>
-            <li><img src="assets/logo-adspace-group.svg" alt="Клиент 06" width="1105" height="118" /></li>
+            <li><img src="assets/logo-adspace-group.svg" alt="Клиент 01" width="1105" height="118"  decoding="async" /></li>
+            <li><img src="assets/logo-adspace-group.svg" alt="Клиент 02" width="1105" height="118"  decoding="async" /></li>
+            <li><img src="assets/logo-adspace-group.svg" alt="Клиент 03" width="1105" height="118"  decoding="async" /></li>
+            <li><img src="assets/logo-adspace-group.svg" alt="Клиент 04" width="1105" height="118"  decoding="async" /></li>
+            <li><img src="assets/logo-adspace-group.svg" alt="Клиент 05" width="1105" height="118"  decoding="async" /></li>
+            <li><img src="assets/logo-adspace-group.svg" alt="Клиент 06" width="1105" height="118"  decoding="async" /></li>
           </ul>
               <ul class="clients-logos" aria-hidden="true">
-            <li><img src="assets/logo-adspace-group.svg" alt="" width="1105" height="118" /></li>
-            <li><img src="assets/logo-adspace-group.svg" alt="" width="1105" height="118" /></li>
-            <li><img src="assets/logo-adspace-group.svg" alt="" width="1105" height="118" /></li>
-            <li><img src="assets/logo-adspace-group.svg" alt="" width="1105" height="118" /></li>
-            <li><img src="assets/logo-adspace-group.svg" alt="" width="1105" height="118" /></li>
-            <li><img src="assets/logo-adspace-group.svg" alt="" width="1105" height="118" /></li>
+            <li><img src="assets/logo-adspace-group.svg" alt="" aria-hidden="true" width="1105" height="118"  decoding="async" /></li>
+            <li><img src="assets/logo-adspace-group.svg" alt="" aria-hidden="true" width="1105" height="118"  decoding="async" /></li>
+            <li><img src="assets/logo-adspace-group.svg" alt="" aria-hidden="true" width="1105" height="118"  decoding="async" /></li>
+            <li><img src="assets/logo-adspace-group.svg" alt="" aria-hidden="true" width="1105" height="118"  decoding="async" /></li>
+            <li><img src="assets/logo-adspace-group.svg" alt="" aria-hidden="true" width="1105" height="118"  decoding="async" /></li>
+            <li><img src="assets/logo-adspace-group.svg" alt="" aria-hidden="true" width="1105" height="118"  decoding="async" /></li>
           </ul>
             </div>
           </div>
@@ -1380,7 +1431,7 @@
         <div class="section-heading reveal">
           <div>
             <p class="eyebrow">Для кого</p>
-            <h2 id="segments-title">Под какие задачи<br /><span>собираем рекламу</span></h2>
+            <h2 id="segments-title">Под какие задачи <br /><span>собираем рекламу</span></h2>
           </div>
           <div class="heading-aside">
             <div class="seg-aside">
@@ -1392,56 +1443,56 @@
 
         <ul class="segment-grid reveal">
           <li>
-            <div class="seg-photo" aria-hidden="true"><img src="assets/photos-light/day-4-cafe.jpg" alt="" loading="lazy" style="object-position: 50% 50%" /></div>
+            <div class="seg-photo" aria-hidden="true"><picture><source srcset="assets/photos-light/day-4-cafe.webp" type="image/webp" /><img src="assets/photos-light/day-4-cafe.jpg" alt="Кейс локальной рекламной кампании для ритейла и HoReCa" loading="lazy" style="object-position: 50% 50%"  width="1200" height="800"  decoding="async" /></picture></div>
             <span class="seg-num">01</span>
             <h3>Локальный бизнес</h3>
             <p>Один район, точка продаж, повторный контакт.</p>
             <span class="seg-formats"><i>Лифты</i><i>Indoor</i></span>
           </li>
           <li>
-            <div class="seg-photo" aria-hidden="true"><img src="assets/photos-light/seg-chain.jpg" alt="" loading="lazy" style="object-position: 50% 50%" /></div>
+            <div class="seg-photo" aria-hidden="true"><picture><source srcset="assets/photos-light/seg-chain.webp" type="image/webp" /><img src="assets/photos-light/seg-chain.jpg" alt="Рекламная поддержка розничных и ресторанных сетей" loading="lazy" style="object-position: 50% 50%"  width="1200" height="800"  decoding="async" /></picture></div>
             <span class="seg-num">02</span>
             <h3>Сетевые компании</h3>
             <p>Несколько городов, единый стандарт коммуникации.</p>
             <span class="seg-formats"><i>Outdoor</i><i>DOOH</i><i>Radio</i></span>
           </li>
           <li>
-            <div class="seg-photo" aria-hidden="true"><img src="assets/photos-light/seg-developer.jpg" alt="" loading="lazy" style="object-position: 50% 50%" /></div>
+            <div class="seg-photo" aria-hidden="true"><picture><source srcset="assets/photos-light/seg-developer.webp" type="image/webp" /><img src="assets/photos-light/seg-developer.jpg" alt="Реклама для застройщиков и жилых комплексов" loading="lazy" style="object-position: 50% 50%"  width="1200" height="800"  decoding="async" /></picture></div>
             <span class="seg-num">03</span>
             <h3>Девелоперы</h3>
             <p>Старт продаж, объект на карте, поток в офис.</p>
             <span class="seg-formats"><i>Outdoor</i><i>Radio</i><i>Лифты</i></span>
           </li>
           <li>
-            <div class="seg-photo" aria-hidden="true"><img src="assets/photos-light/seg-auto.jpg" alt="" loading="lazy" style="object-position: 50% 50%" /></div>
+            <div class="seg-photo" aria-hidden="true"><picture><source srcset="assets/photos-light/seg-auto.webp" type="image/webp" /><img src="assets/photos-light/seg-auto.jpg" alt="Реклама для автодилеров и сервисных центров" loading="lazy" style="object-position: 50% 50%"  width="1200" height="800"  decoding="async" /></picture></div>
             <span class="seg-num">04</span>
             <h3>Автодилеры</h3>
             <p>Сезонные акции и заявки на тест-драйв.</p>
             <span class="seg-formats"><i>Transit</i><i>DOOH</i></span>
           </li>
           <li>
-            <div class="seg-photo" aria-hidden="true"><img src="assets/photos-light/seg-fmcg.jpg" alt="" loading="lazy" style="object-position: 50% 50%" /></div>
+            <div class="seg-photo" aria-hidden="true"><picture><source srcset="assets/photos-light/seg-fmcg.webp" type="image/webp" /><img src="assets/photos-light/seg-fmcg.jpg" alt="Федеральные рекламные кампании для FMCG-брендов" loading="lazy" style="object-position: 50% 50%"  width="1200" height="800"  decoding="async" /></picture></div>
             <span class="seg-num">05</span>
             <h3>FMCG</h3>
             <p>Массовый охват и поддержка полки в сезон.</p>
             <span class="seg-formats"><i>TV</i><i>Outdoor</i><i>Radio</i></span>
           </li>
           <li>
-            <div class="seg-photo" aria-hidden="true"><img src="assets/photos-light/seg-cinema.jpg" alt="" loading="lazy" style="object-position: 50% 50%" /></div>
+            <div class="seg-photo" aria-hidden="true"><picture><source srcset="assets/photos-light/seg-cinema.webp" type="image/webp" /><img src="assets/photos-light/seg-cinema.jpg" alt="Продвижение мероприятий, ТРЦ и развлечений" loading="lazy" style="object-position: 50% 50%"  width="1200" height="800"  decoding="async" /></picture></div>
             <span class="seg-num">06</span>
             <h3>ТЦ и кинотеатры</h3>
             <p>Трафик к открытию, событиям и распродажам.</p>
             <span class="seg-formats"><i>Indoor</i><i>DOOH</i></span>
           </li>
           <li>
-            <div class="seg-photo" aria-hidden="true"><img src="assets/photos-light/day-5-office.jpg" alt="" loading="lazy" style="object-position: 50% 50%" /></div>
+            <div class="seg-photo" aria-hidden="true"><picture><source srcset="assets/photos-light/day-5-office.webp" type="image/webp" /><img src="assets/photos-light/day-5-office.jpg" alt="Кейс indoor-размещения в бизнес-центрах" loading="lazy" style="object-position: 50% 50%"  width="1200" height="800"  decoding="async" /></picture></div>
             <span class="seg-num">07</span>
             <h3>Крупные рекламодатели</h3>
             <p>Федеральный медиаплан в одном окне.</p>
             <span class="seg-formats"><i>Mix 360°</i></span>
           </li>
           <li>
-            <div class="seg-photo" aria-hidden="true"><img src="assets/photos-light/day-1-highway.jpg" alt="" loading="lazy" style="object-position: 50% 50%" /></div>
+            <div class="seg-photo" aria-hidden="true"><picture><source srcset="assets/photos-light/day-1-highway.webp" type="image/webp" /><img src="assets/photos-light/day-1-highway.jpg" alt="Кейс наружной рекламы на городских магистралях" loading="lazy" style="object-position: 50% 50%"  width="1200" height="800"  decoding="async" /></picture></div>
             <span class="seg-num">08</span>
             <h3>Владельцы инвентаря</h3>
             <p>Продажи площадок и учёт размещений в платформе.</p>
@@ -1459,7 +1510,7 @@
         <div class="company-grid">
           <div class="company-copy reveal">
             <p class="eyebrow">Мы в индустрии</p>
-            <h2 id="company-title">Рекламная компания,<br />которая стала системой</h2>
+            <h2 id="company-title">Рекламная компания, <br />которая стала системой</h2>
             <p>
               ADSPACE Group начинали с наружной рекламы и собственной платформы по подбору
               поверхностей. Сегодня вокруг неё собираются остальные направления — от радио и ТВ до
@@ -1597,7 +1648,7 @@
         <div class="section-shell contact-grid">
           <div class="contact-copy reveal">
             <p class="eyebrow eyebrow--light">Начнём</p>
-            <h2 id="contact-title">Расскажите задачу<br /><strong>Остальное соберём</strong></h2>
+            <h2 id="contact-title">Расскажите задачу <br /><strong>Остальное соберём</strong></h2>
             <p class="contact-lead">Отвечаем в рабочее время в течение 15 минут.</p>
             <ul class="contact-info">
               <li>
@@ -1650,7 +1701,7 @@
       <div class="section-shell">
         <div class="ft-top">
           <div class="ft-brand">
-            <img src="assets/logo-adspace-group.svg" alt="ADSPACE Group" width="1105" height="118" />
+            <img src="assets/logo-adspace-group.svg" alt="ADSPACE Group" width="1105" height="118"  decoding="async" />
             <p>Просто выбрать. Легко заказать.</p>
           </div>
           <div class="ft-contacts">
@@ -1876,12 +1927,12 @@
       </div>
     </section>
 
-    <script src="script.js?v=27"></script>
+    <script src="script.js?v=28"></script>
     <script src="promo-fx.js?v=9"></script>
     <!-- Яндекс.Карты. Для рабочего сайта нужен бесплатный API-ключ на домен
          заказчика: добавить &apikey=… в адрес ниже. -->
-    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
-    <script src="iter4.js?v=5"></script>
+    <script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU" async defer></script>
+    <script src="iter4.js?v=6"></script>
 
     <!-- Компактная панель переключения для показа заказчику -->
     <div class="dz-fontpick" role="group" aria-label="Настройки показа" data-fontpick>
@@ -2047,7 +2098,7 @@
         function setPhoto(el, id) {
           el.classList.remove("has-photo");
           el.style.backgroundImage = "";
-          var src = "assets/photos-light/promo-" + id + ".jpg";
+          var src = "assets/photos-light/promo-" + id + ".webp";
           var img = new Image();
           img.onload = function () {
             el.style.backgroundImage = "url(" + src + ")";
@@ -2164,14 +2215,14 @@
 
         // Конструктор: кадры медиаплана — из наших фото по названию канала
         var SHOT_PHOTOS = {
-          "Outdoor": "outdoor.jpg",
-          "Digital / DOOH": "dooh.jpg",
-          "Production": "production.jpg",
-          "Radio": "broadcast.jpg",
-          "Transit": "promo-transit.jpg",
-          "Indoor": "promo-hotels.jpg",
-          "Реклама в лифтах": "indoor.jpg",
-          "TV": "tv.jpg",
+          "Outdoor": "outdoor.webp",
+          "Digital / DOOH": "dooh.webp",
+          "Production": "production.webp",
+          "Radio": "broadcast.webp",
+          "Transit": "promo-transit.webp",
+          "Indoor": "promo-hotels.webp",
+          "Реклама в лифтах": "indoor.webp",
+          "TV": "tv.webp",
         };
         var visuals = document.querySelector("[data-result-visuals]");
         if (visuals && "MutationObserver" in window) {

@@ -1,0 +1,12 @@
+# Боевой robots.txt для выкладки на продакшен-домен ADSPACE Group.
+# Замените https://adspace.pro на актуальный основной домен и переименуйте в /robots.txt в корне сайта.
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+User-agent: Yandex
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid&_openstat&from&theme&stats&promofx&intro&panel&corners&dark&outline&mid
+
+Sitemap: https://adspace.pro/sitemap.xml

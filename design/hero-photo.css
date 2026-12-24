@@ -7,12 +7,24 @@
 
 :root {
   --v4-bg-image: url("assets/photos-light/hero-city-steel.jpg");
+  --v4-bg-image: image-set(
+    url("assets/photos-light/hero-city-steel.webp") type("image/webp"),
+    url("assets/photos-light/hero-city-steel.jpg") type("image/jpeg")
+  );
   --v4-ink-deep: #141416;
   --v4-steel-mid: #1c1c20;
   --v4-steel-line: rgba(255, 255, 255, 0.14);
   --v4-steel-muted: rgba(255, 255, 255, 0.68);
   --v4-glass: rgba(20, 20, 24, 0.62);
   --v4-red: #eb2246;
+}
+@media (max-width: 820px) {
+  :root {
+    --v4-bg-image: image-set(
+      url("assets/photos-light/hero-city-steel-m.webp") type("image/webp"),
+      url("assets/photos-light/hero-city-steel.jpg") type("image/jpeg")
+    );
+  }
 }
 
 html[data-v4="steel"],

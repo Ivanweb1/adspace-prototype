@@ -1547,10 +1547,13 @@
       const vh = window.innerHeight || 800;
       const heroRect = heroSection ? heroSection.getBoundingClientRect() : null;
       const geoRect = geoSection.getBoundingClientRect();
-      // Появляется сразу после первого экрана и держится вплоть до карты
+      // Появляется сразу после первого экрана, скрывается только на самом блоке карты
+      // и снова появляется ниже карты (со стрелкой вверх к карте) и при прокрутке обратно вверх
       const pastHero = heroRect ? heroRect.bottom <= vh * 0.35 : window.scrollY > vh * 0.6;
-      const beforeMap = geoRect.top > vh * 0.72;
-      setNudgeVisible(pastHero && beforeMap);
+      const geoInView = geoRect.top < vh * 0.8 && geoRect.bottom > vh * 0.15;
+      const belowMap = geoRect.bottom <= vh * 0.15;
+      nudge.classList.toggle("is-above", belowMap);
+      setNudgeVisible(pastHero && !geoInView);
     };
 
     const scheduleNudgeUpdate = () => {
@@ -1566,11 +1569,12 @@
       });
     }
 
-    // При переходе к карте плашка уходит сама, а при прокрутке назад вверх — снова появится
+    // При переходе к карте плашка скроется сама, когда #geo попадёт в кадр,
+    // а при уходе с карты вверх или вниз — снова появится
     const goBtn = $("[data-nudge-go]", nudge);
     if (goBtn) {
       goBtn.addEventListener("click", () => {
-        setNudgeVisible(false);
+        window.setTimeout(scheduleNudgeUpdate, 60);
       });
     }
 

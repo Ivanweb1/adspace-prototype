@@ -508,9 +508,21 @@
     }
 
     // интерактивная Яндекс.Карта для блока «География присутствия»
+    var ymapsWaitBound = false;
     function drawGeoInteractive(animate) {
       var list = citiesForView(currentView);
-      if (!window.ymaps) return;
+      if (!window.ymaps) {
+        if (!ymapsWaitBound) {
+          ymapsWaitBound = true;
+          var ymScript = document.querySelector('script[src*="api-maps.yandex.ru"]');
+          if (ymScript) {
+            ymScript.addEventListener("load", function () {
+              drawGeoInteractive(animate);
+            }, { once: true });
+          }
+        }
+        return;
+      }
       ymaps.ready(function () {
         if (!geoMap) {
           geoMapEl.innerHTML = "";
